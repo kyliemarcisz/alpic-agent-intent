@@ -23,7 +23,7 @@ The workflow tells us **who** is feeling the agent problem and **what** they are
 | VP Eng / Head of Platform / Head of DevRel | LinkedIn connect, then email | Clear owner of the build-vs-buy decision |
 | AI / agents PM | LinkedIn + email | Owns "be present in ChatGPT and Claude" |
 
-Commit emails are used only to confirm identity and employment (`contacts.resolve`). They are never stored or emailed: GitHub's Acceptable Use Policies forbid using its data for unsolicited email, and 5 of these leads are in the EU (GDPR). First touch is LinkedIn or X; email, when used, comes from a Clay / Apollo waterfall with validation and carries an opt-out.
+Commit emails are used only to confirm identity and employment (`contacts.resolve`). They are never stored or emailed: GitHub's Acceptable Use Policies forbid using its data for unsolicited email, and 5 of these leads are in the EU (GDPR). First touch is LinkedIn or X; email, when used, comes from an Apollo lookup with validation and carries an opt-out.
 
 **No name on the GitHub profile?** The signal belongs to the account, so it is never dropped. Ladder, about 10 minutes, stop at the first hit: (1) name and employer confirmed from signed commits (automated), (2) the same handle on npm, PyPI, X, Discord, (3) launch-post byline, CODEOWNERS, release notes, (4) Clay waterfall, (5) switch to the role: the Lift line hiring manager or a title search, (6) the company's community Discord or Slack, or a helpful no-pitch answer in the thread. The opener still cites their thread; without the engineer, it goes to the buyer as account-level evidence.
 
