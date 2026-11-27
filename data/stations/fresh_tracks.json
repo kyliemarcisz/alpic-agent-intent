@@ -1,0 +1,34 @@
+{
+  "station": "fresh_tracks",
+  "captured": "2026-11-26",
+  "method": "Fetch each watched changelog / news page, extract dated entries with an LLM, keep MCP / agent launches in the window. Production collector: agent_intent/stations.py::collect_fresh_tracks.",
+  "pages_checked": [
+    {"org": "deepgram", "url": "https://developers.deepgram.com/changelog", "result": "2 matches"},
+    {"org": "muxinc", "url": "https://www.mux.com/docs/changelog", "result": "no MCP / agent entries (Robots GA is AI video, not agent access)"},
+    {"org": "gorgias", "url": "https://updates.gorgias.com", "result": "1 match"},
+    {"org": "supabase", "url": "https://supabase.com/changelog", "result": "1 match"},
+    {"org": "AssemblyAI", "url": "https://www.assemblyai.com/changelog", "result": "1 match"},
+    {"org": "PandaDoc", "url": "https://developers.pandadoc.com/changelog", "result": "titles only, no keyword match confirmed"},
+    {"org": "Typeform", "url": "https://www.typeform.com/developers/changelog/", "result": "no entries since 2026-05-19"},
+    {"org": "socotra", "url": "https://www.socotra.com/news/", "result": "no dates shown"},
+    {"org": "frontapp", "url": "https://community.front.com/beta-mcp-server-83", "result": "fetch failed"}
+  ],
+  "items": [
+    {"org": "AssemblyAI", "company": "AssemblyAI", "title": "AssemblyAI MCP Server: transcribe and analyze audio from AI apps",
+     "url": "https://www.assemblyai.com/docs/mcp-server", "date": "2026-11-03", "date_quality": "changelog date",
+     "evidence": "Product MCP server for Claude, Cursor, VS Code and other clients, five tools"},
+    {"org": "gorgias", "company": "Gorgias", "title": "Gorgias is now an official connector in Claude and ChatGPT",
+     "url": "https://updates.gorgias.com/publications/gorgias-is-now-an-official-connector-in-claude-and-chatgpt",
+     "date": "2026-10-29", "date_quality": "inferred from update id timestamp",
+     "evidence": "Listed in the Claude and ChatGPT directories"},
+    {"org": "deepgram", "company": "Deepgram", "title": "Deepgram on AWS Marketplace with x402",
+     "url": "https://developers.deepgram.com/changelog/2026/11/20", "date": "2026-11-20", "date_quality": "changelog date",
+     "evidence": "AI agents pay per request for speech services, no API key"},
+    {"org": "deepgram", "company": "Deepgram", "title": "Deepgram CLI 0.4.1: dg mcp drops SSE",
+     "url": "https://developers.deepgram.com/changelog/2026/11/12", "date": "2026-11-12", "date_quality": "changelog date",
+     "evidence": "Removes the SSE transport from the CLI MCP server"},
+    {"org": "supabase", "company": "Supabase", "title": "Merging a branch now requires Production Branches read-write",
+     "url": "https://supabase.com/changelog/branch-merge-requires-production-write", "date": "2026-11-16", "date_quality": "changelog date",
+     "evidence": "Changes permissions for the MCP merge_branch tool and AI-agent tokens"}
+  ]
+}

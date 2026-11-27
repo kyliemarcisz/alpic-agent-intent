@@ -44,6 +44,16 @@ def level_for(score: float, incident: bool, cfg: dict) -> int:
     return lvl
 
 
+# The three stations that feed the forecast (see README). Supporting families roll up into Loaded slope.
+STATIONS = {"fresh_tracks": "Fresh tracks", "lift_line": "Lift line"}
+
+
+def stations_for(families) -> list[str]:
+    fam = set(families)
+    out = ["Loaded slope"] if fam - set(STATIONS) else []
+    return out + [STATIONS[f] for f in STATIONS if f in fam]
+
+
 def accounts(signals: pd.DataFrame, now: datetime, cfg: dict) -> pd.DataFrame:
     """Score every qualified account as of `now`, using only signals created before `now`."""
     hl = cfg["scoring"]["recency_half_life_days"]
@@ -70,6 +80,8 @@ def accounts(signals: pd.DataFrame, now: datetime, cfg: dict) -> pd.DataFrame:
             "incident_url": incident_rows[0].url if incident else "",
             "incident_title": incident_rows[0].title if incident else "",
             "top_signal_title": top.title, "top_signal_url": top.url, "top_signal_date": top.created_at[:10],
+            "stations": " + ".join(stations_for(g["family"])),
+            "n_stations": len(stations_for(g["family"])),
             "fresh_24h": len(last_24h),
             # who the new activity came from: users hitting problems (demand) vs the team building
             "fresh_24h_users": sum(1 for r in last_24h if r.author_association not in TEAM_ASSOC),

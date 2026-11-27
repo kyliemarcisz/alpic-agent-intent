@@ -1,0 +1,27 @@
+{
+  "station": "lift_line",
+  "captured": "2026-11-26",
+  "method": "ATS search (Ashby, Greenhouse, Lever) for roles that OWN a company's product MCP server or agent experience; roles using MCP internally are excluded. Production collector: agent_intent/stations.py::collect_lift_line.",
+  "items": [
+    {"org": "supabase", "company": "Supabase", "title": "Software Engineer - AI Tooling",
+     "url": "https://jobs.ashbyhq.com/supabase/0055f731-cffa-4c74-9c00-8abfa579873d",
+     "date": "2026-11-18", "date_quality": "page age (8 days on 2026-11-26)",
+     "evidence": "Owns the MCP server, agent skills and dashboard assistant; works with infra engineers on reliability, auth and hosting"},
+    {"org": "AssemblyAI", "company": "AssemblyAI", "title": "Software Engineer, Agent Experience",
+     "url": "https://job-boards.greenhouse.io/assemblyai/jobs/4744387005",
+     "date": "2026-10-16", "date_quality": "page age (41 days); still open on 2026-11-26",
+     "evidence": "Extend the MCP server, ship agent and MCP auth (OAuth and API keys), own llms.txt"},
+    {"org": "planetscale", "company": "PlanetScale", "title": "AI Developer Experience Engineer",
+     "url": "https://job-boards.greenhouse.io/planetscale/jobs/4463390009",
+     "date": "", "date_quality": "open on 2026-11-26, posting date not shown",
+     "evidence": "MCP server and CLI working in every agent; plugins in every MCP directory and AI marketplace"},
+    {"org": "GitGuardian", "company": "GitGuardian", "title": "Principal AI Engineer",
+     "url": "https://luongnv.com/job-alerts/reports/2026-11-14.html",
+     "date": "2026-10-31", "date_quality": "listing checked 2026-10-31 (third-party job report)",
+     "evidence": "Role works on the MCP server that lets AI agents work with GitGuardian"}
+  ],
+  "excluded": [
+    {"company": "WorkOS", "reason": "MCP auth vendor: partner or competitor, not a buyer"},
+    {"company": "Mews", "reason": "AI roles are internal GTM / ops builders, not product MCP"}
+  ]
+}

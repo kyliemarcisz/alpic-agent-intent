@@ -1,4 +1,6 @@
-# Outreach playbook
+# Outreach playbook: avalanche control
+
+Avalanche control teams trigger small, safe slides on purpose before a big one buries the run. Outreach here works the same way: reach the team while the pain is small and dated, before it becomes a public incident or a hand-rolled infra project. Per-lead cards with generated openers: [`output/the_descent.md`](output/the_descent.md).
 
 The workflow tells us **who** is feeling the agent problem and **what** they are stuck on, in public, with a date. The outreach reuses that evidence. Nothing is a cold pitch: every touch opens with their own GitHub thread.
 
@@ -9,7 +11,8 @@ The workflow tells us **who** is feeling the agent problem and **what** they are
 3. **Engineer first, buyer second.** The person in the thread validates the pain. The buyer (VP Eng, Head of Platform, Head of DevRel, or the AI/agents PM) signs. We reach the buyer only once we have something the engineer found useful.
 4. **Never pitch inside their GitHub issue.** Fine to answer a technical question in the thread if we genuinely can, with no link. Selling there burns trust with the whole community.
 5. **Speed is the edge.** Signals decay with a 12-day half-life in the score, and the sequence starts within 48 hours.
-6. **The Snow Report sets the day's queue.** Extreme = reach out today (and only with help, never "saw your incident"). A level-up to High or Considerable starts the sequence for that account. Fresh powder on an account already in sequence becomes the next touch's opening line. Fresh powder from **users** means "your customers are asking": lead with their demand. From the **team** means "you are building this now": lead with what they can skip.
+6. **Stacked slabs jump the queue.** Two or more stations (Loaded slope, Fresh tracks, Lift line) on one company start control work the same day, whatever the tier. Open with the most recent station: a Lift line opener names the role the hire will own; a Fresh tracks opener names the launch date.
+7. **The Snow Report sets the day's queue.** Extreme = reach out today (and only with help, never "saw your incident"). A level-up to High or Considerable starts the sequence for that account. Fresh powder on an account already in sequence becomes the next touch's opening line. Fresh powder from **users** means "your customers are asking": lead with their demand. From the **team** means "you are building this now": lead with what they can skip.
 
 ## Channel by contact type
 
@@ -22,21 +25,21 @@ The workflow tells us **who** is feeling the agent problem and **what** they are
 
 Emails come from verified sources (public commit email or a Clay/Apollo waterfall with validation), never guessed.
 
-## Sequence: Tier A (top 25%: score + team already engaged)
+## The descent: First chair (Tier A: score + team already engaged)
 
 Founder-led or GTM-engineer-led, fully custom, 12 business days.
 
 | Day | Channel | To | Touch |
 |---|---|---|---|
-| 0 | (internal) | | Run Alpic Agent Readiness scan on their docs + MCP server. If they ship an OSS server, deploy it on Alpic Cloud from their repo (live HTTPS endpoint, OAuth on). 30 min of work |
+| 0 | (internal) | | **Lift ticket**: run a Beacon check on their docs + MCP server. If they ship an OSS server, deploy it on Alpic Cloud from their repo (live HTTPS endpoint, OAuth on). 30 min of work |
 | 1 | X DM or LinkedIn note | Engineer | "Saw #1234 on remote OAuth refresh. We hit the same thing on 50+ servers. Ran your server through our scanner, 3 findings, want them?" |
 | 2 | Email | Engineer | The 3 findings as screenshots + the live remote endpoint URL they can paste into Claude or ChatGPT today. Single CTA: "worth 15 min?" |
 | 4 | LinkedIn connect | Buyer | "Your users filed N agent-access requests this month (links). We helped TwelveLabs and Bitmovin get live in ChatGPT and Claude without building infra." |
 | 6 | Email | Engineer | Short bump with one new datapoint (e.g. how their server scores vs a competitor's) |
 | 8 | Email | Buyer | Business case: agent traffic analytics, ChatGPT/Claude directory distribution, time saved vs hand-rolled OAuth + hosting. Offer a 2-week pilot |
-| 12 | Email | Both | Close the loop: "leaving the endpoint up until Friday, then I'll take it down" |
+| 12 | Email | Both | **Last chair**, close the loop: "leaving the endpoint up until Friday, then I'll take it down" |
 
-## Sequence: Tier B (next 25%)
+## The descent: Groomed run (Tier B)
 
 Semi-personalized: same structure, the scan is automated (Beacon / scanner output dropped into the template), no custom deployment.
 
@@ -45,9 +48,9 @@ Semi-personalized: same structure, the scan is automated (Beacon / scanner outpu
 | 1 | X DM or LinkedIn | Reference their thread + offer the scan |
 | 3 | Email | Scan results + one Alpic customer story that matches their category |
 | 6 | LinkedIn | Buyer touch with the demand evidence |
-| 10 | Email | Invite to Alpic office hours on remote MCP + OAuth, or a Skybridge workshop |
+| 10 | Email | **Last chair**: invite to Alpic office hours on remote MCP + OAuth, or a Skybridge workshop |
 
-## Tier C and everyone else
+## Base lodge (Tier C) and everyone else
 
 Nurture: follow on X, add to a "remote MCP and ChatGPT apps" newsletter segment, retarget on LinkedIn. Re-score weekly: they move to A or B the moment a second signal lands.
 

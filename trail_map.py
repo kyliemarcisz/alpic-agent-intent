@@ -18,6 +18,8 @@ import pandas as pd
 
 from agent_intent.forecast import COLOR, LEVELS
 
+STATIONS = ["Loaded slope", "Fresh tracks", "Lift line"]
+
 OUT = Path("output")
 W, H = 1600, 1000          # canvas
 MW = 980                   # map panel width
@@ -138,10 +140,15 @@ def panel_html(leads: pd.DataFrame, day: str) -> str:
         lv = LEVEL_OF[r.danger_level]
         fg = INK if lv <= 3 else PAPER
         role = re.split(r",| \(| on | at ", r.role)[0].strip()
+        fired = set(str(r.stations).split(" + "))
+        dots = "".join(f'<i class="{"on" if s in fired else ""}" title="{s}"></i>' for s in STATIONS)
+        name = r.name.split(" (")[0]
         rows.append(f'''<div class="row"><div class="num" style="background:{COLOR[lv]};color:{fg}">{i}</div>
-<div class="who"><div class="co">{e(r.company.split(" (")[0])}</div><div class="ct">{e(r.name)} · {e(role)}</div></div>
+<div class="who"><div class="co">{e(r.company.split(" (")[0])}<span class="run">{e(r.run)}</span></div><div class="ct">{e(name)} · {e(role)}</div></div>
+<div class="st">{dots}</div>
 <div class="lv" style="color:{COLOR[lv] if lv != 2 else '#B79A00'}">{e(r.danger_level)}</div></div>''')
     legend = "".join(f'<div class="lg"><span style="background:{c}"></span>{n}</div>' for _, n, c, _ in LEVELS)
+    legend += '<div class="lg sk"><i class="on"></i><i class="on"></i><i></i>Stations: Loaded slope · Fresh tracks · Lift line</div>'
     return f'''<div class="panel">
 <div class="tag">[ TRAIL MAP ]</div>
 <h1>Where MCP pressure<br>is building</h1>
@@ -171,7 +178,10 @@ h1{{font:800 40px/1.08 Inter;letter-spacing:-.02em;margin-top:16px}}
 .row:last-child{{border-bottom:0}}
 .num{{width:28px;height:28px;flex:none;display:grid;place-items:center;font:700 14px Inter;border:2px solid {INK}}}
 .who{{flex:1;min-width:0}} .co{{font:650 15px/1.2 Inter}} .ct{{font:400 12.5px/1.35 Inter;color:#5E6B68;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-.lv{{font:600 12px/1 'JetBrains Mono','DejaVu Sans Mono',monospace;letter-spacing:.04em;text-transform:uppercase}}
+.run{{font:500 11px/1 'JetBrains Mono','DejaVu Sans Mono',monospace;color:#5E6B68;margin-left:8px;letter-spacing:.02em}}
+.st{{display:flex;gap:3px}} .st i,.sk i{{width:9px;height:9px;border:1.5px solid {INK};display:inline-block}} .st i.on,.sk i.on{{background:{INK}}}
+.sk{{gap:3px}} .sk i:last-of-type{{margin-right:5px}}
+.lv{{width:96px;text-align:right;font:600 12px/1 'JetBrains Mono','DejaVu Sans Mono',monospace;letter-spacing:.04em;text-transform:uppercase}}
 .legend{{display:flex;gap:16px;flex-wrap:wrap;padding-top:18px;border-top:1px solid #E6ECE9;font:500 12px Inter;color:#5E6B68}}
 .lg{{display:flex;align-items:center;gap:6px}} .lg span{{width:12px;height:12px;display:inline-block}}
 .foot{{margin-top:14px;font:400 12px Inter;color:#5E6B68}} .foot b{{color:{INK}}}

@@ -124,6 +124,41 @@ scoring:
   official_mcp_repo_bonus: 3       # shipped-but-stuck pattern
   top_n: 25
 
+# ----------------------------------------------------------------------------- Snow study stations
+# Station 1 (Loaded slope) is the GitHub search above. Stations 2 and 3 score from dated snapshots
+# written by their collectors (agent_intent/stations.py).
+stations:
+  fresh_tracks:
+    weight: 3
+    snapshot: data/stations/fresh_tracks.json
+    alpic_product: "Beacon audit + agent analytics: they just shipped, the infra problems come next"
+  lift_line:
+    weight: 3
+    snapshot: data/stations/lift_line.json
+    alpic_product: "Studio + MCP Cloud: skip the hire's first quarter of infra work"
+
+# ----------------------------------------------------------------------------- Backcountry watch
+# Tier 2 seed accounts: scanned every run whatever their GitHub stars, promoted when a signal lands.
+watchlist:
+  duffelhq: Duffel
+  apivideo: api.video
+  deepgram: Deepgram
+  shotstack: Shotstack
+  AssemblyAI: AssemblyAI
+  muxinc: Mux
+  Photoroom: Photoroom
+  aircall: Aircall
+  frontapp: Front
+  gorgias: Gorgias
+  PandaDoc: PandaDoc
+  Typeform: Typeform
+  MewsSystems: Mews
+  cloudbeds: Cloudbeds
+  hotelbeds: Hotelbeds
+  CoverGenius: Cover Genius
+  socotra: Socotra
+  Boost-Insurance: Boost Insurance
+
 # Agent Avalanche Forecast (agent_intent/forecast.py)
 # Fixed thresholds on the account score, calibrated on the 2026-11-26 run so levels are
 # comparable day to day: Moderate ~ top 50%, Considerable ~ top 15%, High ~ top 3%.

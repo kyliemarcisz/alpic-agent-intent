@@ -12,7 +12,46 @@ from datetime import datetime, timezone
 import pandas as pd
 import yaml
 
-from agent_intent.forecast import accounts
+from agent_intent.forecast import accounts, stations_for
+
+# Pick the run: tier -> ski run + sequence (see OUTREACH.md, "The descent")
+RUN = {"A": "First chair", "B": "Groomed run", "C": "Base lodge"}
+DESCENT = {
+    "First chair": [("Day 0", "internal", "Lift ticket: Beacon check of their server + live remote endpoint on Alpic Cloud"),
+                    ("Day 1", "X DM / LinkedIn note", "Engineer: their thread + 'ran your server through Beacon, 3 findings, want them?'"),
+                    ("Day 2", "Email", "Engineer: findings as screenshots + the live endpoint URL. One CTA: 15 min"),
+                    ("Day 4", "LinkedIn connect", "Buyer: the demand evidence (links to their users' issues)"),
+                    ("Day 6", "Email", "Engineer: Fresh powder bump, the newest signal from the Snow Report"),
+                    ("Day 8", "Email", "Buyer: business case + 2-week pilot"),
+                    ("Day 12", "Email", "Last chair: 'leaving the endpoint up until Friday'")],
+    "Groomed run": [("Day 0", "internal", "Lift ticket: automated Beacon check"),
+                    ("Day 1", "X DM / LinkedIn", "Their thread + offer the Beacon results"),
+                    ("Day 3", "Email", "Results + one matching Alpic customer story"),
+                    ("Day 6", "LinkedIn", "Buyer: demand evidence"),
+                    ("Day 10", "Email", "Last chair: office hours on remote MCP + OAuth")],
+    "Base lodge": [("Weekly", "X follow + newsletter", "Nurture; promoted to a run the day a second station fires")],
+}
+
+
+def short(s: str, n: int = 60) -> str:
+    return s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + "..."
+
+
+def opener(r: dict, lift: str = "", fresh: str = "") -> tuple[str, str]:
+    """Touch 1, written from the lead's own signals. Never pitched inside their GitHub thread."""
+    first = r["name"].split()[0] if "to confirm" not in r["name"] else "there"
+    day = datetime.fromisoformat(r["signal_date"]).strftime("%b %-d")
+    co = r["company"].split(" (")[0]
+    body = [f"Hi {first}, the {day} thread on your MCP server (\"{short(r['signal'])}\") is a pattern "
+            f"we see a lot once a server goes remote."]
+    if fresh:
+        fd = datetime.fromisoformat(fresh[:10]).strftime("%b %-d")
+        body.append(f"Saw the {fd} changelog entry: usage tends to spike right after.")
+    if lift:
+        body.append(f"Noticed the {lift} opening as well; that hire usually inherits this infra.")
+    body.append("I ran your server through Beacon, Alpic's agent-readiness check, and have a few findings. "
+                "Want them? No call needed.")
+    return f"{co} MCP: Beacon findings", " ".join(body)
 
 sig = pd.read_csv("output/signals_qualified.csv").set_index("url")
 auto = pd.read_csv("output/leads.csv").set_index("org")
@@ -32,10 +71,15 @@ for l in spec["leads"]:
     top = sig.loc[l["signals"][0]]
     a = auto.loc[l["org"]] if l["org"] in auto.index else None
     c = l["contact"]
+    st = stations_for(s["family"])
     rows.append({
         "tier": l["tier"],
+        "run": RUN[l["tier"]],
+        "stations": " + ".join(st),
+        "avalanche_risk": "Stacked slab" if len(st) >= 2 else "",
+        "play": l.get("play", "Scale"),
         "danger_level": fc.loc[l["org"], "level_name"],
-        "score": round(float(a["score"]), 1) if a is not None else None,
+        "score": round(float(a["score"] if a is not None else fc.loc[l["org"], "score"]), 1),
         "name": c["name"],
         "role": c["role"],
         "company": l["company"],
@@ -47,19 +91,39 @@ for l in spec["leads"]:
         "signal_date": top["created_at"][:10],
         "signal_family": top["family"],
         "supporting_signals": " | ".join(f"{d[:10]} {u}" for u, d in zip(s.index, s["created_at"]) if u != l["signals"][0]),
-        "signals_30d_total": int(a["n_signals"]) if a is not None else len(l["signals"]),
+        "signals_30d_total": int(a["n_signals"] if a is not None else fc.loc[l["org"], "n_signals"]),
         "why_now": " ".join(l["why_now"].split()),
         "alpic_angle": l["alpic_angle"],
         "buyer_to_multithread": l["buyer_to_multithread"],
     })
 
+for r, l in zip(rows, spec["leads"]):
+    s = sig.loc[l["signals"]]
+    pick = lambda f: s[s["family"] == f]["title"].iloc[0] if (s["family"] == f).any() else ""
+    fr = s[s["family"] == "fresh_tracks"]["created_at"]
+    r["opener_subject"], r["opener_body"] = opener(r, pick("lift_line"), fr.iloc[0] if len(fr) else "")
 df = pd.DataFrame(rows)
 df["tier_rank"] = df["tier"].map({"A": 0, "B": 1, "C": 2})
 df = df.sort_values(["tier_rank", "score"], ascending=[True, False]).drop(columns="tier_rank")
 df.to_csv("output/final_leads.csv", index=False)
 
-md = ["| # | Tier (danger) | Name | Role | Company | Signal (date) | Why now |", "|---|---|---|---|---|---|---|"]
+md = ["| # | Run (danger) | Stations | Name | Role | Company | Signal (date) | Why now |",
+      "|---|---|---|---|---|---|---|---|"]
 for i, r in enumerate(df.itertuples(), 1):
-    md.append(f"| {i} | {r.tier} ({r.danger_level}) | {r.name} | {r.role} | {r.company} | [{r.signal}]({r.signal_link}) ({r.signal_date}) | {r.why_now} |")
+    md.append(f"| {i} | {r.run} ({r.danger_level}) | {r.stations} | {r.name} | {r.role} | {r.company} | "
+              f"[{r.signal}]({r.signal_link}) ({r.signal_date}) | {r.why_now} |")
 Path("output/final_leads.md").write_text("\n".join(md) + "\n")
-print(df[["tier", "danger_level", "score", "name", "company", "signal_date", "signal_family"]].to_string(index=False))
+
+# The descent: one outreach card per lead (opener + dated sequence)
+D = ["# The descent: outreach per lead", "",
+     "Generated by build_leads.py from each lead's own signal. Day 0 is the day the account enters the run.", ""]
+for i, r in enumerate(df.itertuples(), 1):
+    D += [f"## {i}. {r.company}: {r.name}, {r.role}",
+          f"**{r.run}** · danger {r.danger_level} · stations: {r.stations}{' · **' + r.avalanche_risk + '**' if r.avalanche_risk else ''} · play: {r.play}", "",
+          f"Why now: {r.why_now}", "",
+          f"**Subject:** {r.opener_subject}  ", f"{r.opener_body}", "",
+          "| When | Channel | Touch |", "|---|---|---|"]
+    D += [f"| {d} | {c} | {x} |" for d, c, x in DESCENT[r.run]]
+    D += [f"", f"Buyer to multithread: {r.buyer_to_multithread}", ""]
+Path("output/the_descent.md").write_text("\n".join(D))
+print(df[["run", "danger_level", "stations", "score", "name", "company", "signal_date"]].to_string(index=False))

@@ -24,9 +24,27 @@ leads:
     alpic_angle: "MCP Cloud (team-aware OAuth, protocol compliance) + Beacon audit of tool outputs before the next trust incident"
     buyer_to_multithread: "Head of Product / VP Engineering"
 
+  - org: AssemblyAI
+    company: AssemblyAI
+    tier: A
+    contact: {login: hsingh-aai, name: "hsingh-aai (name to confirm)", role: "Top committer on assemblyai-mcp (16 PRs since Sept), AssemblyAI collaborator", source: "https://github.com/hsingh-aai"}
+    signals:
+      - https://github.com/AssemblyAI/assemblyai-mcp/issues/114
+      - https://github.com/AssemblyAI/assemblyai-mcp/issues/132
+      - https://www.assemblyai.com/docs/mcp-server
+      - https://job-boards.greenhouse.io/assemblyai/jobs/4744387005
+    why_now: >
+      All three stations fired. They launched a hosted MCP server on Nov 3, are hiring a Software Engineer,
+      Agent Experience, and the repo took 70+ issues in November: OAuth sign-in that one request can knock
+      out for every user (Nov 21), outputs too big for Claude Code's MCP limit (Nov 25), billing and SSRF
+      reports. A 2-star repo the star filter would miss; the Backcountry watch caught it.
+    alpic_angle: "MCP Cloud (hardened OAuth, rate limits, output sizing) + Beacon audit; the new Agent Experience hire starts on product, not infra"
+    buyer_to_multithread: "Hiring manager for Agent Experience / VP Developer Experience"
+
   - org: Altinity
     company: Altinity (managed ClickHouse)
     tier: A
+    play: Ship
     contact: {login: BorisTyshkevich, name: Boris Tyshkevich, role: "Engineer, owner of altinity-mcp (title to confirm)", source: "https://github.com/BorisTyshkevich"}
     signals:
       - https://github.com/Altinity/altinity-mcp/issues/205
@@ -102,9 +120,12 @@ leads:
       - https://github.com/supabase/mcp/issues/596
       - https://github.com/supabase/mcp/issues/589
       - https://github.com/supabase/mcp/issues/580
+      - https://jobs.ashbyhq.com/supabase/0055f731-cffa-4c74-9c00-8abfa579873d
+      - https://supabase.com/changelog/branch-merge-requires-production-write
     why_now: >
-      27 issues on supabase/mcp this month, several about the hosted connection: HTTP auth errors that
-      point users to the wrong fix (Nov 22) and hosted edge-function deploys failing (Nov 21).
+      All three stations fired. 27 issues on supabase/mcp this month, several about the hosted connection
+      (HTTP auth errors that point users to the wrong fix, Nov 22). A changelog entry tightened what the MCP
+      can merge (Nov 16), and they are hiring a Software Engineer, AI Tooling (posted Nov 18).
       Strong engineering team, so the pitch is audit and analytics, not hosting.
     alpic_angle: "Agent Readiness + Beacon audit across Claude / ChatGPT / Cursor clients, agent-traffic analytics"
     buyer_to_multithread: "Head of AI / DevRel lead"
@@ -155,6 +176,7 @@ leads:
   - org: apify
     company: Apify
     tier: C
+    play: Partner
     contact: {login: jirispilka, name: Jiří Spilka, role: "AI Engineer at Apify", source: "https://github.com/jirispilka"}
     signals:
       - https://github.com/apify/apify-mcp-server/issues/1960
@@ -165,3 +187,18 @@ leads:
       and ChatGPT / Claude distribution of its Actors.
     alpic_angle: "Partnership: agent-traffic analytics + ChatGPT / Claude directory distribution; co-marketing"
     buyer_to_multithread: "Head of Partnerships / CEO"
+
+  - org: GitGuardian
+    company: GitGuardian
+    tier: C
+    play: Ship
+    contact: {login: matthieubellon, name: Mathieu Bellon, role: Senior Product Manager, source: "https://github.com/GitGuardian/ggmcp", linkedin: "https://www.linkedin.com/in/matthieubellon"}
+    signals:
+      - https://github.com/GitGuardian/ggmcp/issues/253
+      - https://luongnv.com/job-alerts/reports/2026-11-14.html
+    why_now: >
+      Two stations: users ask for a patched MCP server image (Nov 24) while GitGuardian hires a Principal AI
+      Engineer (seen Oct 31, via a job-alert aggregator). The PM is shipping PRs on ggmcp himself, so the
+      server is a product bet without a dedicated platform team yet.
+    alpic_angle: "MCP Cloud so releases, images and auth stop depending on one PM's PRs"
+    buyer_to_multithread: "VP Product / Head of AI"

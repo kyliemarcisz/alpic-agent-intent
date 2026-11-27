@@ -127,9 +127,20 @@ class Pipeline:
                       and h["owner"]["login"].lower() not in excl
                       and "mcp" not in h["owner"]["login"].lower()]
         uniq = {r["full_name"]: r for r in repos}
+        # Backcountry watch: seed accounts are scanned whatever their stars (an official MCP
+        # repo of a real company can have 2 stars). Appended last so earlier batches stay cached.
+        self.watch_only_repos: set[str] = set()
+        watch = list((self.cfg.get("watchlist") or {}).keys())
+        for i in range(0, len(watch), 20):
+            q = " ".join(f"user:{o}" for o in watch[i:i + 20]) + " mcp in:name fork:false"
+            for h in self.gh.search_repos(q, max_items=100):
+                if h["full_name"] not in uniq:
+                    uniq[h["full_name"]] = h
+                    self.watch_only_repos.add(h["full_name"])
         for r in uniq.values():
             self.repo_meta[r["full_name"]] = r
-        self.log(f"  [official_mcp_repos] {len(uniq)} org-owned MCP repos pushed since {start}")
+        self.log(f"  [official_mcp_repos] {len(uniq)} org-owned MCP repos "
+                 f"({len(self.watch_only_repos)} added by the Backcountry watch)")
         return list(uniq.values())
 
     def collect(self) -> list[Signal]:
@@ -205,7 +216,12 @@ class Pipeline:
         reviewed = {o.lower() for o in (self.cfg.get("reviewed_exclude") or {})}
         excl_words = [w.lower() for w in f["exclude_name_contains"]]
         cand = [s for s in signals if s.org.lower() not in excl_orgs and "mcp" not in s.org.lower()]
-        flag = self._flagships(list({s.org for s in cand}))  # stable batches -> cache hits
+        watch_only = getattr(self, "watch_only_repos", set())
+        flag = self._flagships(list({s.org for s in cand if s.repo not in watch_only}))  # stable batches
+        watch = {o.lower() for o in (self.cfg.get("watchlist") or {})}
+        missing = sorted({s.org for s in cand if s.org.lower() in watch} - set(flag))
+        if missing:
+            flag.update(self._flagships(missing))
         specs = self.cfg["signals"]
 
         def title_ok(s):
@@ -221,6 +237,9 @@ class Pipeline:
         self.reject_reason: dict[str, str] = {}
         for o in orgs:
             m = flag.get(o)
+            if o.lower() in watch:  # seed accounts were qualified by hand
+                keep_orgs.add(o)
+                continue
             if not m:
                 self.reject_reason[o] = "not an org / no public repos"; continue
             if m["owner"]["type"] != f["owner_type"]:
@@ -343,8 +362,9 @@ class Pipeline:
             sigs = acc["signals"]
             om = self.gh.org(org) or {}  # optional: REST may be restricted
             if not om.get("blog"):
-                om["blog"] = self.flagship[org].get("homepage") or next((self.repo_meta[s.repo].get("homepage") for s in sigs
-                                   if self.repo_meta[s.repo].get("homepage")), "")
+                om["blog"] = (self.flagship.get(org) or {}).get("homepage") or next(
+                    (self.repo_meta[s.repo].get("homepage") for s in sigs
+                     if s.repo in self.repo_meta and self.repo_meta[s.repo].get("homepage")), "")
             team = self._team_members(org, sigs)
             mcp_repo = self._official_mcp_repo(org)
             score = self._org_score(sigs)  # re-scored: team PRs may have been added
@@ -357,7 +377,7 @@ class Pipeline:
             evidence = ("engaged on signal threads" if team else
                         f"top committer to {mcp_repo or sigs[0].repo} (90d)") if contact else ""
             u = (self.gh.user(contact) if contact else None) or {}
-            stars = self.flagship[org]["stargazers_count"]
+            stars = (self.flagship.get(org) or {}).get("stargazers_count", 0)
             top = sigs[0]
             fams = Counter(s.family for s in sigs)
             out.append(Lead(
@@ -387,6 +407,10 @@ class Pipeline:
         self.log(f"window {self.start.date()} -> {self.now.date()}")
         raw = self.collect()
         q = self.qualify(raw)
+        from .stations import load_station_signals
+        stations = load_station_signals(self.cfg, self.start, self.now)
+        self.log(f"stations: {len(stations)} Fresh tracks / Lift line signals from snapshots")
+        q = q + stations
         scored = self.score(q)
         leads = self.leads(scored)
         return raw, q + self.extra_signals, leads

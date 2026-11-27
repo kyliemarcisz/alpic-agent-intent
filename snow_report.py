@@ -72,11 +72,12 @@ def build(as_of: str | None):
     moves = moves.sort_values(["delta", "score"], ascending=[False, False]).head(6)
     fresh = today[(today["fresh_24h"] > 0) & (today["level"] >= FOCUS)]
     fresh = fresh.sort_values(["fresh_24h_users", "score"], ascending=False).head(6)  # user demand first
+    slabs = today[today["n_stations"] >= 2].sort_values(["n_stations", "score"], ascending=False).head(6)
     top = today.head(5)
     counts = today["level"].value_counts().to_dict()
 
     return dict(day=day, now=now, source=source, today=today, warnings=warnings, moves=moves,
-                fresh=fresh, top=top, counts=counts, who=who, n=len(today))
+                fresh=fresh, slabs=slabs, top=top, counts=counts, who=who, n=len(today))
 
 
 # ------------------------------------------------------------------ renderers
@@ -104,6 +105,13 @@ def to_markdown(r) -> str:
             c, n = who(x.org)
             L.append(f"- **{c}**{f' ({n})' if n else ''}: [{x.incident_title}]({x.incident_url})")
         L.append("")
+    L += ["## Stacked slabs: 2+ stations fired (Loaded slope, Fresh tracks, Lift line)"]
+    for x in r["slabs"].itertuples():
+        c, n = who(x.org)
+        L.append(f"- **{c}** ({NAME[x.level]}): {x.stations}{f', contact {n}' if n else ''}")
+    if not len(r["slabs"]):
+        L.append("- None today.")
+    L.append("")
     L.append("## Level changes since yesterday")
     for x in r["moves"].itertuples():
         c, n = who(x.org)
@@ -183,6 +191,15 @@ def to_html(r) -> str:
         row(who(x.org)[0], who(x.org)[1],
             f'<span class="from">{NAME.get(x.prev_level, "new")}</span><span class="arrow">→</span>{pill(x.level)}')
         for x in r["moves"].itertuples()) or '<div class="empty">No level changes.</div>'
+    def marks(x):
+        on = set(x.stations.split(" + "))
+        return '<span class="mk">' + "".join(
+            f'<i class="{"on" if s in on else ""}"></i>' for s in ("Loaded slope", "Fresh tracks", "Lift line")) + "</span>"
+
+    slabs = "".join(
+        row(who(x.org)[0], who(x.org)[1], f'{marks(x)}{pill(x.level)}', x.stations)
+        for x in r["slabs"].itertuples()) or '<div class="empty">No stacked slabs today.</div>'
+
     def split(x):
         u, t = x.fresh_24h_users, x.fresh_24h_team
         seg = []
@@ -224,6 +241,7 @@ h2{{font:600 12px/1 'JetBrains Mono','DejaVu Sans Mono',monospace;letter-spacing
 .pill{{font:600 12px/1 Inter;padding:6px 10px;border-radius:999px}}
 .from{{font:500 12px/1 Inter;color:var(--muted)}} .arrow{{color:var(--muted)}}
 .fr{{text-align:right;margin-right:4px}} .fn{{font:700 14px/1.2 Inter}} .fs{{font:500 12px/1.3 Inter;color:var(--muted);margin-top:2px}}
+.mk{{display:flex;gap:3px;margin-right:6px}} .mk i{{width:9px;height:9px;border:1.5px solid var(--ink);display:inline-block}} .mk i.on{{background:var(--ink)}}
 .su{{color:#C7084F;font-weight:600}} .st{{color:#0E7C76;font-weight:600}}
 .explain{{font:400 13px/1.5 Inter;color:var(--muted);margin:-2px 0 6px}}
 .empty{{font:400 14px Inter;color:var(--muted);padding:10px 0}}
@@ -234,6 +252,8 @@ h2{{font:600 12px/1 'JetBrains Mono','DejaVu Sans Mono',monospace;letter-spacing
 <div class="meta">{r['day']:%a, %b %d, %Y} · {r['n']} companies on the mountain · GitHub, last 30 days</div></div>
 <div class="scale">{scale}</div>
 {warn}
+<section><h2>Stacked slabs · 2+ stations fired</h2>
+<div class="explain">Stations: <b>Loaded slope</b> (issues on their MCP repo) · <b>Fresh tracks</b> (MCP / agent launch in the changelog) · <b>Lift line</b> (hiring to own their MCP or agent experience). Two or more stacked = start control work today.</div>{slabs}</section>
 <section><h2>Level changes since yesterday</h2>{moves}</section>
 <section><h2>Fresh powder · new GitHub activity, last 24h</h2>
 <div class="explain">New MCP issues and pull requests since yesterday. <span class="su">Users</span> = demand, the strongest buying signal. <span class="st">Team</span> = they are building it themselves.</div>{fresh}</section>
