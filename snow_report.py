@@ -1,4 +1,4 @@
-"""Daily Snow Report: what changed on the mountain since yesterday.
+"""Daily Agent Avalanche Forecast: who to contact today, and why.
 
     python snow_report.py --as-of 2026-11-26
     SLACK_WEBHOOK_URL=... python snow_report.py     # also posts to Slack
@@ -82,63 +82,60 @@ def build(as_of: str | None):
     top = today.head(5)
     counts = today["level"].value_counts().to_dict()
 
+    # The one list that matters: who to contact today. Our 10 leads + watchlist, plus any public incident.
+    acts = {}
+    for x in today.itertuples():
+        ours = x.org in contacts
+        why, nxt, link = [], "", ""
+        if x.level == 5:
+            why.append(f"Public incident: {short(str(x.incident_title).split(' (')[0])}")
+            nxt, link = "Reach out today with help, not a pitch", x.incident_url
+        if ours and x.delta > 0:
+            why.append(f"Heating up: {NAME.get(x.prev_level, 'new')} to {NAME[x.level]} since yesterday")
+        if ours and x.fresh_24h_users:
+            n = x.fresh_24h_users
+            why.append(f"{n} new issues from users since yesterday" if n > 1 else "1 new issue from a user since yesterday")
+            link = link or x.fresh_24h_urls.split(" | ")[0]
+        if why:
+            tier = contacts[x.org]["tier"] if ours else ""
+            nxt = nxt or ("Send the approved first message today" if tier in ("A", "B")
+                          else "Watchlist: consider adding to the lead list")
+            acts[x.org] = dict(org=x.org, level=x.level, why=why, next=nxt, link=link, lead=tier in ("A", "B"),
+                               heating=ours and x.delta > 0, users=x.fresh_24h_users, score=x.score)
+    # incident first, then accounts heating up, then leads before watchlist, then most user demand
+    actions = sorted(acts.values(), key=lambda a: (a["level"] != 5, not a["heating"], not a["lead"],
+                                                   -a["users"], -a["score"]))[:5]
+    radar = today[(~today["org"].isin(list(contacts))) & (today["delta"] > 0) & (today["level"] >= FOCUS)
+                  & (today["level"] < 5)].sort_values("score", ascending=False).head(3)
+
     return dict(day=day, now=now, source=source, today=today, warnings=warnings, moves=moves,
-                fresh=fresh, slabs=slabs, top=top, counts=counts, who=who, n=len(today))
+                fresh=fresh, slabs=slabs, top=top, counts=counts, who=who, n=len(today),
+                actions=actions, radar=radar)
+
+
+def short(s: str, n: int = 90) -> str:
+    s = str(s)
+    return s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + "..."
 
 
 # ------------------------------------------------------------------ renderers
-def split_label(x) -> str:
-    """'11 new: 3 from users, 8 from the team' (zero parts dropped)."""
-    parts = []
-    if x.fresh_24h_users:
-        parts.append(f"{x.fresh_24h_users} from {'a user' if x.fresh_24h_users == 1 else 'users'}")
-    if x.fresh_24h_team:
-        parts.append(f"{x.fresh_24h_team} from the team")
-    if len(parts) == 1:
-        return f"{x.fresh_24h} new, all from {'users' if x.fresh_24h_users else 'the team'}" \
-            if x.fresh_24h > 1 else f"1 new, from {'a user' if x.fresh_24h_users else 'the team'}"
-    return f"{x.fresh_24h} new: " + ", ".join(parts)
-
-
 def to_markdown(r) -> str:
     who = r["who"]
-    L = [f"# Snow Report, {r['day']:%a %b %d, %Y}",
-         f"{r['n']} companies on the mountain. " + " · ".join(
-             f"{NAME[l]} {r['counts'].get(l, 0)}" for l, *_ in reversed(LEVELS)), ""]
-    if len(r["warnings"]):
-        L.append("## Avalanche warning")
-        for x in r["warnings"].itertuples():
-            c, n = who(x.org)
-            L.append(f"- **{c}**{f' ({n})' if n else ''}: [{x.incident_title}]({x.incident_url})")
-        L.append("")
-    L += ["## Stacked slabs: 2+ stations fired (Loaded slope, Fresh tracks, Lift line)"]
-    for x in r["slabs"].itertuples():
-        c, n = who(x.org)
-        L.append(f"- **{c}** ({NAME[x.level]}): {x.stations}{f', contact {n}' if n else ''}")
-    if not len(r["slabs"]):
-        L.append("- None today.")
-    L.append("")
-    L.append("## Level changes since yesterday")
-    for x in r["moves"].itertuples():
-        c, n = who(x.org)
-        arrow = "up" if x.delta > 0 else "down"
-        L.append(f"- **{c}** {NAME.get(x.prev_level, 'new')} to {NAME[x.level]} ({arrow})"
-                 f"{f', contact {n}' if n else ''}")
-    if not len(r["moves"]):
-        L.append("- No level changes.")
-    L += ["", "## Fresh powder: new GitHub activity in the last 24h",
-          "_New MCP issues and pull requests since yesterday. Users = demand (strongest buying signal). "
-          "Team = they are building it themselves._", ""]
-    for x in r["fresh"].itertuples():
-        c, _ = who(x.org)
-        t, u = x.fresh_24h_titles.split(" | ")[0], x.fresh_24h_urls.split(" | ")[0]
-        L.append(f"- **{c}** ({NAME[x.level]}): {split_label(x)}. Latest: [{t}]({u})")
-    L += ["", "## Top runs today"]
-    for i, x in enumerate(r["top"].itertuples(), 1):
-        c, n = who(x.org)
-        L.append(f"{i}. **{c}** {NAME[x.level]}, score {x.score:.1f}{f', contact {n}' if n else ''}")
-    L += ["", f"_Yesterday from {r['source']}. Levels: Low < 3 < Moderate < 8 < Considerable < 18 < High; "
-              f"Extreme = public incident._"]
+    L = [f"# Agent Avalanche Forecast, {r['day']:%a %b %d, %Y}",
+         f"{len(r['actions'])} accounts to contact today · {r['n']} companies tracked on GitHub", "",
+         "## Who to contact today"]
+    for i, a in enumerate(r["actions"], 1):
+        c, n = who(a["org"])
+        link = f" ([link]({a['link']}))" if a["link"] else ""
+        L.append(f"{i}. **{c}**{f' · {n}' if n else ''} ({NAME[a['level']]}): {'; '.join(a['why'])}{link}. "
+                 f"Next: {a['next']}.")
+    if not r["actions"]:
+        L.append("Nothing new on our accounts today.")
+    if len(r["radar"]):
+        L += ["", "## New on the radar",
+              ", ".join(f"{x.org} ({NAME[x.level]})" for x in r["radar"].itertuples())]
+    L += ["", "_Danger level = how much public MCP pain an account showed this month: "
+              "Moderate, Considerable, High, Extreme (a public incident)._"]
     return "\n".join(L) + "\n"
 
 
@@ -146,26 +143,17 @@ def to_slack(r) -> dict:
     who = r["who"]
     emoji = {1: ":large_green_circle:", 2: ":large_yellow_circle:", 3: ":large_orange_circle:",
              4: ":red_circle:", 5: ":black_circle:"}
-    b = [{"type": "header", "text": {"type": "plain_text", "text": f"Snow Report, {r['day']:%a %b %d}"}},
-         {"type": "context", "elements": [{"type": "mrkdwn", "text": f"{r['n']} companies on the mountain · " + " · ".join(
-             f"{emoji[l]} {r['counts'].get(l, 0)}" for l, *_ in reversed(LEVELS))}]}]
-    for x in r["warnings"].itertuples():
-        c, n = who(x.org)
-        b.append({"type": "section", "text": {"type": "mrkdwn",
-                  "text": f"{emoji[5]} *Avalanche warning: {c}*{f' · {n}' if n else ''}\n<{x.incident_url}|{x.incident_title}>"}})
-    b.append({"type": "divider"})
     lines = []
-    for x in r["moves"].itertuples():
-        c, n = who(x.org)
-        lines.append(f"{emoji[x.level]} *{c}* {NAME.get(x.prev_level, 'new')} → {NAME[x.level]}{f' · {n}' if n else ''}")
-    b.append({"type": "section", "text": {"type": "mrkdwn", "text": "*Level changes*\n" + ("\n".join(lines) or "None")}})
-    lines = []
-    for x in r["fresh"].itertuples():
-        c, _ = who(x.org)
-        t, u = x.fresh_24h_titles.split(" | ")[0], x.fresh_24h_urls.split(" | ")[0]
-        lines.append(f"{emoji[x.level]} *{c}* · {split_label(x)}\n      Latest: <{u}|{t[:80]}>")
-    b.append({"type": "section", "text": {"type": "mrkdwn", "text": "*Fresh powder: new GitHub activity, last 24h*\n"
-              "_Users = demand. Team = building it themselves._\n" + ("\n".join(lines) or "None")}})
+    for a in r["actions"]:
+        c, n = who(a["org"])
+        why = "; ".join(a["why"])
+        why = f"<{a['link']}|{why}>" if a["link"] else why
+        lines.append(f"{emoji[a['level']]} *{c}*{f' · {n}' if n else ''}\n      {why}\n      _Next: {a['next']}_")
+    b = [{"type": "header", "text": {"type": "plain_text", "text": f"Who to contact today, {r['day']:%a %b %d}"}},
+         {"type": "section", "text": {"type": "mrkdwn", "text": "\n".join(lines) or "Nothing new on our accounts today."}}]
+    if len(r["radar"]):
+        b.append({"type": "context", "elements": [{"type": "mrkdwn", "text": "New on the radar: " + ", ".join(
+            f"{x.org} ({NAME[x.level]})" for x in r["radar"].itertuples())}]})
     return {"blocks": b}
 
 
@@ -177,93 +165,54 @@ def to_html(r) -> str:
         fg = "#071717" if l in (1, 2, 3) else "#FFFFFF"
         return f'<span class="pill" style="background:{COLOR[l]};color:{fg}">{NAME[l]}</span>'
 
-    def row(company, contact, right, sub="", url=""):
-        title = f'<a href="{e(url)}">{e(sub)}</a>' if url else e(sub)
-        return (f'<div class="row"><div class="l"><div class="co">{e(company)}'
-                f'{f"<span class=who> · {e(contact)}</span>" if contact else ""}</div>'
-                f'{f"<div class=sub>{title}</div>" if sub else ""}</div><div class="r">{right}</div></div>')
+    rows = ""
+    for i, a in enumerate(r["actions"], 1):
+        c, n = who(a["org"])
+        why = "<br>".join(e(w) for w in a["why"])
+        if a["link"]:
+            why = f'<a href="{e(a["link"])}">{why}</a>'
+        warn = " warn" if a["level"] == 5 else ""
+        rows += (f'<div class="row{warn}"><div class="num">{i}</div><div class="l">'
+                 f'<div class="co">{e(c)}{f"<span class=who> · {e(n)}</span>" if n else ""}</div>'
+                 f'<div class="why">{why}</div><div class="next">Next: {e(a["next"])}</div></div>'
+                 f'<div class="r">{pill(a["level"])}</div></div>')
+    rows = rows or '<div class="empty">Nothing new on our accounts today.</div>'
+    radar = ""
+    if len(r["radar"]):
+        radar = ('<div class="radar"><b>New on the radar:</b> ' + ", ".join(
+            f"{e(x.org)} ({NAME[x.level]})" for x in r["radar"].itertuples()) + "</div>")
 
-    scale = "".join(
-        f'<div class="seg"><div class="bar" style="background:{c}"></div><div class="n">{r["counts"].get(l, 0)}</div>'
-        f'<div class="lab">{n}</div></div>' for l, n, c, _ in LEVELS)
-
-    warn = "".join(
-        f'<div class="warn"><div class="wtag">[ AVALANCHE WARNING ]</div>'
-        f'<div class="wco">{e(who(x.org)[0])}<span class="who"> · {e(who(x.org)[1])}</span></div>'
-        f'<a class="wlink" href="{e(x.incident_url)}">{e(x.incident_title)}</a></div>'
-        for x in r["warnings"].itertuples())
-
-    moves = "".join(
-        row(who(x.org)[0], who(x.org)[1],
-            f'<span class="from">{NAME.get(x.prev_level, "new")}</span><span class="arrow">→</span>{pill(x.level)}')
-        for x in r["moves"].itertuples()) or '<div class="empty">No level changes.</div>'
-    def marks(x):
-        on = set(x.stations.split(" + "))
-        return '<span class="mk">' + "".join(
-            f'<i class="{"on" if s in on else ""}"></i>' for s in ("Loaded slope", "Fresh tracks", "Lift line")) + "</span>"
-
-    slabs = "".join(
-        row(who(x.org)[0], who(x.org)[1], f'{marks(x)}{pill(x.level)}', x.stations)
-        for x in r["slabs"].itertuples()) or '<div class="empty">No stacked slabs today.</div>'
-
-    def split(x):
-        u, t = x.fresh_24h_users, x.fresh_24h_team
-        seg = []
-        if u:
-            seg.append(f'<span class="su">{u} user{"s" if u != 1 else ""}</span>')
-        if t:
-            seg.append(f'<span class="st">{t} team</span>')
-        return (f'<div class="fr"><div class="fn">{x.fresh_24h} new</div>'
-                f'<div class="fs">{" · ".join(seg)}</div></div>')
-
-    fresh = "".join(
-        row(who(x.org)[0], "", f'{split(x)}{pill(x.level)}',
-            "Latest: " + x.fresh_24h_titles.split(" | ")[0], x.fresh_24h_urls.split(" | ")[0])
-        for x in r["fresh"].itertuples()) or '<div class="empty">No fresh snow.</div>'
-
-    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Snow Report {r['day']}</title>
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Agent Avalanche Forecast {r['day']}</title>
 <style>
-:root{{--ink:#071717;--paper:#F7FAF7;--line:#E2E8E4;--muted:#5E6B68;--mag:#C7084F;--cyan:#89F0EB;--lime:#E3FFC5}}
+:root{{--ink:#071717;--line:#E2E8E4;--muted:#5E6B68;--mag:#C7084F;--cyan:#89F0EB}}
 *{{box-sizing:border-box;margin:0;padding:0}}
 body{{background:#EEF3F0;font-family:Inter,system-ui,sans-serif;color:var(--ink);padding:40px}}
 .card{{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}}
-.top{{background:var(--ink);color:#fff;padding:28px 32px 24px;position:relative;overflow:hidden}}
-.top:after{{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(137,240,235,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(137,240,235,.07) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}}
+.top{{background:var(--ink);color:#fff;padding:28px 32px 24px}}
 .tag{{font:500 12px/1 'JetBrains Mono','DejaVu Sans Mono',monospace;letter-spacing:.08em;color:var(--cyan)}}
 h1{{font:700 30px/1.15 Inter,sans-serif;margin-top:10px;letter-spacing:-.01em}}
 .meta{{font:400 14px/1.4 Inter;color:#B9C7C4;margin-top:6px}}
-.scale{{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:22px 32px;border-bottom:1px solid var(--line)}}
-.bar{{height:6px;border-radius:2px}} .seg .n{{font:700 22px/1 Inter;margin-top:10px}} .seg .lab{{font:500 12px/1.3 Inter;color:var(--muted);margin-top:4px}}
-.warn{{margin:22px 32px 0;padding:16px 18px;border-radius:12px;background:#FFF4F6;border:1px solid #F3C6D3}}
-.wtag{{font:600 11px/1 'JetBrains Mono','DejaVu Sans Mono',monospace;letter-spacing:.08em;color:var(--mag)}}
-.wco{{font:700 17px/1.3 Inter;margin-top:8px}} .wlink{{display:block;font:400 14px/1.45 Inter;color:var(--ink);margin-top:4px;text-decoration:none}}
-section{{padding:22px 32px 6px}}
-h2{{font:600 12px/1 'JetBrains Mono','DejaVu Sans Mono',monospace;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}}
-.row{{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}}
+section{{padding:8px 32px 8px}}
+.row{{display:flex;align-items:flex-start;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}}
 .row:last-child{{border-bottom:0}}
-.co{{font:600 15px/1.3 Inter}} .who{{font-weight:400;color:var(--muted)}}
-.sub,.sub a{{font:400 13px/1.4 Inter;color:var(--muted);text-decoration:none;margin-top:2px}}
-.r{{display:flex;align-items:center;gap:8px;white-space:nowrap}}
-.pill{{font:600 12px/1 Inter;padding:6px 10px;border-radius:999px}}
-.from{{font:500 12px/1 Inter;color:var(--muted)}} .arrow{{color:var(--muted)}}
-.fr{{text-align:right;margin-right:4px}} .fn{{font:700 14px/1.2 Inter}} .fs{{font:500 12px/1.3 Inter;color:var(--muted);margin-top:2px}}
-.mk{{display:flex;gap:3px;margin-right:6px}} .mk i{{width:9px;height:9px;border:1.5px solid var(--ink);display:inline-block}} .mk i.on{{background:var(--ink)}}
-.su{{color:#C7084F;font-weight:600}} .st{{color:#0E7C76;font-weight:600}}
-.explain{{font:400 13px/1.5 Inter;color:var(--muted);margin:-2px 0 6px}}
-.empty{{font:400 14px Inter;color:var(--muted);padding:10px 0}}
-.foot{{padding:18px 32px 24px;font:400 12px/1.5 Inter;color:var(--muted);border-top:1px solid var(--line);margin-top:16px;display:flex;justify-content:space-between}}
+.row.warn{{background:#FFF4F6;margin:0 -32px;padding:18px 32px}}
+.num{{font:700 15px/1 'JetBrains Mono',monospace;color:var(--muted);width:18px;padding-top:3px}}
+.l{{flex:1;min-width:0}}
+.co{{font:700 17px/1.3 Inter}} .who{{font-weight:400;color:var(--muted)}}
+.why,.why a{{font:400 14.5px/1.45 Inter;color:var(--ink);text-decoration:none;margin-top:4px}}
+.next{{font:600 13px/1.4 Inter;color:var(--mag);margin-top:6px}}
+.pill{{font:600 12px/1 Inter;padding:6px 10px;border-radius:999px;white-space:nowrap}}
+.radar{{margin:8px 32px 0;padding:14px 0 0;border-top:1px solid var(--line);font:400 13px/1.5 Inter;color:var(--muted)}}
+.radar b{{color:var(--ink)}}
+.empty{{font:400 14px Inter;color:var(--muted);padding:18px 0}}
+.foot{{padding:16px 32px 22px;font:400 12px/1.5 Inter;color:var(--muted);margin-top:14px;display:flex;justify-content:space-between;gap:20px}}
 .foot b{{color:var(--ink);font-weight:600}}
 </style></head><body><div class="card">
-<div class="top"><div class="tag">[ SNOW REPORT ]</div><h1>Agent Avalanche Forecast</h1>
-<div class="meta">{r['day']:%a, %b %d, %Y} · {r['n']} companies on the mountain · GitHub, last 30 days</div></div>
-<div class="scale">{scale}</div>
-{warn}
-<section><h2>Stacked slabs · 2+ stations fired</h2>
-<div class="explain">Stations: <b>Loaded slope</b> (issues on their MCP repo) · <b>Fresh tracks</b> (MCP / agent launch in the changelog) · <b>Lift line</b> (hiring to own their MCP or agent experience). Two or more stacked = start control work today.</div>{slabs}</section>
-<section><h2>Level changes since yesterday</h2>{moves}</section>
-<section><h2>Fresh powder · new GitHub activity, last 24h</h2>
-<div class="explain">New MCP issues and pull requests since yesterday. <span class="su">Users</span> = demand, the strongest buying signal. <span class="st">Team</span> = they are building it themselves.</div>{fresh}</section>
-<div class="foot"><span>Levels on fixed score thresholds. Extreme = public incident.</span><span><b>alpic.ai</b> · GTM</span></div>
+<div class="top"><div class="tag">[ AGENT AVALANCHE FORECAST ]</div><h1>Who to contact today</h1>
+<div class="meta">{r['day']:%a, %b %d, %Y} · {len(r['actions'])} accounts to contact · {r['n']} companies tracked on GitHub</div></div>
+<section>{rows}</section>
+{radar}
+<div class="foot"><span>Danger level = how much public MCP pain an account showed this month. Extreme = a public incident.</span><span><b>alpic.ai</b> · GTM</span></div>
 </div></body></html>"""
 
 

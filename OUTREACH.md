@@ -12,7 +12,7 @@ The workflow tells us **who** is feeling the agent problem and **what** they are
 4. **Never pitch inside their GitHub issue.** Fine to answer a technical question in the thread if we genuinely can, with no link. Selling there burns trust with the whole community.
 5. **Speed is the edge.** Signals decay with a 12-day half-life in the score, and the sequence starts within 48 hours.
 6. **Stacked slabs jump the queue.** Two or more stations (Loaded slope, Fresh tracks, Lift line) on one company start control work the same day, whatever the tier. Open with the most recent station: a Lift line opener names the role the hire will own; a Fresh tracks opener names the launch date.
-7. **The Snow Report sets the day's queue.** Extreme = reach out today (and only with help, never "saw your incident"). A level-up to High or Considerable starts the sequence for that account. Fresh powder on an account already in sequence becomes the next touch's opening line. Fresh powder from **users** means "your customers are asking": lead with their demand. From the **team** means "you are building this now": lead with what they can skip.
+7. **The daily forecast sets the day's queue.** Every weekday morning, the Agent Avalanche Forecast lists up to 5 accounts to contact today, each with why and what to do next: a public incident (reach out with help, never "saw your incident"), an account heating up since yesterday, or new issues from their users.
 
 ## Channel by contact type
 

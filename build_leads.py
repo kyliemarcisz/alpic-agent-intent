@@ -155,7 +155,10 @@ pd.DataFrame({
     "rank": range(1, len(df) + 1),
     "company": df["company"].str.split(" (", regex=False).str[0],
     "contact": df["name"],
-    "role": df["role"].str.split(r",| \(| on | at ", regex=True).str[0].str.strip(),
+    "role": df["role"].str.split(r",| \(| on | at ", regex=True).str[0].str.strip()
+            + df["role"].str.contains("to confirm").map({True: " (title to confirm)", False: ""}),
+    "fit": df["tier"].map({"A": "Strong: likely to buy hosting", "B": "Medium: big team, pitch audit + analytics"}),
+    "pitch": df["alpic_angle"],
     "why_now": df["headline"] + " (" + df["signal_date"].map(md) + ")",
     "signal_link": df["signal_link"],
     "first_message": df["opener_body"] if "opener_body" in df else "",

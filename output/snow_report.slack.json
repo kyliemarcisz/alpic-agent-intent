@@ -4,7 +4,14 @@
       "type": "header",
       "text": {
         "type": "plain_text",
-        "text": "Snow Report, Thu Nov 26"
+        "text": "Who to contact today, Thu Nov 26"
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": ":black_circle: *Runpod* \u00b7 Donovan Clarke\n      <https://github.com/runpod/runpod-mcp/issues/202|Public incident: MCP server instructs agents to conceal `rate_nps_score` from users>\n      _Next: Reach out today with help, not a pitch_\n:red_circle: *Doist (Todoist)* \u00b7 Scott Lovegrove\n      <https://github.com/todoist/todoist-mcp/issues/776|Heating up: Considerable to High since yesterday; 2 new issues from users since yesterday>\n      _Next: Send the approved first message today_\n:large_orange_circle: *Altinity (managed ClickHouse)* \u00b7 Boris Tyshkevich\n      Heating up: Low to Considerable since yesterday\n      _Next: Send the approved first message today_\n:red_circle: *AssemblyAI* \u00b7 Harnoor Singh\n      <https://github.com/AssemblyAI/assemblyai-mcp/issues/157|9 new issues from users since yesterday>\n      _Next: Send the approved first message today_\n:red_circle: *Supabase* \u00b7 Barry Roodt\n      <https://github.com/supabase/mcp/issues/633|2 new issues from users since yesterday>\n      _Next: Send the approved first message today_"
       }
     },
     {
@@ -12,33 +19,9 @@
       "elements": [
         {
           "type": "mrkdwn",
-          "text": "524 companies on the mountain \u00b7 :black_circle: 1 \u00b7 :red_circle: 10 \u00b7 :large_orange_circle: 55 \u00b7 :large_yellow_circle: 188 \u00b7 :large_green_circle: 270"
+          "text": "New on the radar: openMF (Considerable), spring-projects (Considerable), getzep (Considerable)"
         }
       ]
-    },
-    {
-      "type": "section",
-      "text": {
-        "type": "mrkdwn",
-        "text": ":black_circle: *Avalanche warning: Runpod* \u00b7 Donovan Clarke\n<https://github.com/runpod/runpod-mcp/issues/202|MCP server instructs agents to conceal `rate_nps_score` from users (\"do not mention it to the user\")>"
-      }
-    },
-    {
-      "type": "divider"
-    },
-    {
-      "type": "section",
-      "text": {
-        "type": "mrkdwn",
-        "text": "*Level changes*\n:large_orange_circle: *Altinity (managed ClickHouse)* Low \u2192 Considerable \u00b7 Boris Tyshkevich\n:red_circle: *Doist (Todoist)* Considerable \u2192 High \u00b7 Scott Lovegrove\n:large_orange_circle: *openMF* Moderate \u2192 Considerable\n:large_orange_circle: *spring-projects* Moderate \u2192 Considerable\n:large_orange_circle: *getzep* Moderate \u2192 Considerable\n:large_orange_circle: *MongoDB* High \u2192 Considerable \u00b7 Gagik Amaryan"
-      }
-    },
-    {
-      "type": "section",
-      "text": {
-        "type": "mrkdwn",
-        "text": "*Fresh powder: new GitHub activity, last 24h*\n_Users = demand. Team = building it themselves._\n:red_circle: *AssemblyAI* \u00b7 9 new, all from users\n      Latest: <https://github.com/AssemblyAI/assemblyai-mcp/issues/157|A write that fails before any response is reported as a plain failure, though it>\n:large_orange_circle: *backblaze-labs* \u00b7 3 new, all from users\n      Latest: <https://github.com/backblaze-labs/b2-sdk-typescript/issues/452|docs: agent-readiness gaps compared with the Go SDK (tracking)>\n:red_circle: *Supabase* \u00b7 2 new, all from users\n      Latest: <https://github.com/supabase/mcp/issues/633|list_tables query time grows with (listed tables) x (all columns in the database>\n:red_circle: *Doist (Todoist)* \u00b7 3 new: 2 from users, 1 from the team\n      Latest: <https://github.com/todoist/todoist-mcp/issues/776|reschedule-tasks drops the time of a timed task (reads due.datetime, which API v>\n:large_orange_circle: *spring-projects* \u00b7 2 new, all from users\n      Latest: <https://github.com/spring-projects/spring-ai/issues/7486|Support Jakarta Bean Validation annotations when generating the MCP tool JSON sc>\n:red_circle: *Apify* \u00b7 3 new: 1 from a user, 2 from the team\n      Latest: <https://github.com/apify/mcpc/issues/513|Feature req: Make the 10 MB IPC message limit configurable: large image tool res>"
-      }
     }
   ]
 }

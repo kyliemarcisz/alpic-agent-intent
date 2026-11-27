@@ -59,11 +59,11 @@ collect → qualify → score → find the person → verify → route → seque
 | **Cap at 10** | Only the top 10 buyable accounts go to approval (`max_leads` in `config.yaml`); the rest go to `output/watchlist.csv`. |
 | **Approve** | One row per lead in `output/approve.csv`; `approve.py` turns the yes rows into an Apollo import. |
 | **Route** | First chair (Tier A) and Groomed run (Tier B) go to approval; Base lodge (Tier C) goes to the watchlist. Tier = heat + buyability: a team hand-rolling OAuth outranks a big company that will build in-house. |
-| **Sequence + report** | Per-lead outreach card; daily Snow Report to Slack via GitHub Actions. |
+| **Sequence + daily forecast** | Per-lead outreach card. Every weekday morning, GitHub Actions posts the Agent Avalanche Forecast to Slack: up to 5 accounts to contact today, with why and what to do next. |
 
 **Danger levels**: Low < 3, Moderate 3 to 8, Considerable 8 to 18, High 18+, Extreme = a public trust or security incident. Fixed thresholds, so a level means the same thing every day. On Nov 26: 267 / 182 / 61 / 13 / 1 (Runpod).
 
-![Snow Report](output/snow_report.png)
+![Agent Avalanche Forecast](output/snow_report.png)
 
 ## 4. Leads (Nov 26, 2026)
 
