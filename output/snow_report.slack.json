@@ -12,7 +12,7 @@
       "elements": [
         {
           "type": "mrkdwn",
-          "text": "524 companies on the mountain \u00b7 :black_circle: 1 \u00b7 :red_circle: 13 \u00b7 :large_orange_circle: 61 \u00b7 :large_yellow_circle: 182 \u00b7 :large_green_circle: 267"
+          "text": "524 companies on the mountain \u00b7 :black_circle: 1 \u00b7 :red_circle: 10 \u00b7 :large_orange_circle: 55 \u00b7 :large_yellow_circle: 188 \u00b7 :large_green_circle: 270"
         }
       ]
     },
@@ -30,7 +30,7 @@
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": "*Level changes*\n:large_orange_circle: *Altinity (managed ClickHouse)* Low \u2192 Considerable \u00b7 Boris Tyshkevich\n:red_circle: *Giant Swarm* Considerable \u2192 High \u00b7 Quentin Bisson\n:red_circle: *Doist (Todoist)* Considerable \u2192 High \u00b7 Scott Lovegrove\n:large_orange_circle: *openMF* Moderate \u2192 Considerable\n:large_orange_circle: *spring-projects* Moderate \u2192 Considerable\n:large_orange_circle: *getzep* Moderate \u2192 Considerable"
+        "text": "*Level changes*\n:large_orange_circle: *Altinity (managed ClickHouse)* Low \u2192 Considerable \u00b7 Boris Tyshkevich\n:red_circle: *Doist (Todoist)* Considerable \u2192 High \u00b7 Scott Lovegrove\n:large_orange_circle: *openMF* Moderate \u2192 Considerable\n:large_orange_circle: *spring-projects* Moderate \u2192 Considerable\n:large_orange_circle: *getzep* Moderate \u2192 Considerable\n:large_orange_circle: *MongoDB* High \u2192 Considerable \u00b7 Gagik Amaryan"
       }
     },
     {

@@ -34,8 +34,28 @@ def signal_score(weight: float, created_at: str, reactions: int, comments: int,
     return weight * decay * engagement
 
 
+MAX_PER_AUTHOR = 2  # one prolific filer cannot make an account hot on their own
+
+
+def cap_authors(sigs, k: int = MAX_PER_AUTHOR) -> list:
+    """Keep each author's k strongest signals (input sorted by score desc). Unattributed signals all count."""
+    seen: dict = {}
+    out = []
+    for x in sigs:
+        a = (getattr(x, "author", "") or "")
+        a = a.lower() if isinstance(a, str) else ""
+        if a:
+            seen[a] = seen.get(a, 0) + 1
+            if seen[a] > k:
+                continue
+        out.append(x)
+    return out
+
+
 def org_score(sigs) -> float:
-    """Signals sorted by score desc. Diminishing returns (1, 0.7, 0.49...) plus breadth across families."""
+    """Signals sorted by score desc, capped per author. Diminishing returns (1, 0.7, 0.49...)
+    plus breadth across families."""
+    sigs = cap_authors(sigs)
     base = sum(x.score * (0.7 ** i) for i, x in enumerate(sigs))
     fams = {x.family for x in sigs}
     return base * (1 + 0.15 * (len(fams) - 1))

@@ -56,9 +56,9 @@ def opener(r: dict, lift: str = "", fresh: str = "") -> tuple[str, str]:
         body.append(f"Saw the {fd} changelog entry: usage tends to spike right after.")
     if lift:
         body.append(f"Noticed the {lift} opening as well; that hire usually inherits this infra.")
-    body.append("I ran your server through Beacon, Alpic's agent-readiness check, and have a few findings. "
-                "Want them? No call needed.")
-    return f"{co} MCP: Beacon findings", " ".join(body)
+    body.append("Want me to run your server through Beacon, Alpic's agent-readiness check, "
+                "and send what it finds? No call needed.")
+    return f"{co} MCP server: a free Beacon readout?", " ".join(body)
 
 sig = pd.read_csv("output/signals_qualified.csv").set_index("url")
 auto = pd.read_csv("output/leads.csv").set_index("org")
@@ -86,10 +86,9 @@ for l in spec["leads"]:
     if res.get("name") and ("to confirm" in c["name"] or c["name"] == c["login"]):
         c = {**c, "name": res["name"]}  # verified layer had no name: take the resolver's
     found_via = res.get("found_via") or "profile check (manual)"
-    if res and not res.get("work_email"):
+    if res and not res.get("verified_domain"):
         same = res.get("name", "").lower() == c["name"].lower()
-        found_via = ("profile check + commit name matches (personal email)" if same
-                     else "profile check (manual)")
+        found_via = "profile check + commit name matches" if same else "profile check (manual)"
     rows.append({
         "org": l["org"],
         "tier": l["tier"],
@@ -104,7 +103,7 @@ for l in spec["leads"]:
         "company": l["company"],
         "contact_github": c["source"],
         "contact_found_via": found_via,
-        "contact_work_email": res.get("work_email", ""),
+        "employment_verified": res.get("verified_domain", ""),
         "contact_fallback": res.get("fallback", ""),
         "contact_next_checks": "; ".join(res.get("next_checks", [])),
         "contact_x": c.get("x", ""),
@@ -117,22 +116,18 @@ for l in spec["leads"]:
         "signals_30d_total": int(a["n_signals"] if a is not None else fc.loc[l["org"], "n_signals"]),
         "why_now": " ".join(l["why_now"].split()),
         "alpic_angle": l["alpic_angle"],
-        "buyer_to_multithread": l["buyer_to_multithread"],
+        "buyer_to_multithread": (f'{l["buyer"]["name"]}, {l["buyer"]["title"]}' if l.get("buyer")
+                                 else f'{l["buyer_to_multithread"]} (role, name to find)'),
+        "buyer_source": l["buyer"]["source"] if l.get("buyer") else "",
     })
-
-# Work emails stay out of the repo: full list goes to a git-ignored file, outputs keep a masked copy.
-Path("output/private").mkdir(parents=True, exist_ok=True)
-pd.DataFrame([{k: r[k] for k in ("company", "name", "role", "contact_work_email", "contact_found_via")}
-              for r in rows]).to_csv("output/private/contacts.csv", index=False)
-for r in rows:
-    e = r["contact_work_email"]
-    r["contact_work_email"] = f"{e[0]}***@{e.split('@')[1]}" if e else ""
 
 for r, l in zip(rows, spec["leads"]):
     s = sig.loc[l["signals"]]
     pick = lambda f: s[s["family"] == f]["title"].iloc[0] if (s["family"] == f).any() else ""
     fr = s[s["family"] == "fresh_tracks"]["created_at"]
     r["opener_subject"], r["opener_body"] = opener(r, pick("lift_line"), fr.iloc[0] if len(fr) else "")
+    if l.get("opener"):  # First chair: hand-written first touch beats the template
+        r["opener_body"] = " ".join(l["opener"].split())
 df = pd.DataFrame(rows)
 df["tier_rank"] = df["tier"].map({"A": 0, "B": 1, "C": 2})
 df = df.sort_values(["tier_rank", "score"], ascending=[True, False]).drop(columns="tier_rank")
@@ -152,11 +147,11 @@ for i, r in enumerate(df.itertuples(), 1):
     D += [f"## {i}. {r.company}: {r.name}, {r.role}",
           f"**{r.run}** · danger {r.danger_level} · stations: {r.stations}{' · **' + r.avalanche_risk + '**' if r.avalanche_risk else ''} · play: {r.play}", "",
           f"Why now: {r.why_now}", "",
-          f"Contact found via: {r.contact_found_via}" + (f" · {r.contact_work_email}" if r.contact_work_email else "")
+          f"Contact found via: {r.contact_found_via}" + (f" (@{r.employment_verified})" if r.employment_verified else "")
           + (f" · if no reply, route to: {r.contact_fallback}" if r.contact_fallback else ""), "",
           f"**Subject:** {r.opener_subject}  ", f"{r.opener_body}", "",
           "| When | Channel | Touch |", "|---|---|---|"]
     D += [f"| {d} | {c} | {x} |" for d, c, x in DESCENT[r.run]]
     D += [f"", f"Buyer to multithread: {r.buyer_to_multithread}", ""]
 Path("output/the_descent.md").write_text("\n".join(D))
-print(df[["run", "danger_level", "stations", "name", "company", "contact_found_via", "contact_work_email"]].to_string(index=False))
+print(df[["run", "danger_level", "stations", "name", "company", "contact_found_via", "employment_verified"]].to_string(index=False))

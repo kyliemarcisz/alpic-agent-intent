@@ -1,138 +1,105 @@
-# Alpic agent-intent outbound: the Agent Avalanche Forecast
+# Alpic agent-intent outbound
 
-Finds the B2B SaaS and devtool teams who, **this month**, are visibly struggling to make their product usable by AI agents, and turns them into leads with a named contact, a dated public signal, a reason to talk now and a ready first touch.
+## TL;DR
 
-Alpic's brand is the mountain, so the workflow is run like an avalanche control team: watch the snowpack build on each company's MCP surface, forecast the danger, and do **control work** (outreach) before the slide happens in public. Every themed label below is paired with plain words.
-
-Run of **2026-11-26** (window Oct 27 to Nov 26): 25,327 agent-related GitHub threads scanned, 2,114 signals kept across 524 qualifying companies, **13 verified leads** in [`output/final_leads.csv`](output/final_leads.csv), each with its outreach in [`output/the_descent.md`](output/the_descent.md).
+| Task 1 asks for | Answer |
+|---|---|
+| **The intent signal** | A B2B SaaS or devtool company whose **own MCP server is drawing public issues** (OAuth, hosting, remote transport, client compatibility) in the last 30 days. They already decided to be agent-ready, and they are paying engineers to fight the infra Alpic replaces. |
+| **Where it is captured** | GitHub issues and pull requests on company-owned MCP repos, via the search API (automated, daily). Two v1 enrichers stack on top: MCP launches in changelogs, and job posts for someone to own the MCP server. |
+| **The workflow** | `run.py` collects and scores, `build_leads.py` verifies and writes leads + outreach, `snow_report.py` posts the daily digest. Every lead traces back to a captured signal URL, or the build fails. |
+| **The run** | Nov 26, 2026: 25,327 threads scanned, 2,114 signals kept across 524 companies, **13 leads** in [`output/final_leads.csv`](output/final_leads.csv) (name, role, company, signal link + date, why now). |
+| **Outreach** | Engineer first on LinkedIn or X with a free Beacon check of their server, buyer second with the public evidence. Dated sequences per tier and a first message per lead in [`output/the_descent.md`](output/the_descent.md). |
 
 ![Trail map](output/trail_map.png)
 
-## 1. The intent signal: Loaded slope
-
-**A B2B SaaS or devtool company whose own MCP server is drawing public issues, from users or its team, about hosting, OAuth, remote transport, client compatibility or tool behavior, in the last 30 days.**
+## 1. Why this signal
 
 | Property | Why it predicts an Alpic deal |
 |---|---|
 | **They already decided** | Shipping an official MCP server settles "should we be agent-ready?". No education cycle. |
-| **They are paying the cost now** | Every issue is engineering time on undifferentiated infra (OAuth, transport, multi-client quirks): the line item Alpic replaces. |
-| **Dated and attributable** | GitHub gives the timestamp, the link and the employee carrying the thread. Website-visit intent data gives none of that. |
-| **Maps 1:1 to Alpic products** | OAuth / remote issues → MCP Cloud. "Use it in ChatGPT / Claude" → Skybridge + Studio. Tool misbehavior → Beacon audit. Docs / llms.txt → Agent Readiness. |
-| **Public demand** | Their own users are asking: the strongest argument a champion can bring to a budget owner. |
+| **They are paying the cost now** | Each issue is engineering time on undifferentiated infra: the line item Alpic replaces. |
+| **Dated and attributable** | Timestamp, link and the employee carrying the thread. Website-visit intent data gives none of that. |
+| **Maps to Alpic products** | OAuth / remote → MCP Cloud. "Use it in ChatGPT / Claude" → Skybridge + Studio. Tool misbehavior → Beacon audit. |
 
-## 2. Where it is captured: three weather stations
+## 2. Where it is captured
 
-| Station | Plain meaning | Captured from | How | Weight |
+| Source | What counts | How | Weight | Signals this run |
 |---|---|---|---|---|
-| **Loaded slope** (primary) | Issues and PRs on a company-owned MCP repo | GitHub search API: 392 org-owned MCP repos discovered this run, plus requests for MCP / ChatGPT apps on product repos and employees' MCP PRs | Automated, daily | 5 |
-| **Fresh tracks** | Changelog or docs entry launching MCP / agent support | Company changelog pages | Fetch + LLM extraction of dated entries (`stations.collect_fresh_tracks`) | 3 |
-| **Lift line** | Open role that will *own* a product MCP server or agent experience | Greenhouse, Ashby, Lever public boards | Regex filter that drops internal-AI roles (`stations.collect_lift_line`) | 3 |
+| **Loaded slope** (primary): GitHub | Issues and PRs on 392 org-owned MCP repos; requests for an MCP server or ChatGPT app on product repos; employees' MCP PRs | Search API, automated | 5 | 2,105 |
+| **Fresh tracks**: changelogs | Dated MCP / agent launch in the window | v1: captured by fetch into `data/stations/`; collector in `agent_intent/stations.py` | 3 | 5 |
+| **Lift line**: job boards (Greenhouse, Ashby, Lever) | Open role that will *own* a product MCP server or agent experience (internal-AI roles filtered out) | Same as above | 3 | 4 |
 
-**Two or more stations on one company = a stacked slab**: highest-intent accounts, control work starts that day. This run: **Supabase** and **AssemblyAI** (all three), **GitGuardian** (two).
+Honest scope: GitHub carries the volume. The two enrichers are small and hand-captured this run (the sandbox only reached GitHub), but they are what separate a busy repo from a company about to spend. When two or more fire on one account it is a **stacked slab**: Supabase, AssemblyAI (all three) and GitGuardian (two).
 
-Fresh tracks and Lift line are stored as dated snapshots in `data/stations/` (the sandbox this ran in blocks ATS and changelog hosts from scripts, so this run's snapshot was captured by fetch and kept with every URL). The collectors in `agent_intent/stations.py` run as-is where the network allows.
+A watchlist of 18 travel, insurance and devtool APIs is scanned regardless of repo stars. That is how AssemblyAI (a 2-star MCP repo) was found.
 
-**Backcountry watch**: a seed list of 18 travel, insurance and devtool APIs (`config.yaml: watchlist`) is scanned regardless of repo stars. That is how AssemblyAI, whose MCP repo has 2 stars but 70+ November issues, became the #1 lead.
-
-## 3. The workflow, ski names and plain words
+## 3. The workflow
 
 ```
-Snow study ─► Map the slope ─► Avalanche forecast ─► Who's on the slope ─► Beacon check ─► Pick the run ─► The descent ─► Snow Report
+collect → qualify → score → find the person → verify → route → sequence → daily report
 ```
 
-| Stage | Plain meaning | Code |
-|---|---|---|
-| **Snow study** | Collect signals from the three stations. GitHub search caps at 1,000 results, so the window is bisected automatically until each slice is fully retrieved | `pipeline.collect`, `stations.py` |
-| **Map the slope** | Resolve to one company. Keep organizations whose flagship repo has 400+ stars, drop MCP *consumers* (agents, IDEs, chat UIs, gateways), hyperscalers, protocol owners and MCP-hosting competitors | `pipeline.qualify`, `config.yaml` |
-| **Avalanche forecast** | Score = weight × recency decay (12-day half-life) × engagement, summed per company with diminishing returns and a breadth bonus. Mapped to a 5-level danger scale | `pipeline.score`, `forecast.py` |
-| **Who's on the slope** | The employee carrying the thread (OWNER / MEMBER / COLLABORATOR, or their MCP PR author), resolved to a real name and work email from their signed commits; role fallback if no one is found | `pipeline._team_members`, `contacts.resolve` |
-| **Beacon check** | Agent-readiness check of their server before any touch (Alpic's Beacon audit) | Day 0 of the sequence |
-| **Pick the run** | First chair = Tier A, Groomed run = Tier B, Base lodge = Tier C | `build_leads.py` |
-| **The descent** | Dated sequence per run, with a first touch generated from the lead's own signal | `output/the_descent.md`, [`OUTREACH.md`](OUTREACH.md) |
-| **Snow Report** | Daily Slack digest: avalanche warnings, stacked slabs, level changes, fresh powder | `snow_report.py`, GitHub Action |
+| Step | What it does |
+|---|---|
+| **Collect** | Every query runs over the full 30-day window; GitHub caps search at 1,000 results, so the window is bisected until each slice is complete. |
+| **Qualify** | Organizations only, flagship repo 400+ stars, and MCP *consumers* (agents, IDEs, chat UIs, gateways), hyperscalers, protocol owners and MCP-hosting competitors removed. |
+| **Score** | Per signal: weight × recency (12-day half-life) × engagement. Per company: diminishing returns, a breadth bonus, and **at most 2 signals per author**, so one prolific filer cannot make an account hot (this cap moved InfluxData from #5 to #40). Mapped to a 5-level danger scale. |
+| **Find the person** | The employee carrying the thread, then `contacts.resolve`: real name and employment confirmed from signed commits (8 of 13 on a company domain), else a role fallback. |
+| **Verify** | `enrichment/verified_leads.yaml`: a human confirms each contact and picks the signal; `build_leads.py` refuses any signal URL the pipeline did not capture. |
+| **Route** | First chair (Tier A), Groomed run (Tier B), Base lodge (Tier C). Tier = heat + buyability: a team hand-rolling OAuth outranks a big company that will build in-house. |
+| **Sequence + report** | Per-lead outreach card; daily Snow Report to Slack via GitHub Actions. |
 
-A human-in-the-loop layer (`enrichment/verified_leads.yaml`) confirms each contact on their public profile and picks the most Alpic-relevant signal. `build_leads.py` refuses to build a lead whose signal URL is not in the pipeline output, so nothing is hand-typed.
-
-**Tier vs score.** Score measures heat, tier adds buyability. A hot signal at a company that will build in-house (Grafana, MongoDB) is a Groomed run; a team visibly hand-rolling OAuth (Giant Swarm) is First chair. Apify is MCP-mature: a partner, so Base lodge.
-
-### Contact resolution: when a GitHub username has no name
-
-GitHub profiles are often blank, but commits are signed. `agent_intent/contacts.py` runs a fixed ladder for every lead and records which step found the person (`contact_found_via` in the CSV):
-
-| Step | Check | Result this run |
-|---|---|---|
-| 1 Profile | Public GitHub profile name | Used by the manual verification layer |
-| 2 Commit identity | Commit search on the login: real name + **work-domain** email (personal domains only confirm the name) | 8 of 13 leads matched to a work email; the other 5 names confirmed by commit name. AssemblyAI's `hsingh-aai` resolved to **Harnoor Singh** |
-| 3 Role fallback | No person, or no work email: route to the Lift line hiring manager, or a Sales Navigator title search (MCP, agent, developer experience, AI platform) | Filled in for the 5 leads without a work email |
-
-Manual next checks (npm / PyPI maintainer, launch-post byline, CODEOWNERS) are listed per lead. Emails are masked in committed outputs; the full list is written to the git-ignored `output/private/contacts.csv`.
-
-## 4. Avalanche forecast levels
-
-| Level | Account score | Meaning | Accounts on Nov 26 |
-|---|---|---|---|
-| Low | < 3 | A quiet request or two | 267 |
-| Moderate | 3 to 8 | Steady demand on their MCP surface | 182 |
-| Considerable | 8 to 18 | Auth, hosting or client issues piling up | 61 |
-| High | 18+ | Users and team visibly fighting the infra | 13 |
-| Extreme | incident | A public trust or security slide (20+ reactions, or a security thread with traction) | 1 (Runpod) |
-
-Thresholds are fixed in `config.yaml`, so a level means the same thing every day.
+**Danger levels**: Low < 3, Moderate 3 to 8, Considerable 8 to 18, High 18+, Extreme = a public trust or security incident. Fixed thresholds, so a level means the same thing every day. On Nov 26: 267 / 182 / 61 / 13 / 1 (Runpod).
 
 ![Snow Report](output/snow_report.png)
 
-## 5. Leads (run of 2026-11-26)
+## 4. Leads (Nov 26, 2026)
 
-| # | Run (danger) | Stations | Contact | Company | Lead signal |
-|---|---|---|---|---|---|
-| 1 | First chair (High) | ■■■ | Harnoor Singh, top committer on assemblyai-mcp | AssemblyAI | OAuth sign-in can be knocked out for all users (Nov 21) |
-| 2 | First chair (Extreme) | ■□□ | Donovan Clarke, Staff Front End Engineer | Runpod | Hosted MCP OAuth cannot act for team accounts (Nov 25) |
-| 3 | First chair (High) | ■□□ | Quentin Bisson, Engineer | Giant Swarm | Re-audit of their own MCP OAuth library for the new spec (Nov 12) |
-| 4 | First chair (High) | ■□□ | Nagesh Bansal, Platform Engineer | SigNoz | A tool returns more than an MCP client accepts (Nov 17) |
-| 5 | First chair (High) | ■□□ | Scott Lovegrove, Engineer | Doist (Todoist) | Timeouts on large requests (Nov 18) |
-| 6 | First chair (Considerable) | ■□□ | Boris Tyshkevich, Engineer | Altinity | Roadmap to run inside ChatGPT and Claude (Nov 26) |
-| 7 | First chair (Considerable) | ■□□ | Fred Navruzov, ML / AI engineer | VictoriaMetrics | Stateless Streamable HTTP behind reverse proxies (Nov 11) |
-| 8 | Groomed run (High) | ■■■ | Barry Roodt, AI Tooling Engineer | Supabase | Hosted HTTP auth error points users to the wrong fix (Nov 22) |
-| 9 | Groomed run (High) | ■□□ | Ben Sully, Senior Software Engineer | Grafana Labs | Per-user identity and OAuth scopes (Nov 16) |
-| 10 | Groomed run (High) | ■□□ | Jason Stirnaman, Technical writer / engineer | InfluxData | Token tools advertised on every product type (Nov 25) |
-| 11 | Groomed run (Considerable) | ■□□ | Gagik Amaryan, Developer | MongoDB | No Host / Origin validation on HTTP transport (Nov 18) |
-| 12 | Base lodge (High) | ■□□ | Jiří Spilka, AI Engineer | Apify | Tool-choice evals for their MCP server (Nov 26); partner, not buyer |
-| 13 | Base lodge (Moderate) | ■□■ | Mathieu Bellon, Senior Product Manager | GitGuardian | Users ask for a patched MCP image (Nov 24) + Principal AI Engineer role |
+| # | Run (danger) | Stations | Contact | Company | Lead signal | Buyer |
+|---|---|---|---|---|---|---|
+| 1 | First chair (High) | ■■■ | Harnoor Singh, top committer on assemblyai-mcp | AssemblyAI | OAuth sign-in can be knocked out for all users (Nov 21) | Agent Experience hiring manager |
+| 2 | First chair (Extreme) | ■□□ | Donovan Clarke, Staff Front End Engineer | Runpod | Hosted MCP OAuth cannot act for team accounts (Nov 25) | Pardeep Singh, CTO |
+| 3 | First chair (High) | ■□□ | Nagesh Bansal, Platform Engineer | SigNoz | A tool returns more than an MCP client accepts (Nov 17) | Ankit Nayan, CTO |
+| 4 | First chair (High) | ■□□ | Scott Lovegrove, Engineer | Doist (Todoist) | Timeouts on large requests (Nov 18) | Gonçalo Silva, CTO |
+| 5 | First chair (Considerable) | ■□□ | Quentin Bisson, Engineer | Giant Swarm | Re-audit of their own MCP OAuth library for the new spec (Nov 12) | Timo Derstappen, CTO |
+| 6 | First chair (Considerable) | ■□□ | Fred Navruzov, ML / AI engineer | VictoriaMetrics | Stateless Streamable HTTP behind reverse proxies (Nov 11) | Aliaksandr Valialkin, CTO |
+| 7 | First chair (Considerable) | ■□□ | Boris Tyshkevich, Engineer | Altinity (now part of EDB) | Roadmap to run inside ChatGPT and Claude (Nov 26) | Robert Hodges, CEO |
+| 8 | Groomed run (High) | ■■■ | Barry Roodt, AI Tooling Engineer | Supabase | Hosted HTTP auth error points users to the wrong fix (Nov 22) | Head of AI (role) |
+| 9 | Groomed run (High) | ■□□ | Ben Sully, Senior Software Engineer | Grafana Labs | Per-user identity and OAuth scopes (Nov 16) | Grafana Assistant product lead (role) |
+| 10 | Groomed run (Considerable) | ■□□ | Gagik Amaryan, Developer | MongoDB | No Host / Origin validation on HTTP transport (Nov 18) | Director, developer tools (role) |
+| 11 | Base lodge (High) | ■□□ | Jiří Spilka, AI Engineer | Apify | MCP-mature: a partner, not a hosting buyer | |
+| 12 | Base lodge (Considerable) | ■□□ | Jason Stirnaman, docs engineer | InfluxData | Thin once capped (2 authors) | |
+| 13 | Base lodge (Moderate) | ■□■ | Mathieu Bellon, Senior Product Manager | GitGuardian | Patched MCP image requested (Nov 24) + Principal AI Engineer role | |
 
-Stations: ■ = fired, in the order Loaded slope · Fresh tracks · Lift line. Full why-now, signal links and dates in [`output/final_leads.md`](output/final_leads.md); CRM-ready columns (supporting signals, handles, play, opener, buyer to multithread) in [`output/final_leads.csv`](output/final_leads.csv).
+Stations: ■ = fired, in the order GitHub · changelog · job post. Full why-now and links in [`output/final_leads.md`](output/final_leads.md).
 
-## 6. Outreach: the descent
+**Reviewed and passed** (high auto-rank, not leads): PostHog (builds its own MCP analytics, so a competitor), Sentry (runs its own remote MCP at scale), WordPress and frappe (open-source projects, not SaaS buyers).
 
-Engineer first, via X DM or LinkedIn, opening with their own thread and a free Beacon check; then the budget owner on LinkedIn with the public demand evidence; within 48 hours of the signal. Never pitched inside their GitHub issue.
+## 5. Outreach
 
-| Run | Sequence |
+| Tier | Sequence |
 |---|---|
-| **First chair** | Day 0 Lift ticket (Beacon check + their server live on Alpic Cloud) → D1 X/LinkedIn engineer → D2 email findings + endpoint → D4 LinkedIn buyer → D6 Fresh powder bump → D8 buyer business case → D12 **Last chair** |
-| **Groomed run** | Day 0 automated Beacon check → D1 X/LinkedIn → D3 results + customer story → D6 buyer → D10 Last chair |
-| **Base lodge** | Weekly nurture; promoted the day a second station fires |
+| **First chair** | Day 0 run Beacon on their server (the gate: nothing is sent before it) → D1 LinkedIn / X to the engineer, hand-written opener → D2 findings → D4 buyer on LinkedIn with the public evidence → D6 bump with the newest signal → D8 buyer business case + pilot → D12 last touch |
+| **Groomed run** | Day 0 automated Beacon → D1 LinkedIn / X → D3 results + customer story → D6 buyer → D10 last touch |
+| **Base lodge** | Nurture; promoted the day a second source fires |
 
-Per-lead cards with the generated opener: [`output/the_descent.md`](output/the_descent.md). Channel logic and message map: [`OUTREACH.md`](OUTREACH.md).
+Rules: never pitch inside their GitHub issue. Commit emails confirm who someone is and where they work; they are never stored or emailed (GitHub's Acceptable Use Policies forbid using its data for unsolicited email). Email, when used, comes from a validated enrichment provider, with an opt-out. Full playbook: [`OUTREACH.md`](OUTREACH.md).
 
 ## Run it
 
 ```bash
 pip install -r requirements.txt
 export GITHUB_TOKEN=...            # any token with public read
-python run.py --as-of 2026-11-26   # Snow study → forecast (~15 min cold, seconds when cached)
-python build_leads.py              # verified leads + the descent
+python run.py --as-of 2026-11-26   # collect → score (~15 min cold, seconds when cached)
+python build_leads.py              # verified leads + outreach cards
 python snow_report.py              # daily digest (set SLACK_WEBHOOK_URL to post)
-python trail_map.py                # output/trail_map.html + .png (needs Chrome for the PNG)
+python trail_map.py                # trail map (needs Chrome for the PNG)
 ```
 
-## Productionizing
+## Next steps and known limits
 
-- **Schedule**: the Snow Report Action runs weekday mornings. Next: push stacked slabs and level-ups to the CRM as tasks.
-- **Enrichment**: Clay waterfall (GitHub login → LinkedIn → validated work email) plus a buyer lookup by title, replacing the manual profile check.
-- **Stations live**: run the Lift line and Fresh tracks collectors on a schedule where ATS and changelog hosts are reachable; add the MCP Registry and npm / PyPI `*-mcp` publishes as a fourth station.
-- **Learning loop**: log reply, meeting and pilot rate per station, re-weight `config.yaml` monthly.
-
-## Known limits
-
-- GitHub only sees companies that build in public; closed-source SaaS shows up through Fresh tracks and Lift line instead.
-- `author_association` misses private org members, so a few contacts fall back to the committer heuristic. Verification catches it (Grafana's auto-pick was swapped for the maintainer).
-- GitGuardian's Lift line comes from a job-alert aggregator, not the ATS itself: confirm the role is still open before the first touch.
+- **Automate the enrichers** where ATS and changelog hosts are reachable; add MCP Registry and npm / PyPI `*-mcp` publishes.
+- **CRM + enrichment**: push stacked slabs and level-ups to the CRM as tasks; Clay for buyer emails.
+- **Learning loop**: track reply, meeting and pilot rate per source and re-weight `config.yaml` monthly.
+- GitHub only sees companies that build in public; closed-source SaaS shows up through the enrichers instead.
+- Outside security sweeps can look like demand (AssemblyAI's November issues are mostly from researchers). The per-author cap limits the score impact; the why-now says who filed them.

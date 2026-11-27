@@ -31,6 +31,7 @@ COLOR = {l: c for l, _, c, _ in LEVELS}
 class _S:  # lightweight signal for rescoring from CSV
     family: str
     score: float
+    author: str = ""
 
 
 def level_for(score: float, incident: bool, cfg: dict) -> int:
@@ -63,7 +64,8 @@ def accounts(signals: pd.DataFrame, now: datetime, cfg: dict) -> pd.DataFrame:
     sig = signals[signals["created_at"].map(lambda c: _dt(c) <= now)]
     for org, g in sig.groupby("org"):
         scored = sorted(
-            ((_S(r.family, signal_score(r.weight, r.created_at, r.reactions, r.comments, now, hl)), r)
+            ((_S(r.family, signal_score(r.weight, r.created_at, r.reactions, r.comments, now, hl),
+                 r.author if isinstance(r.author, str) else ""), r)
              for r in g.itertuples()), key=lambda x: -x[0].score)
         score = org_score([s for s, _ in scored])
         incident_rows = [r for _, r in scored
@@ -75,6 +77,7 @@ def accounts(signals: pd.DataFrame, now: datetime, cfg: dict) -> pd.DataFrame:
                           key=lambda r: r.created_at, reverse=True)  # newest first
         rows.append({
             "org": org, "score": round(score, 2), "n_signals": len(g),
+            "n_authors": int(g["author"].dropna().str.lower().nunique()),
             "level": level_for(score, incident, cfg),
             "incident": incident,
             "incident_url": incident_rows[0].url if incident else "",

@@ -1,5 +1,5 @@
 # Snow Report, Thu Nov 26, 2026
-524 companies on the mountain. Extreme 1 · High 13 · Considerable 61 · Moderate 182 · Low 267
+524 companies on the mountain. Extreme 1 · High 10 · Considerable 55 · Moderate 188 · Low 270
 
 ## Avalanche warning
 - **Runpod** (Donovan Clarke): [MCP server instructs agents to conceal `rate_nps_score` from users ("do not mention it to the user")](https://github.com/runpod/runpod-mcp/issues/202)
@@ -11,11 +11,11 @@
 
 ## Level changes since yesterday
 - **Altinity (managed ClickHouse)** Low to Considerable (up), contact Boris Tyshkevich
-- **Giant Swarm** Considerable to High (up), contact Quentin Bisson
 - **Doist (Todoist)** Considerable to High (up), contact Scott Lovegrove
 - **openMF** Moderate to Considerable (up)
 - **spring-projects** Moderate to Considerable (up)
 - **getzep** Moderate to Considerable (up)
+- **MongoDB** High to Considerable (down), contact Gagik Amaryan
 
 ## Fresh powder: new GitHub activity in the last 24h
 _New MCP issues and pull requests since yesterday. Users = demand (strongest buying signal). Team = they are building it themselves._
@@ -28,10 +28,10 @@ _New MCP issues and pull requests since yesterday. Users = demand (strongest buy
 - **Apify** (High): 3 new: 1 from a user, 2 from the team. Latest: [Feature req: Make the 10 MB IPC message limit configurable: large image tool results can't be received](https://github.com/apify/mcpc/issues/513)
 
 ## Top runs today
-1. **PostHog** High, score 31.1
-2. **Supabase** High, score 27.0, contact Barry Roodt
-3. **AssemblyAI** High, score 26.7, contact Harnoor Singh
+1. **PostHog** High, score 29.9
+2. **Supabase** High, score 26.9, contact Barry Roodt
+3. **AssemblyAI** High, score 26.5, contact Harnoor Singh
 4. **Grafana Labs** High, score 24.0, contact Ben Sully
-5. **InfluxData** High, score 22.7, contact Jason Stirnaman
+5. **getsentry** High, score 23.8
 
 _Yesterday from replay. Levels: Low < 3 < Moderate < 8 < Considerable < 18 < High; Extreme = public incident._

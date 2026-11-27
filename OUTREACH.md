@@ -23,9 +23,9 @@ The workflow tells us **who** is feeling the agent problem and **what** they are
 | VP Eng / Head of Platform / Head of DevRel | LinkedIn connect, then email | Clear owner of the build-vs-buy decision |
 | AI / agents PM | LinkedIn + email | Owns "be present in ChatGPT and Claude" |
 
-Emails come from verified sources (a work-domain commit email found by `contacts.resolve`, or a Clay/Apollo waterfall with validation), never guessed.
+Commit emails are used only to confirm identity and employment (`contacts.resolve`). They are never stored or emailed: GitHub's Acceptable Use Policies forbid using its data for unsolicited email, and 5 of these leads are in the EU (GDPR). First touch is LinkedIn or X; email, when used, comes from a Clay / Apollo waterfall with validation and carries an opt-out.
 
-**No name on the GitHub profile?** The signal belongs to the account, so it is never dropped. Ladder, about 10 minutes, stop at the first hit: (1) work-domain commit email (automated), (2) the same handle on npm, PyPI, X, Discord, (3) launch-post byline, CODEOWNERS, release notes, (4) Clay waterfall, (5) switch to the role: the Lift line hiring manager or a title search, (6) the company's community Discord or Slack, or a helpful no-pitch answer in the thread. The opener still cites their thread; without the engineer, it goes to the buyer as account-level evidence.
+**No name on the GitHub profile?** The signal belongs to the account, so it is never dropped. Ladder, about 10 minutes, stop at the first hit: (1) name and employer confirmed from signed commits (automated), (2) the same handle on npm, PyPI, X, Discord, (3) launch-post byline, CODEOWNERS, release notes, (4) Clay waterfall, (5) switch to the role: the Lift line hiring manager or a title search, (6) the company's community Discord or Slack, or a helpful no-pitch answer in the thread. The opener still cites their thread; without the engineer, it goes to the buyer as account-level evidence.
 
 ## The descent: First chair (Tier A: score + team already engaged)
 
@@ -33,8 +33,8 @@ Founder-led or GTM-engineer-led, fully custom, 12 business days.
 
 | Day | Channel | To | Touch |
 |---|---|---|---|
-| 0 | (internal) | | **Lift ticket**: run a Beacon check on their docs + MCP server. If they ship an OSS server, deploy it on Alpic Cloud from their repo (live HTTPS endpoint, OAuth on). 30 min of work |
-| 1 | X DM or LinkedIn note | Engineer | "Saw #1234 on remote OAuth refresh. We hit the same thing on 50+ servers. Ran your server through our scanner, 3 findings, want them?" |
+| 0 | (internal) | | **Lift ticket (the gate: nothing is sent until this is done)**: run a Beacon check on their docs + MCP server. If they ship an OSS server, deploy it on Alpic Cloud from their repo (live HTTPS endpoint, OAuth on). 30 min of work |
+| 1 | X DM or LinkedIn note | Engineer | Hand-written opener from `enrichment/verified_leads.yaml` (see `output/the_descent.md`): their thread, one line on the layer Alpic runs, offer the Beacon readout |
 | 2 | Email | Engineer | The 3 findings as screenshots + the live remote endpoint URL they can paste into Claude or ChatGPT today. Single CTA: "worth 15 min?" |
 | 4 | LinkedIn connect | Buyer | "Your users filed N agent-access requests this month (links). We helped TwelveLabs and Bitmovin get live in ChatGPT and Claude without building infra." |
 | 6 | Email | Engineer | Short bump with one new datapoint (e.g. how their server scores vs a competitor's) |

@@ -4,11 +4,15 @@ GitHub profiles are often blank, but commits are signed. The resolver walks a fi
 ladder and records which step found the person, so every contact is traceable:
 
   1. profile        public GitHub profile name (when the API allows it)
-  2. commit_email   commit search on the login: real name + work-domain email
+  2. commit_identity commit search on the login: real name, and whether commits are signed
+                    with a company-domain email (proof they work there)
   3. role_fallback  no person found: route to the owner by role (Lift line hiring
                     manager if we have one, else a title search), keep the signal as opener
 
-Only work-domain emails are kept. Personal addresses are used to confirm a name, never stored.
+Commit emails are used ONLY to confirm identity and employment. They are never stored or
+emailed: GitHub's Acceptable Use Policies forbid using information from the service to send
+unsolicited email. Outreach goes through LinkedIn / X first, then a business email found and
+validated by an enrichment provider (Clay / Apollo), with an opt-out in every message.
 Manual checks that need hosts outside GitHub (npm / PyPI maintainer, launch-post byline,
 CODEOWNERS) are listed in `next_checks` for the reviewer.
 """
@@ -42,8 +46,8 @@ def is_work_email(email: str, org: str, company: str) -> bool:
 
 
 def resolve(gh, login: str, org: str, company: str, lift_line: tuple[str, str] | None = None) -> dict:
-    """Return {name, found_via, work_email, fallback, next_checks, steps}."""
-    steps, name, via, work_email = [], "", "", ""
+    """Return {name, found_via, verified_domain, fallback, next_checks, steps}. No email is returned."""
+    steps, name, via, domain = [], "", "", ""
 
     # 1. profile
     prof = gh.user(login) if gh else None
@@ -61,25 +65,25 @@ def resolve(gh, login: str, org: str, company: str, lift_line: tuple[str, str] |
     names = Counter(c["name"].strip() for c in pool
                     if c.get("name") and c["name"].strip().lower() != login.lower() and " " in c["name"].strip())
     if work:
-        work_email = Counter(c["email"].lower() for c in work).most_common(1)[0][0]
+        domain = Counter(c["email"].split("@", 1)[1].lower() for c in work).most_common(1)[0][0]
     if names and (not name or work):
         name = names.most_common(1)[0][0]
-        via = "commit_email (work domain)" if work else "commit_email (personal domain, unconfirmed)"
+        via = "commits signed with company domain" if work else "commit name only (employment unconfirmed)"
     steps.append(f"commits: {len(commits)} found, {len(work)} on a {company} domain")
 
     # 3. role fallback
     fallback = ""
-    if not name or not work_email:
+    if not name or not domain:
         if lift_line:
             fallback = f"Hiring manager for '{lift_line[0]}' ({lift_line[1]})"
         else:
             fallback = f'Sales Navigator: company:"{company}" title:{ROLE_TITLES}'
         if not name:
             via = "role_fallback"
-    next_checks = [] if work_email else [
+    next_checks = [] if domain else [
         f"npm / PyPI maintainer of the {company} MCP package",
         "byline on the MCP launch post or changelog entry",
         "CODEOWNERS on the MCP repo",
     ]
-    return {"name": name, "found_via": via, "work_email": work_email, "fallback": fallback,
+    return {"name": name, "found_via": via, "verified_domain": domain, "fallback": fallback,
             "next_checks": next_checks, "steps": steps}

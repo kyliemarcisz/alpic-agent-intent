@@ -11,6 +11,8 @@ leads:
   - org: runpod
     company: Runpod
     tier: A
+    buyer: {name: "Pardeep Singh", title: "Co-founder & CTO", source: "https://blog.runpod.io/founder-series-1-origin-story"}
+    opener: "Hi Donovan, #216 (OAuth cannot act for a team account) is the multi-tenant auth gap most hosted MCP servers hit after launch. Alpic runs that layer, team-aware OAuth included. Want a Beacon readout of runpod-mcp before the next release?"
     contact: {login: donovanclarke, name: Donovan Clarke, role: Staff Front End Engineer, source: "https://github.com/donovanclarke"}
     signals:
       - https://github.com/runpod/runpod-mcp/issues/216
@@ -27,6 +29,7 @@ leads:
   - org: AssemblyAI
     company: AssemblyAI
     tier: A
+    opener: "Hi Harnoor, 70+ security and reliability findings landed on assemblyai-mcp in November, several on the OAuth exchange (#114, #133). That is the layer of a remote MCP server we run for teams at Alpic. Want me to run Beacon on the hosted server and send you what it finds?"
     contact: {login: hsingh-aai, name: "hsingh-aai (name to confirm)", role: "Top committer on assemblyai-mcp (16 PRs since Sept), AssemblyAI collaborator", source: "https://github.com/hsingh-aai"}
     signals:
       - https://github.com/AssemblyAI/assemblyai-mcp/issues/114
@@ -34,16 +37,19 @@ leads:
       - https://www.assemblyai.com/docs/mcp-server
       - https://job-boards.greenhouse.io/assemblyai/jobs/4744387005
     why_now: >
-      All three stations fired. They launched a hosted MCP server on Nov 3, are hiring a Software Engineer,
-      Agent Experience, and the repo took 70+ issues in November: OAuth sign-in that one request can knock
-      out for every user (Nov 21), outputs too big for Claude Code's MCP limit (Nov 25), billing and SSRF
-      reports. A 2-star repo the star filter would miss; the Backcountry watch caught it.
+      All three stations fired. They launched a hosted MCP server on Nov 3 and are hiring a Software
+      Engineer, Agent Experience. Outside security researchers then filed 70+ security and reliability
+      findings in November (11 distinct authors), several on the OAuth exchange: one request can knock out
+      sign-in for every user (Nov 21). Their own team is fixing it in public. A 2-star repo the star filter
+      would miss; the Backcountry watch caught it.
     alpic_angle: "MCP Cloud (hardened OAuth, rate limits, output sizing) + Beacon audit; the new Agent Experience hire starts on product, not infra"
     buyer_to_multithread: "Hiring manager for Agent Experience / VP Developer Experience"
 
   - org: Altinity
     company: Altinity (managed ClickHouse)
     tier: A
+    buyer: {name: "Robert Hodges", title: "CEO (Altinity is now part of EDB)", source: "https://enterprisedb.com/ai-data-horizons/Hodges"}
+    opener: "Hi Boris, your roadmap for ClickHouse apps inside ChatGPT and Claude (#205) is what Skybridge and Alpic Cloud were built for: the MCP Apps UI plus the remote OAuth endpoint. Worth 20 minutes before you lock the architecture?"
     play: Ship
     contact: {login: BorisTyshkevich, name: Boris Tyshkevich, role: "Engineer, owner of altinity-mcp (title to confirm)", source: "https://github.com/BorisTyshkevich"}
     signals:
@@ -59,6 +65,8 @@ leads:
   - org: giantswarm
     company: Giant Swarm
     tier: A
+    buyer: {name: "Timo Derstappen", title: "Co-founder & CTO", source: "https://giantswarm.io/blog/author/timo-derstappen"}
+    opener: "Hi Quentin, re-auditing mcp-oauth for the new authorization spec (#701) is a lot for a platform team to own on the side. We keep that layer spec-current for every server we host at Alpic. Happy to share how we handled the same changes, no pitch attached."
     contact: {login: QuentinBisson, name: Quentin Bisson, role: "Engineer, maintainer of giantswarm/mcp-oauth", source: "https://github.com/QuentinBisson", x: "@QBisson"}
     signals:
       - https://github.com/giantswarm/mcp-oauth/issues/701
@@ -73,6 +81,8 @@ leads:
   - org: SigNoz
     company: SigNoz
     tier: A
+    buyer: {name: "Ankit Nayan", title: "Co-founder & CTO", source: "https://signoz.io/about-us/"}
+    opener: "Hi Nagesh, #452 (a tool returning more than the MCP client accepts) is one of the most common client-compatibility failures. Beacon checks each tool's output against Claude, ChatGPT and Cursor limits. Want me to run it on signoz-mcp-server and send the readout?"
     contact: {login: Nageshbansal, name: Nagesh Bansal, role: "Platform Engineer (ex-DevRel), member of @SigNoz", source: "https://github.com/Nageshbansal"}
     signals:
       - https://github.com/SigNoz/signoz-mcp-server/issues/452
@@ -87,6 +97,8 @@ leads:
   - org: VictoriaMetrics
     company: VictoriaMetrics
     tier: A
+    buyer: {name: "Aliaksandr Valialkin", title: "Co-founder & CTO", source: "https://victoriametrics.com/about-us/"}
+    opener: "Hi Fred, stateless Streamable HTTP behind a reverse proxy (mcp-victoriametrics #250) is the deployment question every remote MCP server runs into. Alpic runs that layer. Want me to run Beacon on your MCP servers and send the readout?"
     contact: {login: fred-navruzov, name: Fred Navruzov, role: "ML / AI engineer on the VictoriaMetrics MCP servers", source: "https://github.com/fred-navruzov", linkedin: "https://www.linkedin.com/in/frednavruzov"}
     signals:
       - https://github.com/VictoriaMetrics/mcp-victorialogs/issues/133
@@ -101,6 +113,8 @@ leads:
   - org: todoist
     company: Doist (Todoist)
     tier: A
+    buyer: {name: "Gonçalo Silva", title: "CTO, Doist", source: "https://www.todoist.com/about-us"}
+    opener: "Hi Scott, timeouts on large requests in todoist-mcp (Nov 18) tend to show up once real agent traffic arrives. Alpic hosts remote MCP servers for that traffic and shows which tools agents actually call. Want a Beacon readout of the server?"
     contact: {login: scottlovegrove, name: Scott Lovegrove, role: "Engineer at Doist, maintainer of todoist-mcp", source: "https://github.com/scottlovegrove"}
     signals:
       - https://github.com/todoist/todoist-mcp/issues/721
@@ -161,7 +175,8 @@ leads:
 
   - org: influxdata
     company: InfluxData
-    tier: B
+    tier: C
+    tier_note: "Moved down at red team: most of its signals come from 2 authors, so heat is thin once capped"
     contact: {login: jstirnaman, name: Jason Stirnaman, role: "Technical writer / software engineer, InfluxData docs (owns MCP server issues)", source: "https://github.com/jstirnaman", x: "@jastirn", linkedin: "https://www.linkedin.com/in/jasonstirnaman/"}
     signals:
       - https://github.com/influxdata/influxdb3_mcp_server/issues/168
