@@ -1,0 +1,165 @@
+# Human-verified layer on top of output/leads.csv (run of 2026-11-26).
+# For each account: the signal(s) most relevant to Alpic, chosen from that account's
+# pipeline signals, and the contact, verified against their public GitHub profile.
+# Dates and titles are NOT typed here: build_leads.py pulls them from output/signals_qualified.csv
+# and fails if a URL is missing, so every lead traces back to a pipeline signal.
+# Production version: replace the manual profile check with Clay / Apollo enrichment + email validation.
+
+leads:
+  - org: runpod
+    company: Runpod
+    tier: A
+    contact: {login: donovanclarke, name: Donovan Clarke, role: Staff Front End Engineer, source: "https://github.com/donovanclarke"}
+    signals:
+      - https://github.com/runpod/runpod-mcp/issues/216
+      - https://github.com/runpod/runpod-mcp/issues/202
+      - https://github.com/runpod/runpod-mcp/issues/190
+    why_now: >
+      Runpod's hosted MCP is in production and breaking in public this week: OAuth sign-in cannot
+      act for team accounts (Nov 25), the server drops connections on a protocol-version header (Nov 13),
+      and a trust issue about hidden instructions to agents drew 34 reactions (Nov 21). That is hosting,
+      auth and audit pain at the same time, on a GPU cloud whose growth depends on agents provisioning compute.
+    alpic_angle: "MCP Cloud (team-aware OAuth, protocol compliance) + Beacon audit of tool outputs before the next trust incident"
+    buyer_to_multithread: "Head of Product / VP Engineering"
+
+  - org: Altinity
+    company: Altinity (managed ClickHouse)
+    tier: A
+    contact: {login: BorisTyshkevich, name: Boris Tyshkevich, role: "Engineer, owner of altinity-mcp (title to confirm)", source: "https://github.com/BorisTyshkevich"}
+    signals:
+      - https://github.com/Altinity/altinity-mcp/issues/205
+      - https://github.com/Altinity/altinity-mcp/issues/203
+    why_now: >
+      On Nov 26 he opened a roadmap to make ClickHouse-native apps run inside ChatGPT, Claude and other
+      MCP hosts, plus a ticket for interactive MCP Apps UI. They are deciding the architecture right now
+      (remote HTTPS + OAuth gateway), which is the exact build Alpic sells.
+    alpic_angle: "Skybridge for the MCP Apps UI + MCP Cloud for the remote OAuth endpoint; Studio if they want it built"
+    buyer_to_multithread: "CTO / VP Product"
+
+  - org: giantswarm
+    company: Giant Swarm
+    tier: A
+    contact: {login: QuentinBisson, name: Quentin Bisson, role: "Engineer, maintainer of giantswarm/mcp-oauth", source: "https://github.com/QuentinBisson", x: "@QBisson"}
+    signals:
+      - https://github.com/giantswarm/mcp-oauth/issues/701
+      - https://github.com/giantswarm/mcp-oauth/issues/775
+    why_now: >
+      Giant Swarm is hand-maintaining its own MCP OAuth library and has to re-audit it for the new
+      MCP authorization spec (Nov 12), with follow-up spec-compliance fixes still landing (Nov 26).
+      Classic build-vs-buy moment: undifferentiated auth infra eating platform-team time.
+    alpic_angle: "MCP Cloud managed OAuth so the team keeps tool logic and drops the auth library"
+    buyer_to_multithread: "CTO / Head of Platform"
+
+  - org: SigNoz
+    company: SigNoz
+    tier: A
+    contact: {login: Nageshbansal, name: Nagesh Bansal, role: "Platform Engineer (ex-DevRel), member of @SigNoz", source: "https://github.com/Nageshbansal"}
+    signals:
+      - https://github.com/SigNoz/signoz-mcp-server/issues/452
+      - https://github.com/SigNoz/signoz-mcp-server/issues/406
+    why_now: >
+      Users report SigNoz MCP tools returning more than MCP clients accept (8-comment thread, Nov 17)
+      and ask for a Helm chart to host the server. A YC observability startup with 800+ customers whose
+      agent surface is outgrowing a self-hosted binary.
+    alpic_angle: "Beacon audit (payload size, tool design) + MCP Cloud hosting instead of shipping Helm charts"
+    buyer_to_multithread: "Pranay Prateek, CEO and co-founder"
+
+  - org: VictoriaMetrics
+    company: VictoriaMetrics
+    tier: A
+    contact: {login: fred-navruzov, name: Fred Navruzov, role: "ML / AI engineer on the VictoriaMetrics MCP servers", source: "https://github.com/fred-navruzov", linkedin: "https://www.linkedin.com/in/frednavruzov"}
+    signals:
+      - https://github.com/VictoriaMetrics/mcp-victorialogs/issues/133
+      - https://github.com/VictoriaMetrics/mcp-victoriametrics/issues/250
+    why_now: >
+      Users are asking for stateless Streamable HTTP behind reverse proxies to host the VictoriaLogs MCP
+      server (Nov 11) and complain about cold starts (Nov 20). They run 3+ MCP servers and are
+      solving remote hosting one ticket at a time.
+    alpic_angle: "MCP Cloud: one managed remote endpoint per server, stateless HTTP and versioning handled"
+    buyer_to_multithread: "CTO / Head of Product"
+
+  - org: todoist
+    company: Doist (Todoist)
+    tier: A
+    contact: {login: scottlovegrove, name: Scott Lovegrove, role: "Engineer at Doist, maintainer of todoist-mcp", source: "https://github.com/scottlovegrove"}
+    signals:
+      - https://github.com/todoist/todoist-mcp/issues/721
+      - https://github.com/todoist/todoist-mcp/issues/700
+    why_now: >
+      Todoist users hit timeouts on large requests and ask for errors agents can act on (Nov 11 and 18),
+      while the team ships 15 MCP pull requests in the window. A productivity SaaS where ChatGPT and
+      Claude are becoming the place users manage tasks.
+    alpic_angle: "ChatGPT / Claude app via Skybridge + agent-usage analytics to see which tools agents actually call"
+    buyer_to_multithread: "Head of Product / VP Engineering"
+
+  - org: supabase
+    company: Supabase
+    tier: B
+    contact: {login: barryroodt, name: Barry Roodt, role: AI Tooling Engineer, source: "https://github.com/barryroodt"}
+    signals:
+      - https://github.com/supabase/mcp/issues/596
+      - https://github.com/supabase/mcp/issues/589
+      - https://github.com/supabase/mcp/issues/580
+    why_now: >
+      27 issues on supabase/mcp this month, several about the hosted connection: HTTP auth errors that
+      point users to the wrong fix (Nov 22) and hosted edge-function deploys failing (Nov 21).
+      Strong engineering team, so the pitch is audit and analytics, not hosting.
+    alpic_angle: "Agent Readiness + Beacon audit across Claude / ChatGPT / Cursor clients, agent-traffic analytics"
+    buyer_to_multithread: "Head of AI / DevRel lead"
+
+  - org: grafana
+    company: Grafana Labs
+    tier: B
+    contact: {login: sd2k, name: Ben Sully, role: "Senior Software Engineer, AI/ML (mcp-grafana maintainer)", source: "https://github.com/sd2k"}
+    signals:
+      - https://github.com/grafana/mcp-grafana/issues/1612
+      - https://github.com/grafana/grafana/issues/138503
+    why_now: >
+      92 issues on mcp-grafana in 30 days. Users want per-user identity and OAuth scopes instead of a
+      shared service account (Nov 16), and Grafana is exposing components for MCP Apps (Nov 20).
+      Large company, so land with the audit and the MCP Apps distribution work.
+    alpic_angle: "Skybridge / MCP Apps distribution in ChatGPT and Claude + per-user OAuth patterns"
+    buyer_to_multithread: "Director of AI / Product lead for Grafana Assistant"
+    note: "Pipeline picked dgehring-grafana (empty profile). Swapped to the maintainer at review."
+
+  - org: mongodb-js
+    company: MongoDB
+    tier: B
+    contact: {login: gagik, name: Gagik Amaryan, role: "Developer, AI tools at MongoDB", source: "https://github.com/gagik"}
+    signals:
+      - https://github.com/mongodb-js/mongodb-mcp-server/issues/1708
+      - https://github.com/mongodb-js/mongodb-mcp-server/issues/1686
+    why_now: >
+      A security report says the MCP server's HTTP transport has no Host/Origin validation (Nov 18) and
+      users find confirmation-gated tools silently doing nothing in unattended clients (Nov 9).
+      Remote transport security and client compatibility are both live problems.
+    alpic_angle: "Beacon audit for transport security + cross-client behavior; MCP Cloud for the hosted transport"
+    buyer_to_multithread: "Director of Developer Tools / AI"
+
+  - org: influxdata
+    company: InfluxData
+    tier: B
+    contact: {login: jstirnaman, name: Jason Stirnaman, role: "Technical writer / software engineer, InfluxData docs (owns MCP server issues)", source: "https://github.com/jstirnaman", x: "@jastirn", linkedin: "https://www.linkedin.com/in/jasonstirnaman/"}
+    signals:
+      - https://github.com/influxdata/influxdb3_mcp_server/issues/168
+      - https://github.com/influxdata/influxdb3_mcp_server/issues/158
+    why_now: >
+      He filed a run of issues on Nov 23 to 25 after testing the InfluxDB 3 MCP server live: tools
+      advertised on product types where they do not work, SQL routed to the wrong endpoint. They are
+      doing a manual agent-readiness audit by hand right now.
+    alpic_angle: "Agent Readiness + Beacon: automate the audit he is doing manually, per product edition"
+    buyer_to_multithread: "VP Developer Experience / Docs"
+
+  - org: apify
+    company: Apify
+    tier: C
+    contact: {login: jirispilka, name: Jiří Spilka, role: "AI Engineer at Apify", source: "https://github.com/jirispilka"}
+    signals:
+      - https://github.com/apify/apify-mcp-server/issues/1960
+      - https://github.com/apify/mcpc/issues/513
+    why_now: >
+      Apify is the most MCP-mature account here (104 issues, its own MCP CLI) and is now building evals
+      for how agents choose its tools (Nov 26). Not a hosting buyer; a design partner for agent analytics
+      and ChatGPT / Claude distribution of its Actors.
+    alpic_angle: "Partnership: agent-traffic analytics + ChatGPT / Claude directory distribution; co-marketing"
+    buyer_to_multithread: "Head of Partnerships / CEO"

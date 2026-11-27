@@ -1,0 +1,65 @@
+# Outreach playbook
+
+The workflow tells us **who** is feeling the agent problem and **what** they are stuck on, in public, with a date. The outreach reuses that evidence. Nothing is a cold pitch: every touch opens with their own GitHub thread.
+
+## Principles
+
+1. **Lead with their signal, not our product.** First line quotes the issue or PR they are dealing with.
+2. **Give before asking.** Touch 1 is a free deliverable: an Alpic Agent Readiness scan of their docs and MCP server, or a working remote deployment of their existing open-source server.
+3. **Engineer first, buyer second.** The person in the thread validates the pain. The buyer (VP Eng, Head of Platform, Head of DevRel, or the AI/agents PM) signs. We reach the buyer only once we have something the engineer found useful.
+4. **Never pitch inside their GitHub issue.** Fine to answer a technical question in the thread if we genuinely can, with no link. Selling there burns trust with the whole community.
+5. **Speed is the edge.** Signals decay with a 12-day half-life in the score, and the sequence starts within 48 hours.
+
+## Channel by contact type
+
+| Contact type | Primary channel | Why |
+|---|---|---|
+| Engineer / maintainer in the thread | X DM (if they post), then email | Devtool engineers live on X and GitHub; LinkedIn InMail gets ignored |
+| Founder at a seed to Series B devtool | X DM + LinkedIn connect | Founders read DMs, and there is no buying committee |
+| VP Eng / Head of Platform / Head of DevRel | LinkedIn connect, then email | Clear owner of the build-vs-buy decision |
+| AI / agents PM | LinkedIn + email | Owns "be present in ChatGPT and Claude" |
+
+Emails come from verified sources (public commit email or a Clay/Apollo waterfall with validation), never guessed.
+
+## Sequence: Tier A (top 25%: score + team already engaged)
+
+Founder-led or GTM-engineer-led, fully custom, 12 business days.
+
+| Day | Channel | To | Touch |
+|---|---|---|---|
+| 0 | (internal) | | Run Alpic Agent Readiness scan on their docs + MCP server. If they ship an OSS server, deploy it on Alpic Cloud from their repo (live HTTPS endpoint, OAuth on). 30 min of work |
+| 1 | X DM or LinkedIn note | Engineer | "Saw #1234 on remote OAuth refresh. We hit the same thing on 50+ servers. Ran your server through our scanner, 3 findings, want them?" |
+| 2 | Email | Engineer | The 3 findings as screenshots + the live remote endpoint URL they can paste into Claude or ChatGPT today. Single CTA: "worth 15 min?" |
+| 4 | LinkedIn connect | Buyer | "Your users filed N agent-access requests this month (links). We helped TwelveLabs and Bitmovin get live in ChatGPT and Claude without building infra." |
+| 6 | Email | Engineer | Short bump with one new datapoint (e.g. how their server scores vs a competitor's) |
+| 8 | Email | Buyer | Business case: agent traffic analytics, ChatGPT/Claude directory distribution, time saved vs hand-rolled OAuth + hosting. Offer a 2-week pilot |
+| 12 | Email | Both | Close the loop: "leaving the endpoint up until Friday, then I'll take it down" |
+
+## Sequence: Tier B (next 25%)
+
+Semi-personalized: same structure, the scan is automated (Beacon / scanner output dropped into the template), no custom deployment.
+
+| Day | Channel | Touch |
+|---|---|---|
+| 1 | X DM or LinkedIn | Reference their thread + offer the scan |
+| 3 | Email | Scan results + one Alpic customer story that matches their category |
+| 6 | LinkedIn | Buyer touch with the demand evidence |
+| 10 | Email | Invite to Alpic office hours on remote MCP + OAuth, or a Skybridge workshop |
+
+## Tier C and everyone else
+
+Nurture: follow on X, add to a "remote MCP and ChatGPT apps" newsletter segment, retarget on LinkedIn. Re-score weekly: they move to A or B the moment a second signal lands.
+
+## Message map by signal family
+
+| Signal family | Their pain | Alpic angle | Proof point |
+|---|---|---|---|
+| `mcp_server_pain` | Shipped a server, now fighting OAuth, remote transport, client compatibility | MCP Cloud: managed remote hosting, OAuth, versioning, analytics; Beacon audit | "Deploy from your repo, get a live HTTPS endpoint" |
+| `chat_app_request` | Users want them inside ChatGPT / Claude | Skybridge + Studio, directory submission | kiwi.com: first app live in the Claude connector directory |
+| `agent_access_request` | Users ask for an MCP server that does not exist yet | Studio builds it, MCP Cloud runs it | TwelveLabs, Bitmovin (devtool analogs) |
+| `mcp_build` | Team is hand-building MCP infra right now | Skip the undifferentiated infra, keep the tool logic | Time to first remote endpoint |
+| `agent_readiness` | Docs are not readable by agents (llms.txt etc.) | Agent Readiness scanner + agent-traffic analytics | Scan score before / after |
+
+## Measurement
+
+Track per signal family: reply rate, meeting rate, pilot rate. After 4 weeks, re-weight `config.yaml` with the observed conversion, so the scoring learns which signal actually predicts revenue.

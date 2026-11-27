@@ -1,0 +1,123 @@
+# Alpic agent-intent outbound: configuration
+# Every signal is a public GitHub issue or PR created inside the window,
+# on a repo owned by a B2B SaaS / devtool company (a provider agents should be able to use).
+window_days: 30
+as_of: null            # null = today (UTC). Set YYYY-MM-DD to replay a past run.
+
+signals:
+  # PRIMARY: the company already shipped an official MCP server and its users are
+  # filing issues against it this month (auth, remote, tools breaking in a client...).
+  # Found by discovering org-owned MCP repos, then pulling their fresh issues.
+  mcp_server_pain:
+    weight: 5
+    source: official_mcp_repos
+    alpic_product: "MCP Cloud (managed remote hosting, OAuth, versioning, analytics) + Beacon audit"
+
+  # Users ask the product for agent access (no server yet, or not the one they need)
+  agent_access_request:
+    weight: 4
+    alpic_product: "Studio builds the server, MCP Cloud runs it"
+    queries:
+      - '"mcp server" in:title'
+      - '"mcp support" in:title'
+      - '"mcp integration" in:title'
+      - '"official mcp" in:title'
+      - '"remote mcp" in:title'
+      - '"hosted mcp" in:title'
+      - '"model context protocol" in:title'
+
+  # Users ask to use the product inside ChatGPT / Claude
+  chat_app_request:
+    weight: 5
+    title_must_match: '(?i)(chatgpt|claude|openai|mcp|connector|apps sdk)'
+    title_must_not_match: '(?i)(expo sdk|ios|android|react native|swift)'
+    alpic_product: "Skybridge + Studio (ChatGPT / Claude apps, directory submission)"
+    queries:
+      - '"chatgpt app" in:title'
+      - '"chatgpt connector" in:title'
+      - '"claude connector" in:title'
+      - '"apps sdk" in:title'
+      - '"mcp app" in:title'
+
+  # The team itself is shipping MCP work: employee-authored PRs. Too noisy to search
+  # globally (directory-submission PRs), so it is checked per qualified org at the lead stage.
+  mcp_build:
+    weight: 4
+    kind: pr
+    source: per_org
+    alpic_product: "MCP Cloud + Beacon audit before they hand-roll infra"
+
+  # Docs / site readiness for agents
+  agent_readiness:
+    weight: 2
+    alpic_product: "Agent Readiness scanner + agent-traffic analytics"
+    queries:
+      - '"llms.txt" in:title'
+      - '"agent-friendly" in:title'
+      - '"agent readiness" in:title'
+      - '"ai agents" docs in:title'
+
+# discovery of official MCP repos (feeds mcp_server_pain)
+official_mcp_repos:
+  queries:
+    - 'mcp in:name stars:>=15 fork:false archived:false'
+  max_repos: 1000
+  min_org_main_repo_stars: 400     # the org's flagship repo must be a real product
+
+filters:
+  min_stars: 400                    # org flagship stars
+  owner_type: Organization
+  exclude_name_contains: [awesome, tutorial, example, course, cookbook, template, demo]
+  # protocol owners, hyperscalers, assistant vendors, MCP-hosting competitors, directories
+  exclude_orgs: [modelcontextprotocol, anthropics, openai, alpic-ai, microsoft, azure, azure-samples,
+    microsoftdocs, google, googleapis, google-gemini, googlecloudplatform, google-antigravity, google-labs-code,
+    aws, awslabs, aws-samples, aws-amplify, cloudflare, vercel, smithery-ai, github, jetbrains, meta-llama,
+    facebook, huggingface, nvidia, ibm, docker, chatmcp, apple, mozilla, apache, kubernetes, nodejs, python,
+    rust-lang, golang, dotnet, cncf, mistralai, bytedance, alibaba, tencent, baidu, qwenlm, deepseek-ai]
+  # an org is a CONSUMER of MCP (agent, IDE, gateway, client, framework) if its flagship repo
+  # matches these. Their MCP issues are about calling tools, not exposing a product.
+  # ("for AI agents" products like scrapers or sandboxes are providers and stay in)
+  consumer_topics: [coding-agent, ai-coding, ai-coding-assistant, ai-assistant, chatbot, chat-ui, llm-client,
+    mcp-client, mcp-host, ide, code-editor, llm-gateway, ai-gateway, mcp-gateway, mcp-proxy, agent-framework,
+    agentic-framework, multi-agent, autonomous-agents, claude-code, copilot, vscode-extension, llm-framework,
+    llm-inference, llm-serving, agent-harness]
+  consumer_soft_topics: [ai-agent, ai-agents, agent, agents, agentic-ai, assistant, personal, personal-agent,
+    super-agent, chatgpt-clone, llm-ui, llm-webui, local-first-ai]
+  provider_description_regex: '(?i)(for (ai )?agents|agent-ready|\bapi\b|sdk|platform|database|infrastructure|cloud)'
+  consumer_description_regex: '(?i)(coding agent|agent (framework|harness|runtime|sdk)|agentic framework|framework for (building )?(ai )?agents|autonomous agent|ai assistant|personal assistant|chat ?ui|chat client|chatbot|copilot|\bide\b|code editor|llm gateway|ai gateway|llm proxy|mcp (client|gateway|proxy|host|registry|directory|marketplace)|terminal agent|open[- ]source (ai )?agent|(your|an|the) (own )?(ai |personal |coding )?agent\b|multi-agent|agent orchestrat)'
+
+# Human QA pass on the last run (5 minutes, recorded so it is reproducible).
+# Orgs that pass the automatic filters but are not B2B SaaS / devtool buyers.
+reviewed_exclude:
+  openclaw: personal AI assistant (MCP consumer)
+  LibreChat-AI: chat UI (MCP consumer)
+  kirodotdev: AWS coding agent (consumer, hyperscaler)
+  nightly-labs: desktop AI teammate app (consumer)
+  nwverse: personal agent (consumer)
+  open-webui: chat UI (consumer)
+  githubnext: GitHub research lab (hyperscaler)
+  kubeflow: CNCF foundation project, no buyer
+  vogellacompany: training company, examples repo
+  paiml: book / course publisher
+  earthobservations: community open-data library, no buyer
+  webdriverio: OpenJS community project, no buyer
+  nestjs: open-source framework, MCP work is a framework feature
+  tangency-labs: desktop CAD app, MCP issue is consumer-side
+  ProxymanApp: desktop debugger, MCP issue is consumer-side
+  mozilla-ai: nonprofit agent tooling (consumer)
+  openJiuwen-ai: agent framework (consumer)
+  mark3labs: MCP SDK library (MCP ecosystem, not a buyer)
+  CursorTouch: MCP tooling project
+  msrbuilds: individual WordPress plugin developer
+  NatLabRockies: national lab, no buyer
+  galaxyproject: academic project, no buyer
+  storytold: desktop CAD app, consumer-side
+  docling-project: LF AI foundation project, no buyer
+
+scoring:
+  recency_half_life_days: 12
+  team_engagement_bonus: 4         # a company employee authored / is assigned / replied
+  official_mcp_repo_bonus: 3       # shipped-but-stuck pattern
+  top_n: 25
+
+output_dir: output
