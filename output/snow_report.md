@@ -6,7 +6,7 @@
 
 ## Stacked slabs: 2+ stations fired (Loaded slope, Fresh tracks, Lift line)
 - **Supabase** (High): Loaded slope + Fresh tracks + Lift line, contact Barry Roodt
-- **AssemblyAI** (High): Loaded slope + Fresh tracks + Lift line, contact hsingh-aai (name to confirm)
+- **AssemblyAI** (High): Loaded slope + Fresh tracks + Lift line, contact Harnoor Singh
 - **GitGuardian** (Moderate): Loaded slope + Lift line, contact Mathieu Bellon
 
 ## Level changes since yesterday
@@ -30,7 +30,7 @@ _New MCP issues and pull requests since yesterday. Users = demand (strongest buy
 ## Top runs today
 1. **PostHog** High, score 31.1
 2. **Supabase** High, score 27.0, contact Barry Roodt
-3. **AssemblyAI** High, score 26.7, contact hsingh-aai (name to confirm)
+3. **AssemblyAI** High, score 26.7, contact Harnoor Singh
 4. **Grafana Labs** High, score 24.0, contact Ben Sully
 5. **InfluxData** High, score 22.7, contact Jason Stirnaman
 

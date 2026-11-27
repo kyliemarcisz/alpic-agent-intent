@@ -34,6 +34,12 @@ FOCUS = 3  # Considerable and above are worth a salesperson's morning
 
 
 def load_contacts() -> dict:
+    """Contacts per org. Prefers output/final_leads.csv, where contacts.resolve has filled in real names."""
+    f = Path("output/final_leads.csv")
+    if f.exists():
+        d = pd.read_csv(f)
+        if "org" in d:
+            return {r.org: {"company": r.company, "name": r.name, "tier": r.tier} for r in d.itertuples()}
     p = Path("enrichment/verified_leads.yaml")
     if not p.exists():
         return {}

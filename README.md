@@ -45,7 +45,7 @@ Snow study ─► Map the slope ─► Avalanche forecast ─► Who's on the sl
 | **Snow study** | Collect signals from the three stations. GitHub search caps at 1,000 results, so the window is bisected automatically until each slice is fully retrieved | `pipeline.collect`, `stations.py` |
 | **Map the slope** | Resolve to one company. Keep organizations whose flagship repo has 400+ stars, drop MCP *consumers* (agents, IDEs, chat UIs, gateways), hyperscalers, protocol owners and MCP-hosting competitors | `pipeline.qualify`, `config.yaml` |
 | **Avalanche forecast** | Score = weight × recency decay (12-day half-life) × engagement, summed per company with diminishing returns and a breadth bonus. Mapped to a 5-level danger scale | `pipeline.score`, `forecast.py` |
-| **Who's on the slope** | The employee carrying the thread (OWNER / MEMBER / COLLABORATOR, or their MCP PR author), plus the buyer to multithread | `pipeline._team_members` |
+| **Who's on the slope** | The employee carrying the thread (OWNER / MEMBER / COLLABORATOR, or their MCP PR author), resolved to a real name and work email from their signed commits; role fallback if no one is found | `pipeline._team_members`, `contacts.resolve` |
 | **Beacon check** | Agent-readiness check of their server before any touch (Alpic's Beacon audit) | Day 0 of the sequence |
 | **Pick the run** | First chair = Tier A, Groomed run = Tier B, Base lodge = Tier C | `build_leads.py` |
 | **The descent** | Dated sequence per run, with a first touch generated from the lead's own signal | `output/the_descent.md`, [`OUTREACH.md`](OUTREACH.md) |
@@ -54,6 +54,18 @@ Snow study ─► Map the slope ─► Avalanche forecast ─► Who's on the sl
 A human-in-the-loop layer (`enrichment/verified_leads.yaml`) confirms each contact on their public profile and picks the most Alpic-relevant signal. `build_leads.py` refuses to build a lead whose signal URL is not in the pipeline output, so nothing is hand-typed.
 
 **Tier vs score.** Score measures heat, tier adds buyability. A hot signal at a company that will build in-house (Grafana, MongoDB) is a Groomed run; a team visibly hand-rolling OAuth (Giant Swarm) is First chair. Apify is MCP-mature: a partner, so Base lodge.
+
+### Contact resolution: when a GitHub username has no name
+
+GitHub profiles are often blank, but commits are signed. `agent_intent/contacts.py` runs a fixed ladder for every lead and records which step found the person (`contact_found_via` in the CSV):
+
+| Step | Check | Result this run |
+|---|---|---|
+| 1 Profile | Public GitHub profile name | Used by the manual verification layer |
+| 2 Commit identity | Commit search on the login: real name + **work-domain** email (personal domains only confirm the name) | 8 of 13 leads matched to a work email; the other 5 names confirmed by commit name. AssemblyAI's `hsingh-aai` resolved to **Harnoor Singh** |
+| 3 Role fallback | No person, or no work email: route to the Lift line hiring manager, or a Sales Navigator title search (MCP, agent, developer experience, AI platform) | Filled in for the 5 leads without a work email |
+
+Manual next checks (npm / PyPI maintainer, launch-post byline, CODEOWNERS) are listed per lead. Emails are masked in committed outputs; the full list is written to the git-ignored `output/private/contacts.csv`.
 
 ## 4. Avalanche forecast levels
 
@@ -73,7 +85,7 @@ Thresholds are fixed in `config.yaml`, so a level means the same thing every day
 
 | # | Run (danger) | Stations | Contact | Company | Lead signal |
 |---|---|---|---|---|---|
-| 1 | First chair (High) | ■■■ | hsingh-aai, top committer (name to confirm) | AssemblyAI | OAuth sign-in can be knocked out for all users (Nov 21) |
+| 1 | First chair (High) | ■■■ | Harnoor Singh, top committer on assemblyai-mcp | AssemblyAI | OAuth sign-in can be knocked out for all users (Nov 21) |
 | 2 | First chair (Extreme) | ■□□ | Donovan Clarke, Staff Front End Engineer | Runpod | Hosted MCP OAuth cannot act for team accounts (Nov 25) |
 | 3 | First chair (High) | ■□□ | Quentin Bisson, Engineer | Giant Swarm | Re-audit of their own MCP OAuth library for the new spec (Nov 12) |
 | 4 | First chair (High) | ■□□ | Nagesh Bansal, Platform Engineer | SigNoz | A tool returns more than an MCP client accepts (Nov 17) |
@@ -122,5 +134,5 @@ python trail_map.py                # output/trail_map.html + .png (needs Chrome 
 ## Known limits
 
 - GitHub only sees companies that build in public; closed-source SaaS shows up through Fresh tracks and Lift line instead.
-- `author_association` misses private org members, so a few contacts fall back to the committer heuristic. Verification catches it (Grafana's auto-pick was swapped for the maintainer; AssemblyAI's top committer still needs a real name).
+- `author_association` misses private org members, so a few contacts fall back to the committer heuristic. Verification catches it (Grafana's auto-pick was swapped for the maintainer).
 - GitGuardian's Lift line comes from a job-alert aggregator, not the ATS itself: confirm the role is still open before the first touch.

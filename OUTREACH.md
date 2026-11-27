@@ -23,7 +23,9 @@ The workflow tells us **who** is feeling the agent problem and **what** they are
 | VP Eng / Head of Platform / Head of DevRel | LinkedIn connect, then email | Clear owner of the build-vs-buy decision |
 | AI / agents PM | LinkedIn + email | Owns "be present in ChatGPT and Claude" |
 
-Emails come from verified sources (public commit email or a Clay/Apollo waterfall with validation), never guessed.
+Emails come from verified sources (a work-domain commit email found by `contacts.resolve`, or a Clay/Apollo waterfall with validation), never guessed.
+
+**No name on the GitHub profile?** The signal belongs to the account, so it is never dropped. Ladder, about 10 minutes, stop at the first hit: (1) work-domain commit email (automated), (2) the same handle on npm, PyPI, X, Discord, (3) launch-post byline, CODEOWNERS, release notes, (4) Clay waterfall, (5) switch to the role: the Lift line hiring manager or a title search, (6) the company's community Discord or Slack, or a helpful no-pitch answer in the thread. The opener still cites their thread; without the engineer, it goes to the buyer as account-level evidence.
 
 ## The descent: First chair (Tier A: score + team already engaged)
 

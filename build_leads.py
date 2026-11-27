@@ -12,7 +12,14 @@ from datetime import datetime, timezone
 import pandas as pd
 import yaml
 
+import os
+
+from agent_intent.contacts import resolve
 from agent_intent.forecast import accounts, stations_for
+from agent_intent.github_client import GitHub
+
+TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+gh = GitHub(TOKEN) if TOKEN else None  # no token: contact resolution is skipped, verified layer used as-is
 
 # Pick the run: tier -> ski run + sequence (see OUTREACH.md, "The descent")
 RUN = {"A": "First chair", "B": "Groomed run", "C": "Base lodge"}
@@ -72,7 +79,19 @@ for l in spec["leads"]:
     a = auto.loc[l["org"]] if l["org"] in auto.index else None
     c = l["contact"]
     st = stations_for(s["family"])
+    # Who's on the slope: resolve the login to a reachable person (see agent_intent/contacts.py)
+    lift = s[s["family"] == "lift_line"]
+    res = resolve(gh, c["login"], l["org"], l["company"],
+                  (lift["title"].iloc[0], lift.index[0]) if len(lift) else None) if gh else {}
+    if res.get("name") and ("to confirm" in c["name"] or c["name"] == c["login"]):
+        c = {**c, "name": res["name"]}  # verified layer had no name: take the resolver's
+    found_via = res.get("found_via") or "profile check (manual)"
+    if res and not res.get("work_email"):
+        same = res.get("name", "").lower() == c["name"].lower()
+        found_via = ("profile check + commit name matches (personal email)" if same
+                     else "profile check (manual)")
     rows.append({
+        "org": l["org"],
         "tier": l["tier"],
         "run": RUN[l["tier"]],
         "stations": " + ".join(st),
@@ -84,6 +103,10 @@ for l in spec["leads"]:
         "role": c["role"],
         "company": l["company"],
         "contact_github": c["source"],
+        "contact_found_via": found_via,
+        "contact_work_email": res.get("work_email", ""),
+        "contact_fallback": res.get("fallback", ""),
+        "contact_next_checks": "; ".join(res.get("next_checks", [])),
         "contact_x": c.get("x", ""),
         "contact_linkedin": c.get("linkedin", ""),
         "signal": top["title"],
@@ -96,6 +119,14 @@ for l in spec["leads"]:
         "alpic_angle": l["alpic_angle"],
         "buyer_to_multithread": l["buyer_to_multithread"],
     })
+
+# Work emails stay out of the repo: full list goes to a git-ignored file, outputs keep a masked copy.
+Path("output/private").mkdir(parents=True, exist_ok=True)
+pd.DataFrame([{k: r[k] for k in ("company", "name", "role", "contact_work_email", "contact_found_via")}
+              for r in rows]).to_csv("output/private/contacts.csv", index=False)
+for r in rows:
+    e = r["contact_work_email"]
+    r["contact_work_email"] = f"{e[0]}***@{e.split('@')[1]}" if e else ""
 
 for r, l in zip(rows, spec["leads"]):
     s = sig.loc[l["signals"]]
@@ -121,9 +152,11 @@ for i, r in enumerate(df.itertuples(), 1):
     D += [f"## {i}. {r.company}: {r.name}, {r.role}",
           f"**{r.run}** · danger {r.danger_level} · stations: {r.stations}{' · **' + r.avalanche_risk + '**' if r.avalanche_risk else ''} · play: {r.play}", "",
           f"Why now: {r.why_now}", "",
+          f"Contact found via: {r.contact_found_via}" + (f" · {r.contact_work_email}" if r.contact_work_email else "")
+          + (f" · if no reply, route to: {r.contact_fallback}" if r.contact_fallback else ""), "",
           f"**Subject:** {r.opener_subject}  ", f"{r.opener_body}", "",
           "| When | Channel | Touch |", "|---|---|---|"]
     D += [f"| {d} | {c} | {x} |" for d, c, x in DESCENT[r.run]]
     D += [f"", f"Buyer to multithread: {r.buyer_to_multithread}", ""]
 Path("output/the_descent.md").write_text("\n".join(D))
-print(df[["run", "danger_level", "stations", "score", "name", "company", "signal_date"]].to_string(index=False))
+print(df[["run", "danger_level", "stations", "name", "company", "contact_found_via", "contact_work_email"]].to_string(index=False))
