@@ -2,7 +2,9 @@
 
 Finds the B2B SaaS and devtool teams who, **this month**, are visibly struggling to make their product usable by AI agents, and turns them into leads with a named contact, a dated public signal and a reason to talk now.
 
-Run of **2026-11-26** (window Oct 27 to Nov 26): 25,258 agent-related GitHub threads scanned, 2,202 kept across 543 qualifying companies, 30 ranked accounts, **11 verified leads** in [`output/final_leads.csv`](output/final_leads.csv).
+Run of **2026-11-26** (window Oct 27 to Nov 26): 25,258 agent-related GitHub threads scanned, 1,921 kept across 521 qualifying companies (plus their employees' MCP pull requests), 30 ranked accounts, **11 verified leads** in [`output/final_leads.csv`](output/final_leads.csv).
+
+![Trail map](output/trail_map.png)
 
 ## 1. The intent signal
 
@@ -45,11 +47,29 @@ collect ─► qualify ─► score ─► contact ─► explain ─► verify
 
 **Tier vs score.** Score measures heat. Tier adds buyability: a hot signal at a 500-engineer company that will build in-house (Grafana, MongoDB) lands in Tier B, a slightly cooler one at a team that is visibly hand-rolling OAuth (Giant Swarm) lands in Tier A. Apify is Tier C because it is MCP-mature: a partner, not a hosting buyer.
 
-## 3. Leads (run of 2026-11-26)
+## 3. Agent Avalanche Forecast
+
+Avalanche forecasters rate danger on a 5-level scale. The "snowpack" here is agent demand piling up on a company's MCP surface until something breaks in public. Every qualifying account gets a level (`agent_intent/forecast.py`):
+
+| Level | Account score | Meaning | Accounts on Nov 26 |
+|---|---|---|---|
+| Low | < 3 | A quiet request or two | 264 |
+| Moderate | 3 to 8 | Steady demand on their MCP surface | 182 |
+| Considerable | 8 to 18 | Auth, hosting or client issues piling up | 62 |
+| High | 18+ | Users and team visibly fighting the infra | 12 |
+| Extreme | incident | A public trust or security slide (20+ reactions, or a security thread with traction) | 1 (Runpod) |
+
+Thresholds are fixed in `config.yaml` (calibrated on this run: Moderate about top 50%, Considerable top 15%, High top 3%), so a level means the same thing every day.
+
+**Daily Snow Report** (`snow_report.py`, scheduled in `.github/workflows/snow-report.yml` for weekday mornings): posts to Slack what changed overnight. Avalanche warnings, level changes since yesterday, "fresh powder" (accounts with new signals in the last 24h), and the verified contact to message. It also writes Markdown, Slack Block Kit JSON and an HTML card, and keeps a daily snapshot in `output/history/`. On the first run, yesterday is replayed from the same signals with the clock set back 24h, so the report shows real movement from day one (Altinity jumped Low to Considerable on Nov 26 when it posted its ChatGPT / Claude roadmap).
+
+**Trail map** (`trail_map.py`): one pixel mountain, one run per verified lead, colored by danger level, generated from `final_leads.csv`. HTML plus a PNG for the README, posts and the deck.
+
+## 4. Leads (run of 2026-11-26)
 
 See [`output/final_leads.md`](output/final_leads.md) for the full table with why-now, and [`output/final_leads.csv`](output/final_leads.csv) for the CRM-ready version (supporting signals, social handles, buyer to multithread).
 
-## 4. Outreach
+## 5. Outreach
 
 Channel and sequence per tier in [`OUTREACH.md`](OUTREACH.md). Short version: engineer first via X DM or LinkedIn, opening with their own GitHub thread and a free deliverable (Agent Readiness scan, or their open-source server deployed on Alpic Cloud with OAuth on), then the budget owner on LinkedIn with the public demand evidence, within 48 hours of the signal.
 
@@ -60,14 +80,16 @@ pip install -r requirements.txt
 export GITHUB_TOKEN=...            # any token with public read
 python run.py                      # ~15 min cold (search API: 30 req/min), seconds when cached
 python run.py --as-of 2026-11-26   # replay a past window
-python build_leads.py              # final verified list
+python build_leads.py              # final verified list, with danger levels
+python snow_report.py              # daily digest (set SLACK_WEBHOOK_URL to post)
+python trail_map.py                # output/trail_map.html + .png (needs Chrome for the PNG)
 ```
 
-Outputs in `output/`: `signals_raw.csv`, `signals_qualified.csv`, `leads.csv` (auto-ranked), `final_leads.csv` / `.md` (verified).
+Outputs in `output/`: `signals_raw.csv`, `signals_qualified.csv`, `leads.csv` (auto-ranked), `final_leads.csv` / `.md` (verified), `forecast.csv` (every account with its level), `snow_report.*`, `trail_map.*`, `history/`.
 
 ## Productionizing
 
-- **Schedule**: daily GitHub Action. Diff against yesterday, push only new or re-heated accounts to the CRM.
+- **Schedule**: the Snow Report Action already runs daily. Next step: push new or re-heated accounts (level up, or Considerable+ with fresh powder) to the CRM as tasks.
 - **Enrichment**: replace the manual profile check with a Clay waterfall (GitHub login → LinkedIn → validated work email), plus a buyer lookup by title.
 - **More sources**, same scoring: the official MCP Registry (new `io.github.*` entries), npm/PyPI `*-mcp` publishes, Hacker News launches, job posts that mention MCP or agent experience, and companies submitting servers to MCP directories. These were blocked from the environment this run happened in, so they are left for v2 rather than faked.
 - **Learning loop**: log reply, meeting and pilot rate per signal family, re-weight `config.yaml` monthly.

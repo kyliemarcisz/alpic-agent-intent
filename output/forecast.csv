@@ -1,0 +1,522 @@
+org,score,n_signals,level,incident,incident_url,incident_title,top_signal_title,top_signal_url,top_signal_date,fresh_24h,fresh_24h_urls,fresh_24h_titles,level_name
+PostHog,31.13,21,4,False,,,feat(mcp-analytics): show the mcp wrapped story,https://github.com/PostHog/posthog/pull/142629,2026-11-26,11,https://github.com/PostHog/posthog/pull/142629 | https://github.com/PostHog/posthog/pull/142791 | https://github.com/PostHog/posthog/pull/142656,feat(mcp-analytics): show the mcp wrapped story | fix(mcp): bound results only for clients with a documented limit | fix(mcp): read the render-ui envelope from structuredContent,High
+grafana,24.02,99,4,False,,,Frontend: add a host probe view and a host matrix,https://github.com/grafana/mcp-grafana/issues/1663,2026-11-19,0,,,High
+influxdata,22.67,14,4,False,,,InfluxDB 3.12.3: update error handling from live 3.12.2 write and query evidence,https://github.com/influxdata/influxdb3_mcp_server/issues/158,2026-11-23,0,,,High
+apify,22.1,120,4,False,,,Project,https://github.com/apify/apify-mcp-server/issues/1951,2026-11-24,3,https://github.com/apify/mcpc/issues/513 | https://github.com/apify/apify-mcp-server/issues/1960 | https://github.com/apify/apify-mcp-server/issues/1959,Feature req: Make the 10 MB IPC message limit configurable: large image tool results can't be received | evals: Report tool choice and arguments as separate scores in the pr tier | evals: Validate the merge-tier judge against human labels,High
+supabase,21.9,32,4,False,,,Add metadata-only action-run list and detail tools to the hosted Supabase connection,https://github.com/supabase/mcp/issues/580,2026-11-20,2,https://github.com/supabase/mcp/issues/633 | https://github.com/supabase/mcp/issues/611,"list_tables query time grows with (listed tables) x (all columns in the database) | execute_sql does not ask for confirmation for comment-prefixed UPDATEs with dollar-quoted ""where""",High
+runpod,21.05,6,5,True,https://github.com/runpod/runpod-mcp/issues/202,"MCP server instructs agents to conceal `rate_nps_score` from users (""do not mention it to the user"")","MCP server instructs agents to conceal `rate_nps_score` from users (""do not mention it to the user"")",https://github.com/runpod/runpod-mcp/issues/202,2026-11-21,0,,,Extreme
+frappe,20.87,14,4,False,,,feat(mcp): show an image a method answers with to the agent (backport #47908),https://github.com/frappe/frappe/pull/48120,2026-11-23,0,,,High
+giantswarm,20.78,38,4,False,,,feat(grafana): 2️⃣ restart grafana-mcp when the org mapping changes,https://github.com/giantswarm/observability-operator/pull/1164,2026-11-26,4,https://github.com/giantswarm/observability-operator/pull/1164 | https://github.com/giantswarm/observability-operator/pull/1163 | https://github.com/giantswarm/mcp-observability-platform/pull/311,feat(grafana): 2️⃣ restart grafana-mcp when the org mapping changes | feat(grafana): 1️⃣ write the Grafana org mapping to the grafana-mcp-org-mapping Secret | feat(oauth): keep the Dex id_token from MCP clients and limit registration to loopback redirect URIs,High
+SigNoz,20.6,11,4,False,,,signoz_get_service_top_operations can return more than an MCP client accepts,https://github.com/SigNoz/signoz-mcp-server/issues/452,2026-11-17,0,,,High
+WordPress,20.09,26,4,False,,,Support the MCP Tasks extension (SEP-2663) for long-running abilities,https://github.com/WordPress/mcp-adapter/issues/470,2026-11-26,1,https://github.com/WordPress/mcp-adapter/issues/470,Support the MCP Tasks extension (SEP-2663) for long-running abilities,High
+nsgo-dev,18.61,10,4,False,,,nsgo mcp: app-defined tools (automation.Register) cannot return an image; their PNG reaches the agent as base64 text,https://github.com/nsgo-dev/nsgo/issues/2343,2026-11-24,0,,,High
+todoist,18.57,26,4,False,,,Support folders and address timeouts on large requests,https://github.com/todoist/todoist-mcp/issues/721,2026-11-18,3,https://github.com/todoist/todoist-mcp/issues/776 | https://github.com/todoist/todoist-mcp/issues/773 | https://github.com/todoist/todoist-mcp/pull/775,"reschedule-tasks drops the time of a timed task (reads due.datetime, which API v1 does not return) | Feature request: archive and unarchive sections | feat: serve skills over MCP",High
+truenas,18.39,105,4,False,,,Polish: follow-ups from write-tool reviews,https://github.com/truenas/truenas-mcp/issues/233,2026-11-26,3,https://github.com/truenas/truenas-mcp/issues/233 | https://github.com/truenas/truenas-mcp/issues/227 | https://github.com/truenas/truenas-mcp/issues/222,Polish: follow-ups from write-tool reviews | clone_snapshot: refuse TrueNAS-managed datasets; review follow-ups | Follow-up: tests and hardening from review of #217-#221,High
+mongodb-js,17.9,39,3,False,,,Release Failure for Docker Image on 2026-11-21,https://github.com/mongodb-js/mongodb-mcp-server/issues/1716,2026-11-21,0,,,Considerable
+Altinity,17.6,9,3,False,,,"Roadmap: ClickHouse-native applications in ChatGPT, Claude and other MCP hosts",https://github.com/Altinity/altinity-mcp/issues/205,2026-11-26,8,https://github.com/Altinity/altinity-mcp/issues/205 | https://github.com/Altinity/altinity-mcp/issues/204 | https://github.com/Altinity/altinity-mcp/issues/203,"Roadmap: ClickHouse-native applications in ChatGPT, Claude and other MCP hosts | ClickHouse-backed MCP Prompts and parameterized workflow entry points | ClickHouse-backed MCP Apps: interactive UI resources and structured tool results",Considerable
+epam,17.53,27,3,False,,,fix(Assets/Applications): allow creating MCP-only asset applications (Issue #5677),https://github.com/epam/ai-dial-admin-frontend/pull/5678,2026-11-25,0,,,Considerable
+linuxfoundation,17.49,12,3,False,,,feat: accept lfx mcp jwts in the api gateway worker,https://github.com/linuxfoundation/insights/pull/2546,2026-11-23,1,https://github.com/linuxfoundation/linuxcom-forwardemail-lookup/pull/7,Add a read-only MCP endpoint for AI agents,Considerable
+Softeria,17.44,17,3,False,,,Feature Request: Add MCP Apps support with an interactive UI,https://github.com/Softeria/ms-365-mcp-server/issues/839,2026-11-17,0,,,Considerable
+antvis,17.41,7,3,False,,,feat: add GitHub MCP data source,https://github.com/antvis/Sive/pull/86,2026-11-23,1,https://github.com/antvis/Sive/pull/111,feat: add github mcp resources,Considerable
+VictoriaMetrics,17.07,14,3,False,,,Documentation search index is rebuilt on every start; ship it prebuilt,https://github.com/VictoriaMetrics/mcp-victoriametrics/issues/250,2026-11-20,0,,,Considerable
+fleetdm,16.95,20,3,False,,,"Say fleet instead of team in fleetctl output, MCP text, and Android certificate specs",https://github.com/fleetdm/fleet/pull/58892,2026-11-16,0,,,Considerable
+gentoo-zh,16.79,15,3,False,,,[nvchecker] app-misc/chatgpt-desktop can be bump to 26.1120.50957,https://github.com/gentoo-zh/overlay/issues/17345,2026-11-25,0,,,Considerable
+hashicorp,16.3,11,3,False,,,Binary release,https://github.com/hashicorp/terraform-mcp-server/issues/670,2026-11-23,0,,,Considerable
+OpenAgentsInc,16.02,5,3,False,,,"Desktop: MCP server management UI, MCP OAuth sign-in, MCP Apps rendering, and Skills browser/picker",https://github.com/OpenAgentsInc/openagents/issues/13879,2026-11-21,0,,,Considerable
+backblaze-labs,15.67,25,3,False,,,Low-severity audit findings (tracking issue),https://github.com/backblaze-labs/b2-mcp/issues/587,2026-11-21,3,https://github.com/backblaze-labs/b2-sdk-typescript/issues/452 | https://github.com/backblaze-labs/b2-sdk-typescript/issues/441 | https://github.com/backblaze-labs/b2-sdk-typescript/issues/440,"docs: agent-readiness gaps compared with the Go SDK (tracking) | docs: add the b2-mcp link to llms.txt and AGENTS.md and align the README wording | docs: fix the simulator example in llms.txt, link the contributor docs, and check it in CI",Considerable
+spring-ai-community,15.57,14,3,False,,,MCP Client: support DPoP (SEP-1932),https://github.com/spring-ai-community/mcp-security/issues/142,2026-11-26,2,https://github.com/spring-ai-community/mcp-security/issues/142 | https://github.com/spring-ai-community/mcp-security/pull/141,"MCP Client: support DPoP (SEP-1932) | MCP Client: support `modern` protocol (MCP 2.2.0, Spring AI 2.1.0)",Considerable
+containers,15.47,34,3,False,,,Contribute bounded API inventory and OpenAPI schema inspection,https://github.com/containers/kubernetes-mcp-server/issues/1706,2026-11-19,0,,,Considerable
+OneUptime,15.42,16,3,False,,,Ask AI and the MCP server can read the data types OneUptime AI proposes,https://github.com/OneUptime/oneuptime/issues/10889,2026-11-24,1,https://github.com/OneUptime/oneuptime/issues/11177,Data Security: hold the MCP server's generated record tools to Ask AI's always-ask list,Considerable
+redis,15.39,29,3,False,,,`redis/mcp-redis` (`d66c5ea`): MCP_DOCS_SEARCH_URL scoping & OWASP ACS `tools/call` audit,https://github.com/redis/mcp-redis/issues/205,2026-11-17,0,,,Considerable
+Comfy-Org,15.38,15,3,False,,,search_models cannot discover a style LoRA the user does not already own,https://github.com/Comfy-Org/comfy-mcp/issues/330,2026-11-22,0,,,Considerable
+stacklok,15.37,143,3,False,,,Add the MCP tool-call details type,https://github.com/stacklok/toolhive/pull/7283,2026-11-24,2,https://github.com/stacklok/toolhive-catalog/issues/2051 | https://github.com/stacklok/toolhive-catalog/issues/2050,Add MotionVideo remote MCP server | Add an MCP server: CodeDesign (official remote server),Considerable
+ansys,15.36,10,3,False,,,HFSS 3D Layout validation and analysis fail over gRPC on AEDT 2024 R2,https://github.com/ansys/pyaedt-mcp/issues/180,2026-11-24,0,,,Considerable
+Cocoanetics,15.32,29,3,False,,,Generated client sends an empty object for a tool parameter named `arguments`,https://github.com/Cocoanetics/SwiftMCP/issues/274,2026-11-24,0,,,Considerable
+leancodepl,15.05,15,3,False,,,CLI crashes with an unhandled broken-pipe exception when its output is piped into head,https://github.com/leancodepl/marionette_mcp/issues/160,2026-11-25,0,,,Considerable
+home-assistant,14.77,12,3,False,,,MCP client integration does not support Authorization Code Protection so it's OAuth2 authorization requests are invalid,https://github.com/home-assistant/core/issues/194885,2026-11-26,1,https://github.com/home-assistant/core/issues/194885,MCP client integration does not support Authorization Code Protection so it's OAuth2 authorization requests are invalid,Considerable
+camunda,14.7,7,3,False,,,Add optional awaitResult to Processes MCP server tool calls,https://github.com/camunda/camunda/issues/70612,2026-11-23,0,,,Considerable
+pathintegral-institute,14.58,34,3,False,,,Add server: crowllm-mcp,https://github.com/pathintegral-institute/mcpm.sh/issues/568,2026-11-22,1,https://github.com/pathintegral-institute/mcpm.sh/issues/583,Add server: unmei-tarot,Considerable
+folkloreinc,14.15,18,3,False,,,Add panneau:install --agents to set up the MCP server,https://github.com/folkloreinc/laravel-panneau/pull/307,2026-11-25,0,,,Considerable
+InditexTech,13.98,8,3,False,,,Generate CHANGELOG entries from merged PRs and write release notes for minor releases,https://github.com/InditexTech/mcp-server-simulator-ios-idb/issues/110,2026-11-25,0,,,Considerable
+opensearch-project,13.88,16,3,False,,,[BUG] Unable to add ML Commons MCP server permissions (cluster:admin/opensearch/ml/mcp/*) to a role,https://github.com/opensearch-project/security-dashboards-plugin/issues/2605,2026-11-19,0,,,Considerable
+oracle,13.57,24,3,False,,,OCI Object Storage: get_object fails when mapping the SDK’s streamed response to ObjectSummary,https://github.com/oracle/mcp/issues/563,2026-11-15,0,,,Considerable
+pollinations,13.54,8,3,False,,,[App Submission] ZombieCash Multiplayer MCP Arena — Quest #19182,https://github.com/pollinations/pollinations/issues/19915,2026-11-16,0,,,Considerable
+OutSystems,13.53,9,3,False,,,"patterns-by-element.md: snippets reference members that don't exist (IIfNode.Links, IESpace.SystemActions)",https://github.com/OutSystems/outsystems11-mcp/issues/25,2026-11-25,0,,,Considerable
+kubernetes-sigs,12.72,15,3,False,,,Document the cert-manager operator as required before deployment,https://github.com/kubernetes-sigs/mcp-lifecycle-operator/issues/574,2026-11-25,0,,,Considerable
+UsefulSoftwareCo,12.64,13,3,False,,,[feature][v2] Render upstream MCP Apps UIs through imported MCP apps,https://github.com/UsefulSoftwareCo/executor/issues/2584,2026-11-20,0,,,Considerable
+turbot,12.34,3,3,False,,,MCP docs page names MCP as Model Context Protocol,https://github.com/turbot/tailpipe-docs/issues/93,2026-11-23,0,,,Considerable
+jenkinsci,12.05,11,3,False,,,Let admins append text to MCP tool descriptions,https://github.com/jenkinsci/mcp-server-plugin/issues/311,2026-11-23,0,,,Considerable
+perses,11.85,13,3,False,,,MCP Apps: end-to-end tests of the panels view,https://github.com/perses/mcp-server/issues/144,2026-11-22,0,,,Considerable
+converge-ai-labs,11.59,4,3,False,,,"[Proposal]: Durable MCP Tasks architecture across Harness, Harness UI, and Service (client and server)",https://github.com/converge-ai-labs/agent-foundation/issues/1829,2026-11-25,0,,,Considerable
+appium,11.32,5,3,False,,,Allow applesign 7 in optionalDependencies,https://github.com/appium/appium-mcp/issues/627,2026-11-25,0,,,Considerable
+freee,11.28,7,3,False,,,SEP-2640 への対応,https://github.com/freee/freee-mcp/issues/551,2026-11-26,1,https://github.com/freee/freee-mcp/issues/551,SEP-2640 への対応,Considerable
+nginx,11.26,7,3,False,,,MCP change notifications support,https://github.com/nginx/nginx-gateway-fabric/issues/6346,2026-11-25,0,,,Considerable
+openMF,11.14,5,3,False,,,fix(java): newSavingsTransaction and createCharge send invalid payloads to Fineract,https://github.com/openMF/mcp-mifosx/issues/719,2026-11-26,2,https://github.com/openMF/mcp-mifosx/issues/719 | https://github.com/openMF/mcp-mifosx/issues/717,fix(java): newSavingsTransaction and createCharge send invalid payloads to Fineract | Extend the Fineract write contract coverage (follow-ups from #662),Considerable
+spring-projects,10.27,4,3,False,,,Support Jakarta Bean Validation annotations when generating the MCP tool JSON schema,https://github.com/spring-projects/spring-ai/issues/7486,2026-11-26,2,https://github.com/spring-projects/spring-ai/issues/7486 | https://github.com/spring-projects/spring-ai/issues/7479,"Support Jakarta Bean Validation annotations when generating the MCP tool JSON schema | MCP server transports answer errors with the serialized McpError exception, including its stack trace",Considerable
+tableau,9.97,25,3,False,,,Retire role and registration-condition enforcement flags,https://github.com/tableau/tableau-mcp/issues/1288,2026-11-23,0,,,Considerable
+agno-agi,9.85,7,3,False,,,[Feature Request] Add battle.training hosted MCP cookbook example,https://github.com/agno-agi/agno/issues/11805,2026-11-22,1,https://github.com/agno-agi/agno/issues/11934,"[Feature Request] Cookbook: screen a recipient against the OFAC list before EvmTools sends (hosted MCP, no key)",Considerable
+zammad,9.81,12,3,False,,,"MCP server: agents cannot link a ticket to GitHub, GitLab or i-doit from their AI client",https://github.com/zammad/zammad/issues/6585,2026-11-20,0,,,Considerable
+radareorg,9.61,2,3,False,,,Windows: r2mcp 1.9.0 crashes (0xC0000005) on close_file and when opening a second file (double setvbuf),https://github.com/radareorg/radare2-mcp/issues/88,2026-11-21,0,,,Considerable
+NetApp,9.52,4,3,False,,,ONTAP MCP on interfaces management.,https://github.com/NetApp/ontap-mcp/issues/261,2026-11-23,0,,,Considerable
+rekog-labs,9.51,3,3,False,,,"Tool `inputSchema` has no `type: ""object""` when the parameters schema has a Zod `id` (zod ≥ 4.5)",https://github.com/rekog-labs/MCP-Nest/issues/296,2026-11-25,0,,,Considerable
+makeplane,9.43,11,3,False,,,stdio via uvx: all tool calls fail with 'Could not find a suitable TLS CA certificate bundle' after uv prunes its cache,https://github.com/makeplane/plane-mcp-server/issues/290,2026-11-20,0,,,Considerable
+SmartBear,9.37,4,3,False,,,"BugSnag Remote MCP: refresh token expires after 24 h, forcing a daily OAuth re-login",https://github.com/SmartBear/smartbear-mcp/issues/796,2026-11-23,0,,,Considerable
+elastic,9.18,7,3,False,,,`elastic/mcp-server-elasticsearch` (`9e64b84`): ES_API_KEY scoping & OWASP ACS `tools/call` audit,https://github.com/elastic/mcp-server-elasticsearch/issues/278,2026-11-17,0,,,Considerable
+zai-org,9.12,9,3,False,,,"[Bug] MCP servers stuck in yellow ""connecting"" state: health check sends `ping` on 2026-07-28 connections, the SDK rejects it locally, the pool marks the connection stale and reconnects",https://github.com/zai-org/feedback/issues/1613,2026-11-21,0,,,Considerable
+getsentry,9.02,15,3,False,,,Remote MCP: let Bearer-only clients opt into direct token auth (a `Sentry-Bearer` equivalent),https://github.com/getsentry/toolkit/issues/2065,2026-11-06,0,,,Considerable
+hydra-db,8.91,3,3,False,,,Python MCP server returns no structured error for an unknown tool,https://github.com/hydra-db/selfgraph/issues/331,2026-11-20,0,,,Considerable
+ever-co,8.76,7,3,False,,,"KIT-33 [API] The MCP server's tools say which only read and which change, and the stop names its run",https://github.com/ever-co/ever-gauzy/issues/12086,2026-11-18,0,,,Considerable
+dart-lang,8.69,3,3,False,,,[dart_mcp_server] Support --vmservice-out-file in launch_app,https://github.com/dart-lang/ai/issues/775,2026-11-23,0,,,Considerable
+xorbitsai,8.59,6,3,False,,,MCP OAuth: a refresh that cannot reach the authorization server is reported as a missing sign-in,https://github.com/xorbitsai/xagent/issues/3960,2026-11-25,0,,,Considerable
+hardkoded,8.5,6,3,False,,,MCP HTTP transport: protocol version discovery (server/discover) is not ported,https://github.com/hardkoded/vercel-ai-sdk-dotnet/issues/1646,2026-11-22,0,,,Considerable
+penpot,8.43,7,3,False,,,MCP server URL copy button in Settings shows copied when the clipboard write fails,https://github.com/penpot/penpot/issues/13359,2026-11-25,0,,,Considerable
+getzep,8.41,5,3,False,,,"[Bug] MCP server reads config.yaml with the locale encoding, so UTF-8 configs crash or load garbled on Windows",https://github.com/getzep/graphiti/issues/2237,2026-11-26,1,https://github.com/getzep/graphiti/issues/2237,"[Bug] MCP server reads config.yaml with the locale encoding, so UTF-8 configs crash or load garbled on Windows",Considerable
+obot-platform,8.3,6,3,False,,,"MCP OAuth: access_type=offline is sent to every authorization server, and Klaviyo now rejects it",https://github.com/obot-platform/obot/issues/8596,2026-11-21,0,,,Considerable
+southleft,8.17,7,3,False,,,Question about how the AI reads the design,https://github.com/southleft/figma-console-mcp/issues/167,2026-11-22,0,,,Considerable
+OWASP,8.02,6,3,False,,,SPVS 2.0 control proposal: verify local MCP server startup before execution,https://github.com/OWASP/www-project-spvs/issues/39,2026-11-24,0,,,Considerable
+OpenAEC-Foundation,7.97,4,2,False,,,MCP server does not find Open CAD Studio when it runs as a flatpak,https://github.com/OpenAEC-Foundation/Open-Infra-Studio/issues/157,2026-11-21,0,,,Moderate
+unionai-oss,7.93,3,2,False,,,"OSS setup self-test: the documented install stops at the MCP app deploy (duplicate endpoint variables), plus 10 setup gaps",https://github.com/unionai-oss/flyte-agent-factory/issues/23,2026-11-16,0,,,Moderate
+hi-godot,7.92,2,2,False,,,"Windows: MSIX-packaged MCP client (Claude desktop app) hides the capability record from a normally launched Godot editor (""Port 8000 held by another process"")",https://github.com/hi-godot/godot-ai/issues/1279,2026-11-23,0,,,Moderate
+FunplayAI,7.88,3,2,False,,,"[Bug] File.Replace on the execution journal fails with Win32 1175 (ERROR_UNABLE_TO_REMOVE_REPLACED) and is treated as fatal, so one transient failure disables execute_code until an Editor restart",https://github.com/FunplayAI/funplay-unity-mcp/issues/64,2026-11-23,0,,,Moderate
+dbt-labs,7.86,4,2,False,,,Hosted MCP: Antigravity has no Authenticate action; document Gemini Enterprise app OAuth setup,https://github.com/dbt-labs/dbt-charts/issues/103,2026-11-17,0,,,Moderate
+freelawproject,7.79,3,2,False,,,Publish the MCP server to the official MCP Registry,https://github.com/freelawproject/courtlistener-mcp/issues/80,2026-11-25,0,,,Moderate
+restlet,7.79,3,2,False,,,MCP: support the Tasks extension (io.modelcontextprotocol/tasks) on server and client,https://github.com/restlet/restlet-framework-java/issues/1699,2026-11-26,2,https://github.com/restlet/restlet-framework-java/issues/1699 | https://github.com/restlet/restlet-framework-java/issues/1698,MCP: support the Tasks extension (io.modelcontextprotocol/tasks) on server and client | MCP: register extension methods and advertise extensions in server/discover,Moderate
+lmstudio-ai,7.6,2,2,False,,,"Bionic 1.2.2+3 (macOS): mcpbridgeworker.js is missing from the app bundle, so API requests with mcp/* integrations fail (plugin_connection_error)",https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/2639,2026-11-24,0,,,Moderate
+upstash,7.58,6,2,False,,,Verification Request: GONDI MCP Server,https://github.com/upstash/context7/issues/3870,2026-11-18,0,,,Moderate
+SonarSource,7.57,3,2,False,,,search_security_hotspots fails against SonarQube Server: request uses projectKey instead of project,https://github.com/SonarSource/sonarqube-mcp-server/issues/768,2026-11-21,0,,,Moderate
+laravel,7.53,5,2,False,,,"Support the Tasks extension (io.modelcontextprotocol/tasks, protocol 2026-07-28)",https://github.com/laravel/mcp/issues/417,2026-11-20,0,,,Moderate
+jgraph,7.34,4,2,False,,,Add drawio-mcp to awesome-ai-plugins?,https://github.com/jgraph/drawio-mcp/issues/126,2026-11-20,0,,,Moderate
+pyrevitlabs,7.3,3,2,False,,,CLI: pyrevit mcp install cannot connect the ChatGPT desktop app when the codex command is missing,https://github.com/pyrevitlabs/pyRevit/issues/4152,2026-11-18,0,,,Moderate
+LTplus-AG,7.21,3,2,False,,,MCP server: wire protocol claims things it does not do,https://github.com/LTplus-AG/ifc-lite/issues/11535,2026-11-26,1,https://github.com/LTplus-AG/ifc-lite/issues/11535,MCP server: wire protocol claims things it does not do,Moderate
+filecoin-project,7.2,3,2,False,,,filecoin-api: point the MCP server card's websiteUrl to the production site,https://github.com/filecoin-project/agents/issues/162,2026-11-25,0,,,Moderate
+tari-project,7.2,2,2,False,,,"Security report: tari-universe app config files were world-readable, exposing the MCP bearer token, airdrop tokens and wallet view key to other local users (GHSA-3rc7-6cr6-8mx8)",https://github.com/tari-project/special_contributions/issues/679,2026-11-19,0,,,Moderate
+micronaut-projects,7.17,2,2,False,,,Planned release date for Micronaut MCP 2.2.0,https://github.com/micronaut-projects/micronaut-mcp/issues/254,2026-11-23,0,,,Moderate
+Backblaze,7.17,11,2,False,,,Tracking: agent-readiness gaps compared with the Go SDK,https://github.com/Backblaze/terraform-provider-b2/issues/259,2026-11-26,10,https://github.com/Backblaze/terraform-provider-b2/issues/259 | https://github.com/Backblaze/B2_Command_Line_Tool/issues/1299 | https://github.com/Backblaze/b2-sdk-python/issues/754,"Tracking: agent-readiness gaps compared with the Go SDK | Tracking: agent-readiness for the b2 CLI, compared with blazer | Agent readiness: bring b2-sdk-python up to the Blazer baseline (tracking issue)",Moderate
+basicmachines-co,7.05,3,2,False,,,[FEATURE] Read-only mode for the MCP server,https://github.com/basicmachines-co/basic-memory/issues/2134,2026-11-19,0,,,Moderate
+neondatabase,6.98,5,2,False,,,restore_snapshot swaps production in when called with only snapshot_id,https://github.com/neondatabase/mcp-server-neon/issues/444,2026-11-12,0,,,Moderate
+zerodha,6.87,7,2,False,,,Too many login attempts issue even for first time connecting on morning.,https://github.com/zerodha/kite-mcp-server/issues/103,2026-11-11,0,,,Moderate
+crystaldba,6.86,5,2,False,,,"execute_sql returns failures as normal text, so isError is false",https://github.com/crystaldba/postgres-mcp/issues/244,2026-11-19,0,,,Moderate
+refactoringhq,6.85,3,2,False,,,Prefer bundled MCP server in release builds and verify SDK is bundled,https://github.com/refactoringhq/tolaria/issues/1341,2026-11-21,0,,,Moderate
+wso2,6.85,5,2,False,,,Add a docs page recommending the WSO2 API Platform AI Gateway for new AI APIs and MCP Servers,https://github.com/wso2/api-manager/issues/5343,2026-11-23,0,,,Moderate
+brave,6.84,3,2,False,,,brave_summarizer drops entity lists from summaries,https://github.com/brave/brave-search-mcp-server/issues/378,2026-11-19,0,,,Moderate
+keplergl,6.83,3,2,False,,,[Feat] Import a local dataset resource through MCP without a separate HTTP server,https://github.com/keplergl/kepler.gl/issues/4333,2026-11-22,0,,,Moderate
+web-infra-dev,6.63,1,2,False,,,[Feature]: Migrate packages/toolkit/* unit tests to public entries or mcp-apps E2E coverage,https://github.com/web-infra-dev/modern.js/issues/9238,2026-11-24,0,,,Moderate
+firecrawl,6.6,6,2,False,,,CLI: let an environment variable turn on `modernProtocol` (protocol revision 2026-07-28),https://github.com/firecrawl/firecrawl-mcp-server/issues/718,2026-11-17,0,,,Moderate
+artifact-keeper,6.5,20,2,False,,,MCP remote sync releases its lock before recording a failed pass,https://github.com/artifact-keeper/artifact-keeper/issues/6249,2026-11-18,0,,,Moderate
+lightdash,6.49,2,2,False,,,Read values computed inside a data app through the MCP and API,https://github.com/lightdash/lightdash/issues/32782,2026-11-17,0,,,Moderate
+pgEdge,6.43,3,2,False,,,"Default LLM models: claude-sonnet-4-5 retires on Nov 30, 2026, and gpt-4o shuts down on Jan 14, 2027",https://github.com/pgEdge/pgedge-postgres-mcp/issues/312,2026-11-21,0,,,Moderate
+warpdotdev,6.39,4,2,False,,,Support the MCP Skills Extension,https://github.com/warpdotdev/warp/issues/16967,2026-11-24,0,,,Moderate
+cursor,6.38,4,2,False,,,"""Add to Cursor"" deeplink for MCP servers always uses name=server instead of the component name",https://github.com/cursor/community-plugins/issues/576,2026-11-19,0,,,Moderate
+couchbase,6.32,2,2,False,,,"AuditSink writes CRLF on Windows, so its rotation size count is wrong",https://github.com/couchbase/mcp-server-couchbase/issues/383,2026-11-24,0,,,Moderate
+umbraco,6.32,3,2,False,,,"Upgrade to 1.1.0 (@umbraco-cms/mcp-hosted, @umbraco-cms/mcp-server-sdk) for v17 and v18",https://github.com/umbraco/Umbraco-CMS-MCP-Dev/issues/665,2026-11-20,0,,,Moderate
+expo,6.28,2,2,False,,,A Mac app cannot serve local MCP clients: no loopback HTTP listener,https://github.com/expo/exact/issues/439,2026-11-13,0,,,Moderate
+Epistates,6.28,2,2,False,,,A second Safari profile takes a minute or more to connect to a newly started server,https://github.com/Epistates/MCPSafari/issues/168,2026-11-25,0,,,Moderate
+open-inspect,6.28,1,2,False,,,Proposal: hosted MCP with OAuth sign-in,https://github.com/open-inspect/background-agents/issues/2728,2026-11-25,0,,,Moderate
+symfony,6.19,5,2,False,,,[AI Bundle] Allow selecting which tools of an `mcp_server` an agent gets,https://github.com/symfony/ai/issues/3025,2026-11-20,0,,,Moderate
+21stware,6.11,1,2,False,,,"feat(locate,mcp): support AI service geo-eligibility probing (OpenAI / Claude / Gemini) — or expose a node-probe primitive for community tools",https://github.com/21stware/bowel/issues/260,2026-11-24,0,,,Moderate
+appwrite,6.09,3,2,False,,,"feat: MCP skills, tasks and elicitation",https://github.com/appwrite/mcp/issues/183,2026-11-25,0,,,Moderate
+cartesia-ai,6.08,2,2,False,,,Add Google Gemini Web App OAuth Redirect URI Support,https://github.com/cartesia-ai/cartesia-mcp/issues/165,2026-11-19,0,,,Moderate
+meshtastic,6.07,2,2,False,,,"push_fake_nodedb: XModem block number wraps at 256, every 250+ node hardware push fails",https://github.com/meshtastic/meshtastic-mcp/issues/227,2026-11-23,0,,,Moderate
+bitfoundation,6.02,4,2,False,,,"The bit MCP server answers with the 10.7.0 documentation whatever ?v= asks for (BitAccordion: IsExpanded in the docs, Expanded in 11.0.0-pre-21)",https://github.com/bitfoundation/bitplatform/issues/15311,2026-11-18,0,,,Moderate
+open-pencil,5.99,2,2,False,,,bug: on Linux the app cannot read the MCP discovery file when XDG_RUNTIME_DIR is set,https://github.com/open-pencil/open-pencil/issues/2251,2026-11-19,0,,,Moderate
+gravitational,5.94,2,2,False,,,"tsh mcp connect: requests without params are forwarded to Streamable HTTP apps as ""params"": null",https://github.com/gravitational/teleport/issues/69996,2026-11-19,0,,,Moderate
+localstack,5.94,4,2,False,,,Agentic eval history,https://github.com/localstack/localstack-mcp-server/issues/146,2026-11-24,0,,,Moderate
+stacksjs,5.94,1,2,False,,,"[Parity P32] Implement MCP apps, external agent connections, and secret references",https://github.com/stacksjs/harness/issues/42,2026-11-24,0,,,Moderate
+buildkite,5.93,3,2,False,,,Consider `artifact://` links in annotations for artefact ranking in `get_build_failure_summary`,https://github.com/buildkite/buildkite-mcp-server/issues/500,2026-11-23,0,,,Moderate
+craftcms,5.89,3,2,False,,,"[5.x]: MCP server ignores X-Craft-Authorization, so it can't be used behind HTTP basic auth",https://github.com/craftcms/cms/issues/20844,2026-11-18,0,,,Moderate
+UI5,5.87,2,2,False,,,UI5 MCP server as a Service / UI5 MCP SaaS,https://github.com/UI5/mcp-server/issues/486,2026-11-26,1,https://github.com/UI5/mcp-server/issues/486,UI5 MCP server as a Service / UI5 MCP SaaS,Moderate
+BasedHardware,5.85,2,2,False,,,Release and verify Apple sign-in on hosted MCP consent,https://github.com/BasedHardware/omi/issues/26366,2026-11-26,1,https://github.com/BasedHardware/omi/issues/26366,Release and verify Apple sign-in on hosted MCP consent,Moderate
+apollographql,5.83,5,2,False,,,Explicit null arguments override variable defaults and break `@include`/`@skip`,https://github.com/apollographql/apollo-mcp-server/issues/933,2026-11-06,0,,,Moderate
+traceroot-ai,5.82,1,2,False,,,[Integrations/py+ts] MCP client/server tracing with context propagation (OpenInference),https://github.com/traceroot-ai/traceroot/issues/3353,2026-11-25,0,,,Moderate
+rancher,5.81,5,2,False,,,Support kubevirt CRDs,https://github.com/rancher/rancher-ai-mcp/issues/206,2026-11-10,0,,,Moderate
+cdxgen,5.8,8,2,False,,,Add the Copilot cloud agent recipe once the MCP server lands,https://github.com/cdxgen/cdxgen/issues/4861,2026-11-17,0,,,Moderate
+spcl,5.8,1,2,False,,,"Plugin MCP servers in the judge, proxied by the agent's MCP server (tactics-mcp first)",https://github.com/spcl/HPCAgent-Bench/issues/275,2026-11-25,0,,,Moderate
+open-telemetry,5.79,2,2,False,,,`registry mcp` doesn't support MCP 2026-07-28 clients (`server/discover`),https://github.com/open-telemetry/weaver/issues/1936,2026-11-26,1,https://github.com/open-telemetry/weaver/issues/1936,`registry mcp` doesn't support MCP 2026-07-28 clients (`server/discover`),Moderate
+codelitdev,5.74,2,2,False,,,mcp-server-kit: serve MCP Server Card and AI Catalog for discovery,https://github.com/codelitdev/platform/issues/55,2026-11-23,0,,,Moderate
+citrusframework,5.72,2,2,False,,,Add XML DSL migration tool to Citrus MCP server,https://github.com/citrusframework/citrus/issues/2121,2026-11-25,0,,,Moderate
+netlify,5.68,4,2,False,,,`netlify/netlify-mcp` (`8b733c6`): NETLIFY_PERSONAL_ACCESS_TOKEN scoping & OWASP ACS `tools/call` audit,https://github.com/netlify/netlify-mcp/issues/109,2026-11-17,0,,,Moderate
+mariadb-corporation,5.64,2,2,False,,,GitHub Copilot in VS Code can't access the MariaDB MCP server's tools,https://github.com/mariadb-corporation/vscode-extension/issues/56,2026-11-21,0,,,Moderate
+googleanalytics,5.62,5,2,False,,,Connect failue,https://github.com/googleanalytics/google-analytics-mcp/issues/256,2026-11-09,0,,,Moderate
+gitroomhq,5.57,2,2,False,,,Verify app.holyshift.ai for MCP OAuth dynamic client registration,https://github.com/gitroomhq/postiz-app/issues/2475,2026-11-23,0,,,Moderate
+scaffold-eth,5.54,2,2,False,,,"create-eth v3.0: single-repo switch, ETHSkills, and our agent-friendly direction",https://github.com/scaffold-eth/scaffold-eth-2/issues/1351,2026-11-26,1,https://github.com/scaffold-eth/scaffold-eth-2/issues/1351,"create-eth v3.0: single-repo switch, ETHSkills, and our agent-friendly direction",Moderate
+decentralized-identity,5.52,3,2,False,,,[SPIFFE] What is the TTL of SPIFFE/SPIRE identifiers and trust chains?,https://github.com/decentralized-identity/kya-os-mcp/issues/317,2026-11-17,0,,,Moderate
+PlummersSoftwareLLC,5.49,2,2,False,,,[Feature]: Add mcp server to tmog so AI can analyse performance. Pro feature,https://github.com/PlummersSoftwareLLC/tmog-feedback/issues/1896,2026-11-18,0,,,Moderate
+letta-ai,5.47,3,2,False,,,App Server sessions do not inherit persisted agent-scoped MCP servers,https://github.com/letta-ai/letta-code/issues/5589,2026-11-08,0,,,Moderate
+IntelLabs,5.43,1,2,False,,,Feature: Add GitHub Copilot backend and MCP integration to Xe-Forge,https://github.com/IntelLabs/X-Forge/issues/60,2026-11-24,0,,,Moderate
+music-assistant,5.4,9,2,False,,,MCP server: tools declared by a provider,https://github.com/music-assistant/backlog/issues/475,2026-11-15,0,,,Moderate
+langchain4j,5.4,6,2,False,,,mcp-server: small validation and message improvements left from #877,https://github.com/langchain4j/langchain4j-community/issues/920,2026-11-15,0,,,Moderate
+smithy-lang,5.38,2,2,False,,,"mcp-server: tool schemas use member names, but tool arguments and results use `@jsonName`",https://github.com/smithy-lang/smithy-java/issues/1465,2026-11-24,0,,,Moderate
+MMFoundation,5.37,1,2,False,,,ChatGPT desktop app crashes on launch while a Wallpaper Machine wallpaper is active,https://github.com/MMFoundation/WallpaperMachine/issues/246,2026-11-20,0,,,Moderate
+espressif,5.25,1,2,False,,,MCP Docs server requires private github information (IDFGH-18768),https://github.com/espressif/esp-idf/issues/19490,2026-11-24,0,,,Moderate
+alpacahq,5.23,2,2,False,,,Request: add Muse as a supported MCP client,https://github.com/alpacahq/agentic/issues/10,2026-11-26,1,https://github.com/alpacahq/agentic/issues/10,Request: add Muse as a supported MCP client,Moderate
+repowise-dev,5.18,2,2,False,,,[Feature] Preview semantic renames across Repowise-supported languages over MCP,https://github.com/repowise-dev/repowise/issues/5823,2026-11-18,0,,,Moderate
+SAP,5.05,2,2,False,,,BUG - fiori-mcp-server bundles outdated libraries from playwright-core and @sap/ux-specification,https://github.com/SAP/open-ux-tools/issues/5459,2026-11-26,1,https://github.com/SAP/open-ux-tools/issues/5459,BUG - fiori-mcp-server bundles outdated libraries from playwright-core and @sap/ux-specification,Moderate
+knative,4.97,1,2,False,,,"MCP: func://function resource reads the server's working directory, not the agent's Function",https://github.com/knative/func/issues/4204,2026-11-25,0,,,Moderate
+kagent-dev,4.93,4,2,False,,,UI: add details and edit pages for Harness and MCP server,https://github.com/kagent-dev/kagent/issues/3697,2026-11-16,0,,,Moderate
+okta,4.89,1,2,False,,,"list_policy_rules fails on every IDP_DISCOVERY policy: provider type ""OKTA"" is missing from IdentityProviderType",https://github.com/okta/okta-mcp-server/issues/144,2026-11-26,1,https://github.com/okta/okta-mcp-server/issues/144,"list_policy_rules fails on every IDP_DISCOVERY policy: provider type ""OKTA"" is missing from IdentityProviderType",Moderate
+confluentinc,4.88,3,2,False,,,`confluentinc/mcp-confluent` (`e3c28f2`): CP_KAFKA_PASSWORD scoping & OWASP ACS `tools/call` audit,https://github.com/confluentinc/mcp-confluent/issues/757,2026-11-17,0,,,Moderate
+volcengine,4.85,4,2,False,,,"MCP server URLs bypass the public-target guard, so a registered endpoint can reach loopback and internal services",https://github.com/volcengine/OpenViking/issues/7915,2026-11-18,0,,,Moderate
+evenfire-ai,4.82,7,2,False,,,fix(mcp-host): spillover metrics take an unbounded tool label from MCP servers,https://github.com/evenfire-ai/evenfire/issues/1536,2026-11-17,0,,,Moderate
+deterministic-machines,4.82,1,2,False,,,"MCP server mode (`--mcp`), so agents can run the lints as a tool",https://github.com/deterministic-machines/deslop-please/issues/22,2026-11-25,0,,,Moderate
+kurrent-io,4.77,4,2,False,,,[Duplication sweep] Task 1 — Extract McpResponses and McpServerHost for the MCP servers,https://github.com/kurrent-io/kcap/issues/2708,2026-11-13,0,,,Moderate
+NixOS,4.72,2,2,False,,,mcp-server-git: nested gitdir file bypasses --repository restriction,https://github.com/NixOS/nixpkgs/issues/592891,2026-11-25,0,,,Moderate
+forcedotcom,4.71,1,2,False,,,reactions.remove in the Slack connector for Claude (claude.ai / Claude Code),https://github.com/forcedotcom/sf-skills/issues/450,2026-11-25,0,,,Moderate
+openSUSE,4.7,3,2,False,,,feat: option to hide bugs belonging to specific categories,https://github.com/openSUSE/mcp-bugzilla/issues/168,2026-11-11,0,,,Moderate
+seleniumbase,4.7,4,2,False,,,SeleniumBase MCP is Ranked Number 1 on Glama for Browser Automation MCP servers,https://github.com/seleniumbase/SeleniumBase/issues/4563,2026-11-18,0,,,Moderate
+prometheus,4.69,3,2,False,,,Add filtering to list_rules and list_targets,https://github.com/prometheus/prometheus-mcp/issues/218,2026-11-13,0,,,Moderate
+PortSwigger,4.69,2,2,False,,,MCP Server Scanner,https://github.com/PortSwigger/extension-portal/issues/591,2026-11-13,0,,,Moderate
+xcl-dev,4.66,1,2,False,,,Docs: suggest the atlas MCP server to contributors who use Claude Code,https://github.com/xcl-dev/xcl/issues/1085,2026-11-24,0,,,Moderate
+projectsveltos,4.66,1,2,False,,,Support multi-tenancy / user token passthrough in Sveltos MCP Server,https://github.com/projectsveltos/addon-controller/issues/2120,2026-11-24,0,,,Moderate
+GitGuardian,4.63,1,2,False,,,Update dependencies and release a patched mcp-server image,https://github.com/GitGuardian/ggmcp/issues/253,2026-11-24,0,,,Moderate
+coollabsio,4.58,3,2,False,,,"Public REST/MCP support for moving, trashing and restoring Docs",https://github.com/coollabsio/orbit/issues/117,2026-11-11,0,,,Moderate
+sirixdb,4.56,3,2,False,,,MCP server: move to the stateless 2026-07-28 specification with an HTTP transport,https://github.com/sirixdb/sirix/issues/1423,2026-11-15,0,,,Moderate
+higgsfield-ai,4.55,2,2,False,,,"Remote MCP: every tool call returns ""session has expired"" (FNF API GET /mcp/workspaces failed (401)) for a DCR client, even with a fresh token",https://github.com/higgsfield-ai/cli/issues/114,2026-11-08,0,,,Moderate
+Leantime,4.54,1,2,False,,,"MCP tools: tag support for AI hand-offs (tags on create, tag filter on findTasks) and tool bugs",https://github.com/Leantime/leantime/issues/4138,2026-11-24,0,,,Moderate
+Zen-Labs-Corp,4.48,1,2,False,,,MCP: sign in from AI apps instead of pasting an API key,https://github.com/Zen-Labs-Corp/hatamoto/issues/418,2026-11-25,0,,,Moderate
+GitHubDaily,4.46,2,2,False,,,【开源自荐】ApeRAG：开源企业级 GraphRAG 与混合检索知识库平台，内置 MCP Server,https://github.com/GitHubDaily/GitHubDaily/issues/1421,2026-11-23,0,,,Moderate
+stackql,4.46,3,2,False,,,"docs: docs/mcp.md and pkg/mcp_server/README.md say to call server_info at session start, the server says on demand",https://github.com/stackql/stackql/issues/930,2026-11-16,0,,,Moderate
+gethopp,4.45,2,2,False,,,Feature request: Add support for editing Figma node constraints via MCP,https://github.com/gethopp/figma-mcp-bridge/issues/71,2026-11-08,0,,,Moderate
+janhq,4.44,3,2,False,,,feat: Agent loop settings and card layouts for MCP Servers and Skills,https://github.com/janhq/jan-next/issues/49,2026-11-19,0,,,Moderate
+PipedreamHQ,4.4,3,2,False,,,[APP] Frontman for WordPress — hosted OAuth MCP integration,https://github.com/PipedreamHQ/pipedream/issues/22531,2026-11-14,0,,,Moderate
+Effect-TS,4.38,2,2,False,,,effect/ai: support the MCP Apps extension (`io.modelcontextprotocol/ui`),https://github.com/Effect-TS/effect/issues/10399,2026-11-05,1,https://github.com/Effect-TS/ui/issues/313,"Agents that start a new app find no setup recipe: add a ""Start a new app"" section and an llms.txt",Moderate
+neo4j,4.38,1,2,False,,,Token-aware tool responses: compact JSON instead of indented JSON,https://github.com/neo4j/mcp/issues/382,2026-11-24,0,,,Moderate
+cBioPortal,4.3,3,2,False,,,"list_studies search buries abbreviation matches under studies that contain the same letters inside words (ALL, OS)",https://github.com/cBioPortal/cbioportal-mcp/issues/208,2026-11-16,0,,,Moderate
+dsx-ai-factory,4.2,3,2,False,,,Add health and readiness endpoints to agent mode,https://github.com/dsx-ai-factory/health-validation/issues/338,2026-11-24,0,,,Moderate
+scrapfly,4.19,1,2,False,,,No LICENSE file in the repo — blocks license detection and some MCP directory listings,https://github.com/scrapfly/scrapfly-mcp/issues/11,2026-11-18,0,,,Moderate
+OfficeDev,4.18,1,2,False,,,Teams Developer Portal fails to save OAuth configuration for a remote MCP connector,https://github.com/OfficeDev/Microsoft-Teams-Samples/issues/2433,2026-11-17,0,,,Moderate
+handsontable,4.18,1,2,False,,,.mcp.json uses the archived @modelcontextprotocol/server-github,https://github.com/handsontable/handsontable/issues/14352,2026-11-18,0,,,Moderate
+TNG,4.14,1,2,False,,,"MCP servers get no credential isolation, approvals or audit in omac; add a host-side MCP gateway",https://github.com/TNG/oh-my-agentic-coder/issues/531,2026-11-22,0,,,Moderate
+BlueprintFramework,4.07,1,2,False,,,MCP Server,https://github.com/BlueprintFramework/hydrodactyl/issues/172,2026-11-19,0,,,Moderate
+block,4.04,2,2,False,,,Codex harness disables all user-configured MCP servers (Claude harness keeps them),https://github.com/block/buzz-app/issues/2987,2026-11-07,0,,,Moderate
+mainwp,4.03,2,2,False,,,"Feature request: abilities for posts and pages (list, get, create, duplicate, publish)",https://github.com/mainwp/mainwp-mcp/issues/129,2026-11-16,0,,,Moderate
+kestra-io,4.0,2,2,False,,,Rename the MCP Servers menu to MCP Flows and split the MCP docs,https://github.com/kestra-io/kestra/issues/22890,2026-11-18,0,,,Moderate
+metalama,4.0,1,2,False,,,Publish Metalama.Mcp as an MCP server package on NuGet.org,https://github.com/metalama/Metalama/issues/2380,2026-11-19,0,,,Moderate
+shopware,4.0,2,2,False,,,Plugin / Connector for Claude & ChatGPT,https://github.com/shopware/agentic-commerce/issues/377,2026-11-20,0,,,Moderate
+googlecodelabs,3.99,1,2,False,,,[getting-started-google-antigravity] 6. Model Context Protocol (MCP) Servers is under Installed tab,https://github.com/googlecodelabs/feedback/issues/2406,2026-11-26,1,https://github.com/googlecodelabs/feedback/issues/2406,[getting-started-google-antigravity] 6. Model Context Protocol (MCP) Servers is under Installed tab,Moderate
+openbkn-ai,3.97,4,2,False,,,execution-factory: an MCP credential rejection is reported as an unreachable server,https://github.com/openbkn-ai/bkn-foundry/issues/3065,2026-11-11,0,,,Moderate
+line,3.96,1,2,False,,,Reminder: run npm audit,https://github.com/line/line-bot-mcp-server/issues/688,2026-11-17,0,,,Moderate
+bancolombia,3.95,1,2,False,,,Review and adjust the security of the generated MCP server and A2A agent,https://github.com/bancolombia/scaffold-clean-architecture/issues/1104,2026-11-26,1,https://github.com/bancolombia/scaffold-clean-architecture/issues/1104,Review and adjust the security of the generated MCP server and A2A agent,Moderate
+anyproto,3.93,1,2,False,,,OpenCode Compatibility,https://github.com/anyproto/anytype-mcp/issues/166,2026-11-22,0,,,Moderate
+zabbix,3.92,1,2,False,,,Host port 8443 conflict when using COMPOSE_PROFILES=all (Apache HTTPS vs MCP Server),https://github.com/zabbix/zabbix-docker/issues/2000,2026-11-17,0,,,Moderate
+ZenNotes,3.89,4,2,False,,,Add optional Streamable HTTP MCP support to znserver,https://github.com/ZenNotes/znserver/issues/56,2026-10-30,0,,,Moderate
+wagtail,3.88,3,2,False,,,Set up admin MCP server on guide website,https://github.com/wagtail/guide/issues/552,2026-11-17,0,,,Moderate
+tronprotocol,3.88,1,2,False,,,"`CacheKey` omits the server/endpoint identity, while `ResponseCacheStore` is explicitly shareable across client instances and the default `partition` is empty. Two clients using the same shared store against different MCP servers can therefore reuse one server's `tools/list`/`resources/read` result for the other (and a private entry can cross authorization contexts). Include a server-specific namespace in the key or enforce isolation in the store before serving cached results.",https://github.com/tronprotocol/tips/issues/952,2026-11-26,1,https://github.com/tronprotocol/tips/issues/952,"`CacheKey` omits the server/endpoint identity, while `ResponseCacheStore` is explicitly shareable across client instances and the default `partition` is empty. Two clients using the same shared store against different MCP servers can therefore reuse one server's `tools/list`/`resources/read` result for the other (and a private entry can cross authorization contexts). Include a server-specific namespace in the key or enforce isolation in the store before serving cached results.",Moderate
+nim-lang,3.84,1,2,False,,,"[MCP] Server relies on process cwd for project discovery, causing ""Nimsuggest is unavailable"" when spawned from global config",https://github.com/nim-lang/langserver/issues/536,2026-11-17,0,,,Moderate
+argoproj-labs,3.84,1,2,False,,,Is this project dead?,https://github.com/argoproj-labs/mcp-for-argocd/issues/166,2026-11-11,0,,,Moderate
+temporalio,3.8,11,2,False,,,[Bug] openai_agents (Python and TypeScript): a second stateful MCP server with the same name reaches the first one's MCP session,https://github.com/temporalio/ai-integrations/issues/385,2026-11-03,0,,,Moderate
+transloadit,3.79,1,2,False,,,"Verified passport for @transloadit/mcp-server (L5, top level)",https://github.com/transloadit/node-sdk/issues/668,2026-11-26,1,https://github.com/transloadit/node-sdk/issues/668,"Verified passport for @transloadit/mcp-server (L5, top level)",Moderate
+ChuckerTeam,3.77,1,2,False,,,Possiblity to enable an mcp integration into chuck?!,https://github.com/ChuckerTeam/chucker/issues/1720,2026-11-25,0,,,Moderate
+legalize-dev,3.75,1,2,False,,,Claude connector needs re-auth daily / on every new chat,https://github.com/legalize-dev/legalize/issues/27,2026-11-22,0,,,Moderate
+openfootmanager,3.75,1,2,False,,,"refactor: split generation.rs, mcp_server/tools.rs and end_of_season_tests.rs (follow-up to #1431)",https://github.com/openfootmanager/openfootmanager/issues/1459,2026-11-25,0,,,Moderate
+coredevices,3.74,1,2,False,,,Let Pebble apps read replies in existing ChatGPT chats,https://github.com/coredevices/pebble-apps/issues/13,2026-11-21,0,,,Moderate
+WolframResearch,3.73,2,2,False,,,TestReport tool runs tests against the MCP server's copy of AgentTools instead of the checkout being tested,https://github.com/WolframResearch/AgentTools/issues/278,2026-11-19,0,,,Moderate
+ThinkR-open,3.73,1,2,False,,,"`run_mcp_server(token = NULL)` fails with ""argument is of length zero""",https://github.com/ThinkR-open/mordew/issues/8,2026-11-25,0,,,Moderate
+grokability,3.72,2,2,False,,,"[Bug]: MCP server: tool results put data only in `structuredContent`, so clients that read only `content` (claude.ai / Claude Desktop) get a one-line summary and no data",https://github.com/grokability/snipe-it/issues/20074,2026-11-16,0,,,Moderate
+qdrant,3.67,2,2,False,,,`qdrant/mcp-server-qdrant` (`9cfd5f1`): EMBEDDING_PROVIDER scoping & OWASP ACS `tools/call` audit,https://github.com/qdrant/mcp-server-qdrant/issues/209,2026-11-17,0,,,Moderate
+palmier-io,3.63,3,2,False,,,[docs] Consider documenting optional official Kling MCP alongside Palmier,https://github.com/palmier-io/palmier-pro/issues/593,2026-11-14,0,,,Moderate
+square,3.6,2,2,False,,,Remote MCP (mcp.squareup.com): access levels don’t grant the read permissions they describe,https://github.com/square/square-mcp-server/issues/37,2026-11-20,0,,,Moderate
+banodoco,3.59,2,2,False,,,[Bug] MCP server cuts invoke results at 20000 chars and skill descriptions at 1000,https://github.com/banodoco/astrid-dev/issues/40,2026-11-07,0,,,Moderate
+QuasarApp,3.54,1,2,False,,,Skills and MCP servers supporting arhitecture (interfaces only),https://github.com/QuasarApp/mr.spawner/issues/9,2026-11-15,0,,,Moderate
+ethereum,3.51,2,2,False,,,Suggest a developer tool: BlazePhoenix SDK and MCP server,https://github.com/ethereum/ethereum-org-website/issues/19691,2026-11-07,0,,,Moderate
+different-ai,3.51,2,2,False,,,[Bug]: MCP-Server not used,https://github.com/different-ai/openwork/issues/6995,2026-11-04,0,,,Moderate
+telerik,3.51,1,2,False,,,Docs Review: Negative Feedback Received for mcp-server,https://github.com/telerik/maui-docs/issues/1529,2026-11-19,0,,,Moderate
+relaticle,3.5,2,2,False,,,Let Perplexity connectors register with the MCP server,https://github.com/relaticle/relaticle/issues/1267,2026-11-20,0,,,Moderate
+lexifina,3.48,1,2,False,,,"MCP server no longer starts on Python 3.9/3.10 (macOS's own python3), though mcp.sh and MCP.md say 3.9 or newer",https://github.com/lexifina/global-law/issues/25,2026-11-19,0,,,Moderate
+wundergraph,3.48,1,2,False,,,"MCP server rejects integer values for ID arguments (got number, want string)",https://github.com/wundergraph/cosmo/issues/3557,2026-11-19,0,,,Moderate
+NomaDamas,3.46,1,2,False,,,feat: expose AutoRAG as a remote MCP connector,https://github.com/NomaDamas/AutoRAG-app/issues/547,2026-11-24,0,,,Moderate
+useplunk,3.44,1,2,False,,,Feature request: hosted remote MCP server (Streamable HTTP) for web clients,https://github.com/useplunk/plunk/issues/595,2026-11-24,0,,,Moderate
+kubeshark,3.42,1,2,False,,,One oversized JSON-RPC line stops the MCP server,https://github.com/kubeshark/kubeshark/issues/1986,2026-11-24,0,,,Moderate
+instana,3.38,2,2,False,,,[FEATURE] Publish pre-built Docker images,https://github.com/instana/mcp-instana/issues/167,2026-11-04,0,,,Moderate
+modelscope,3.37,1,2,False,,,Malformed JSON-RPC frames crash the FunASR MCP example server,https://github.com/modelscope/FunASR/issues/3944,2026-11-24,0,,,Moderate
+nota-daw,3.35,2,2,False,,,MCP server makes startup take 25–40 s on Linux: WebApplication.CreateBuilder() watches the whole home folder,https://github.com/nota-daw/nota/issues/966,2026-11-19,0,,,Moderate
+harness,3.35,2,2,False,,,AIPages Discovery: Boost your tool with AUS micro-payments on Base,https://github.com/harness/mcp-server/issues/1595,2026-11-10,0,,,Moderate
+excalidraw,3.34,2,2,False,,,fix(docs): hosted CLI command index and guide omit `excalidraw mcp`,https://github.com/excalidraw/cli/issues/13,2026-11-18,0,,,Moderate
+pypi,3.34,1,2,False,,,PEP 541 Request: oracle.oci-support-mcp-server,https://github.com/pypi/support/issues/13200,2026-11-18,0,,,Moderate
+harvester,3.32,3,2,False,,,[BUG] harvester-mcp-server createVirtualMachine prefixes the VM namespace to a namespaced network name,https://github.com/harvester/harvester/issues/12303,2026-11-14,0,,,Moderate
+aseprite,3.32,1,2,False,,,Official MCP (Model Context Protocol) server,https://github.com/aseprite/aseprite/issues/6174,2026-11-23,0,,,Moderate
+nerdishbynature,3.32,1,2,False,,,ai: MCP server on top of the per-tenant tool specs,https://github.com/nerdishbynature/Rostwerk/issues/25,2026-11-18,0,,,Moderate
+CatVinci-Studio,3.28,1,2,False,,,希望有MCP server,https://github.com/CatVinci-Studio/Textus/issues/667,2026-11-13,0,,,Moderate
+plivo,3.27,1,2,False,,,Submit the Plivo MCP server to ChatGPT's plugin directory,https://github.com/plivo/mcp/issues/51,2026-11-18,0,,,Moderate
+useopendesk,3.26,1,2,False,,,New ticket: attach files in the app and through MCP (the API already accepts attachment_ids),https://github.com/useopendesk/opendesk/issues/589,2026-11-19,0,,,Moderate
+espocrm,3.25,1,2,False,,,"OAuth server: metadata lacks scopes_supported, MCP clients send no scope and consent fails with ""Bad 'scopes' item values""",https://github.com/espocrm/espocrm/issues/3868,2026-11-11,0,,,Moderate
+mo-browser-apps,3.25,1,2,False,,,Fix ChatGPT App Server connection for lower-cost subscriptions,https://github.com/mo-browser-apps/icons/issues/39,2026-11-19,0,,,Moderate
+opensourcepos,3.24,1,2,False,,,"[Feature]: MCP server for permission-scoped, read-only-by-default AI access to OSPOS data",https://github.com/opensourcepos/opensourcepos/issues/4836,2026-11-23,0,,,Moderate
+owasp-dep-scan,3.22,2,2,False,,,depscan mcp: an MCP server over scan results,https://github.com/owasp-dep-scan/dep-scan/issues/631,2026-11-14,0,,,Moderate
+aliyun,3.21,3,2,False,,,Path Traversal / Arbitrary File Read in aliyun/mcp-server-esa,https://github.com/aliyun/mcp-server-esa/issues/31,2026-11-09,0,,,Moderate
+lablup,3.19,1,2,False,,,"fix(security): bound MCP, decision and rerank server request work",https://github.com/lablup/mlxcel/issues/3296,2026-11-23,0,,,Moderate
+toeverything,3.19,1,2,False,,,"MarketNow certification: affine-mcp-server — accepted (certified-L1.5, trust 44/100)",https://github.com/toeverything/AFFiNE/issues/15869,2026-11-17,0,,,Moderate
+ant-design,3.19,1,2,False,,,👑 [需求] 支持类似antd的MCP Server,https://github.com/ant-design/pro-components/issues/9800,2026-11-23,0,,,Moderate
+MarimerLLC,3.18,5,2,False,,,Offer an .ics invite for organizers without a calendar MCP server,https://github.com/MarimerLLC/scheduler/issues/50,2026-11-07,0,,,Moderate
+openchoreo,3.16,3,2,False,,,Support observe mode in occ and the MCP tools,https://github.com/openchoreo/openchoreo/issues/5437,2026-11-15,0,,,Moderate
+vercel-labs,3.15,3,2,False,,,"[Bug]: MCP stdio server does not support an ""mcp"" arg",https://github.com/vercel-labs/agent-desktop/issues/554,2026-11-04,0,,,Moderate
+riffado,3.13,1,2,False,,,feat(api): MCP server over the /api/v1 read endpoints,https://github.com/riffado/riffado/issues/367,2026-11-22,0,,,Moderate
+ModernRelay,3.1,1,2,False,,,omnigraph-server v0.15.0: every MCP tools/call crashes the server with a stack overflow (fixed by RUST_MIN_STACK=8388608),https://github.com/ModernRelay/omnigraph/issues/1411,2026-11-14,0,,,Moderate
+feincms,3.1,1,2,False,,,An MCP server on top of the API,https://github.com/feincms/feincms3-api/issues/15,2026-11-17,0,,,Moderate
+odysseus-dev,3.09,2,2,False,,,"fix(rag): enforce owner isolation in VectorRAG, personal routes, and MCP server",https://github.com/odysseus-dev/odysseus/issues/7248,2026-11-13,0,,,Moderate
+streetsidesoftware,3.09,1,2,False,,,Reconsider a small MCP server if coding agents struggle with the CLI,https://github.com/streetsidesoftware/cspell/issues/9689,2026-11-22,0,,,Moderate
+UKGovernmentBEIS,3.07,1,2,False,,,MCP server `instructions` don’t reach the model via `mcp_server_http` or bridged tools,https://github.com/UKGovernmentBEIS/inspect_ai/issues/6599,2026-11-17,0,,,Moderate
+heyform,3.04,1,2,False,,,Heyform MCP server,https://github.com/heyform/heyform/issues/414,2026-11-17,0,,,Moderate
+operately,2.99,1,1,False,,,Expand MCP integration to support all Operately web application capabilities,https://github.com/operately/operately/issues/5629,2026-11-11,0,,,Low
+siteorigin,2.99,2,1,False,,,Surface SEO and agentic readiness audits in Project Health and Export preflight,https://github.com/siteorigin/builder/issues/592,2026-11-24,0,,,Low
+x64dbg,2.95,1,1,False,,,Native Network Module for RPC and MCP Support,https://github.com/x64dbg/x64dbg/issues/4014,2026-11-14,0,,,Low
+ai-openshell,2.93,2,1,False,,,feat(observability): propagate request ID and trace context to upstream MCP servers,https://github.com/ai-openshell/openshell/issues/5535,2026-11-13,0,,,Low
+elementor,2.91,3,1,False,,,"Agent Ready: llms.txt still links to /openapi.json when Agent discovery is off, and the link answers 404",https://github.com/elementor/elementor/issues/38264,2026-11-18,0,,,Low
+airbytehq,2.91,1,1,False,,,[Airbyte MCP]: Support connection namespace settings in create_connection and update_connection,https://github.com/airbytehq/PyAirbyte/issues/1473,2026-11-13,0,,,Low
+metacall,2.87,1,1,False,,,Publish to npm as @metacall/deploy-mcp-server so it can run with npx,https://github.com/metacall/deploy-mcp-server/issues/5,2026-11-16,0,,,Low
+railspulse,2.86,1,1,False,,,"Show each route, query and job's baseline in the dashboard, API, CLI and MCP server",https://github.com/railspulse/rails_pulse/issues/466,2026-11-21,0,,,Low
+MarsX-dev,2.86,1,1,False,,,Update existing Kling AI listing with Image 4.0 and official MCP/plugin links,https://github.com/MarsX-dev/devhunt/issues/255,2026-11-21,0,,,Low
+DRYTRIX,2.85,1,1,False,,,MCP server: a full toolset for admins and a time-tracking toolset for every user,https://github.com/DRYTRIX/TimeTracker/issues/929,2026-11-21,0,,,Low
+reqable,2.85,1,1,False,,,"[bug] MCP Server 在 Reqable 应用重启后无法自动重新连接，持续返回 ""Missing or invalid access token""",https://github.com/reqable/reqable-app/issues/3028,2026-11-09,0,,,Low
+getprobo,2.82,1,1,False,,,MCP `updateDocument` on large documents exceeds the API server's 30 s WriteTimeout; update succeeds but client gets 502,https://github.com/getprobo/probo/issues/2287,2026-11-10,0,,,Low
+oramasearch,2.81,1,1,False,,,Rebuild the vendored Studio bundle without the design-direction page and the hosted MCP example,https://github.com/oramasearch/zetta/issues/1526,2026-11-15,0,,,Low
+kubevela,2.8,1,1,False,,,"[Bug] MCP server misjudges ConfigMap and Secret payload keys, and misreports placement and provenance",https://github.com/kubevela/kubevela/issues/7669,2026-11-20,0,,,Low
+yetanotherbrowser,2.8,1,1,False,,,Pages freeze and the Claude Code (MCP/CLI) integration gets blocked at the same time,https://github.com/yetanotherbrowser/yab/issues/740,2026-11-15,0,,,Low
+ballerina-platform,2.78,2,1,False,,,[MCP] Support client-wide HTTP headers in the mcp.v2 StreamableHttpClient,https://github.com/ballerina-platform/ballerina-library/issues/9688,2026-11-12,0,,,Low
+opensandbox-group,2.78,1,1,False,,,Proposal: native OAuth 2.1 resource-server support for OpenSandbox MCP (Streamable HTTP),https://github.com/opensandbox-group/OpenSandbox/issues/2969,2026-11-20,0,,,Low
+securo-finance,2.75,1,1,False,,,"helm: the MCP server pod has no extraEnv/extraVolumes, so a Postgres behind a TLS client certificate is unreachable",https://github.com/securo-finance/securo/issues/1703,2026-11-20,0,,,Low
+graphprotocol,2.74,1,1,False,,,"MCP self-hosted writes send no content fingerprint, so duplicates are stored and import_from is not idempotent",https://github.com/graphprotocol/totalreclaw/issues/784,2026-11-20,0,,,Low
+public-api-lists,2.73,1,1,False,,,[API] Geonode MCP Server,https://github.com/public-api-lists/public-api-lists/issues/970,2026-11-20,0,,,Low
+brightdata,2.72,2,1,False,,,Expose Playwright's force click option and hover action via the MCP tools,https://github.com/brightdata/brightdata-mcp/issues/205,2026-11-09,0,,,Low
+fallow-rs,2.69,1,1,False,,,Share the verdict sentences of the CLI and the MCP server in fallow-output,https://github.com/fallow-rs/fallow/issues/4874,2026-11-20,0,,,Low
+backstage,2.68,2,1,False,,,"RFC: Let tokens issued to MCP clients carry the client, its scope, and its server through to permission policies",https://github.com/backstage/backstage/issues/36669,2026-11-07,0,,,Low
+cyberuni,2.63,2,1,False,,,chore: official Asana MCP catalog changed,https://github.com/cyberuni/cyber-asana/issues/326,2026-11-14,0,,,Low
+owasp-noir,2.62,1,1,False,,,Python: detect FastMCP `custom_route` endpoints (Starlette routes on an MCP server),https://github.com/owasp-noir/noir/issues/3541,2026-11-08,0,,,Low
+GoogleChrome,2.62,1,1,False,,,"[Agentic Web] llms-txt says ""missing H1"" when /llms.txt is actually an HTML page",https://github.com/GoogleChrome/lighthouse/issues/17572,2026-11-26,1,https://github.com/GoogleChrome/lighthouse/issues/17572,"[Agentic Web] llms-txt says ""missing H1"" when /llms.txt is actually an HTML page",Low
+canonical,2.61,1,1,False,,,opencode.wrapper's `exec unconfined` stops strict snaps from reading stdio when opencode spawns them over a socketpair (breaks strict-snap MCP servers),https://github.com/canonical/opencode-snap/issues/117,2026-11-10,0,,,Low
+lokus-ai,2.59,1,1,False,,,[Bug]: MCP server doesn't work on v1.3.0: the bundled server is stale and crashes,https://github.com/lokus-ai/lokus/issues/614,2026-11-19,0,,,Low
+absmach,2.59,1,1,False,,,"feat(mcp): agent-queryable call log and server stats (synth_recent_calls, synth_server_stats)",https://github.com/absmach/synth/issues/478,2026-11-19,0,,,Low
+Shopify,2.57,2,1,False,,,Remote MCP: allow the OpenBot client metadata document (unauthorized_client),https://github.com/Shopify/Shopify-AI-Toolkit/issues/77,2026-11-10,0,,,Low
+AdguardTeam,2.56,1,1,False,,,Feature request: official MCP server for the AdGuard DNS API,https://github.com/AdguardTeam/AdGuardDNS/issues/1088,2026-11-14,0,,,Low
+langbot-app,2.56,1,1,False,,,.mcp.json uses the archived @modelcontextprotocol/server-github,https://github.com/langbot-app/LangBot/issues/3094,2026-11-19,0,,,Low
+1Password,2.54,2,1,False,,,1password-mcp exits (exit 1) when a client sends server/discover before initialize (stdio handshake),https://github.com/1Password/cursor-plugin/issues/28,2026-11-11,0,,,Low
+MystenLabs,2.53,1,1,False,,,Serve markdown content and llms.txt guidance to AI agents,https://github.com/MystenLabs/walrus/issues/3990,2026-11-25,0,,,Low
+snowflakedb,2.52,1,1,False,,,[Feature]: snowflake_mcp_server should update specification via CREATE OR REPLACE instead of drop/create,https://github.com/snowflakedb/terraform-provider-snowflake/issues/5370,2026-11-09,0,,,Low
+xai-org,2.52,2,1,False,,,"[upstream] Windows TUI stuck at ""Waiting for the agent to accept the prompt"" when 8th stdio MCP server is enabled (1.0.77) — not specific to any server",https://github.com/xai-org/grok-build-plugin-cc/issues/68,2026-11-13,0,,,Low
+seasonedcc,2.52,4,1,False,,,"mcp-server: desktop clients redirect into their own app scheme; accept a closed set, judged the same everywhere",https://github.com/seasonedcc/seasoned-skills/issues/639,2026-10-29,0,,,Low
+exa-labs,2.51,1,1,False,,,"Antigravity compatibility: lazy MCP (`call_mcp_tool`), `<plugin>_<server>` namespacing, CLI override docs, and single-repo harness isolation",https://github.com/exa-labs/exa-antigravity-plugin/issues/2,2026-11-18,0,,,Low
+RustingStudio,2.49,1,1,False,,,[Idea]: MCP support and options for the GUI interface,https://github.com/RustingStudio/RustingStrata/issues/18,2026-11-09,0,,,Low
+lnis-uofu,2.48,1,1,False,,,"Local language-model interface for OpenFPGA: MCP server, agent loop and local web app",https://github.com/lnis-uofu/OpenFPGA/issues/2879,2026-11-14,0,,,Low
+activepieces,2.47,1,1,False,,,[BUG]: MCP integration with the Sendr app is not working.,https://github.com/activepieces/activepieces/issues/17331,2026-11-09,0,,,Low
+nextcloud,2.45,1,1,False,,,Proposal: a HOL Guard extension for the Nextcloud MCP server,https://github.com/nextcloud/context_agent/issues/317,2026-11-10,0,,,Low
+OpenTodoApp,2.43,1,1,False,,,Feature request: Let MCP integration list and modify sections,https://github.com/OpenTodoApp/OpenTodo/issues/1197,2026-11-10,0,,,Low
+ava-labs,2.42,1,1,False,,,"@avalanche-sdk/chainkit MCP server bundle includes outdated express dependencies, fast-uri and MCP SDK",https://github.com/ava-labs/avalanche-sdk-typescript/issues/425,2026-11-18,0,,,Low
+agentclientprotocol,2.42,1,1,False,,,Support stateless MCP-over-ACP,https://github.com/agentclientprotocol/python-sdk/issues/189,2026-11-09,0,,,Low
+semgrep,2.41,1,1,False,,,"Support mcp 2.x, or stop importing mcp outside the mcp command",https://github.com/semgrep/semgrep/issues/12069,2026-11-09,0,,,Low
+SparkDevNetwork,2.36,1,1,False,,,[19.7] MCP server throws on a string JSON-RPC id (Claude clients on MCP 2026-07-28 send one with server/discover),https://github.com/SparkDevNetwork/Rock/issues/7179,2026-11-17,0,,,Low
+neo4j-contrib,2.35,1,1,False,,,`neo4j-contrib/mcp-neo4j` (`1c7ad07`): NEO4J_MCP_SERVER_HOST scoping & OWASP ACS `tools/call` audit,https://github.com/neo4j-contrib/mcp-neo4j/issues/306,2026-11-17,0,,,Low
+weaviate,2.35,1,1,False,,,`weaviate/mcp-server-weaviate` (`2122c8f`): MCP_SERVER_ENABLED scoping & OWASP ACS `tools/call` audit,https://github.com/weaviate/mcp-server-weaviate/issues/16,2026-11-17,0,,,Low
+0xmetaschool,2.34,1,1,False,,,"Add CorpusIQ: MCP server for business data (Stripe, GA4, Shopify, 40+ connectors)",https://github.com/0xmetaschool/AI-Agents-Directory/issues/46,2026-11-17,0,,,Low
+nuxt-content,2.31,2,1,False,,,mcp & deployment: Cloudflare Pages deployment failure and MCP tool integration issues in Docus,https://github.com/nuxt-content/docus/issues/1477,2026-11-07,0,,,Low
+stategraph,2.3,2,1,False,,,AI plan review and an MCP server,https://github.com/stategraph/roadmap/issues/4,2026-11-12,0,,,Low
+turnstonelabs,2.3,4,1,False,,,MCP: let an admin exclude individual tools from a server's catalog,https://github.com/turnstonelabs/turnstone/issues/1578,2026-11-07,0,,,Low
+AnswerDotAI,2.3,3,1,False,,,Community Tool: Bilingual llms.txt validator & robots.txt AI tester,https://github.com/AnswerDotAI/llms-txt/issues/186,2026-11-17,0,,,Low
+run-llama,2.28,1,1,False,,,[Feature Request]: A2A support alongside llama-index-tools-mcp,https://github.com/run-llama/llama_index/issues/24104,2026-11-09,0,,,Low
+zeromicro,2.26,1,1,False,,,"mcp protocol latest version should support 2026-07-28, must use Stateless",https://github.com/zeromicro/go-zero/issues/5902,2026-11-17,0,,,Low
+MemPalace,2.24,1,1,False,,,"Importing MemPalace commits ~800 MB per process: numpy's OpenBLAS starts a thread pool per core, even in the light MCP server",https://github.com/MemPalace/mempalace/issues/3020,2026-11-16,0,,,Low
+strapi,2.24,2,1,False,,,MCP server leaves the SDK's maxToolInputElements guard disabled,https://github.com/strapi/strapi/issues/28358,2026-10-30,0,,,Low
+libtv-labs,2.16,1,1,False,,,咨询 LibTV Remote MCP 企业工作台接入及积分查询,https://github.com/libtv-labs/libtv-skills/issues/14,2026-11-11,0,,,Low
+MicrosoftLearning,2.16,1,1,False,,,Lab 2 - Develop an AI agent with Model Context Protocol (MCP) tools,https://github.com/MicrosoftLearning/mslearn-ai-agents/issues/263,2026-11-16,0,,,Low
+usememos,2.15,1,1,False,,,Support OAuth 2.1 authorization for the built-in MCP server (ChatGPT custom connectors),https://github.com/usememos/memos/issues/6553,2026-11-11,0,,,Low
+quran,2.15,2,1,False,,,"pytest cannot run on a fresh clone (gitignored maintainer scripts, required server.port)",https://github.com/quran/quran-mcp/issues/12,2026-11-04,0,,,Low
+sassoftware,2.15,1,1,False,,,`sas-mcp-login`: token exchange fails with `401 invalid_client` when the built-in `vscode` client needs HTTP Basic auth,https://github.com/sassoftware/sas-mcp-server/issues/72,2026-11-03,0,,,Low
+zensical,2.14,1,1,False,,,"llmstxt: `&` is not decoded in Markdown output (`&amp;`), titles in `llms.txt` are double-escaped (`&amp;amp;`)",https://github.com/zensical/zensical/issues/1180,2026-11-20,0,,,Low
+percona,2.11,1,1,False,,,Agent-readiness score below its minimum on docs.percona.com,https://github.com/percona/docs-home/issues/372,2026-11-20,0,,,Low
+oven-sh,2.11,1,1,False,,,llms.txt: 7 links return 404 (moved compiler pages and /index.md pages),https://github.com/oven-sh/bun/issues/49445,2026-11-22,0,,,Low
+evolus,2.09,1,1,False,,,Serious security concerns: MCP server enabled by default and listening on wildcard address,https://github.com/evolus/pencil/issues/825,2026-11-10,0,,,Low
+openjournals,2.08,1,1,False,,,[PRE REVIEW]: GLPlot: GPU-accelerated visualization with an MCP server for AI agents and a Matplotlib-like interface,https://github.com/openjournals/joss-reviews/issues/11521,2026-11-02,0,,,Low
+twentyhq,2.06,2,1,False,,,MCP servers: sync never-synced tool lists off the catalog path,https://github.com/twentyhq/core-team-issues/issues/3185,2026-11-07,0,,,Low
+avo-hq,2.06,1,1,False,,,avo-ai / avo-mcp_server: app-level permissions and scoped custom tools,https://github.com/avo-hq/avo/issues/4974,2026-11-04,0,,,Low
+LeanMeanCleanApps,2.04,2,1,False,,,Make the MCP server work well in real chat clients,https://github.com/LeanMeanCleanApps/.github/issues/89,2026-11-07,0,,,Low
+sktime,2.03,1,1,False,,,README's pip-install config for Claude Desktop fails in a venv (User Guide has the right form),https://github.com/sktime/sktime-mcp/issues/592,2026-11-06,0,,,Low
+solana-foundation,2.01,1,1,False,,,feat: add MCP Apps UI (docs explorer) via structuredContent + one render tool,https://github.com/solana-foundation/solana-mcp/issues/170,2026-11-06,0,,,Low
+TarteelAI,2.01,1,1,False,,,Docs: document using QUL from AI agents (MCP),https://github.com/TarteelAI/quranic-universal-library/issues/1090,2026-11-21,0,,,Low
+linear,2.01,1,1,False,,,MCP server: no way to read or change favorites (favoriteCreate / favoriteDelete not exposed),https://github.com/linear/linear/issues/1331,2026-11-09,0,,,Low
+Intuition-Lab,1.99,1,1,False,,,Server stops at start-up with mcp 2.x: No module named 'mcp.server.fastmcp',https://github.com/Intuition-Lab/personal-model/issues/128,2026-11-14,0,,,Low
+ghostfolio,1.97,1,1,False,,,[FEATURE] Support OAuth 2.1 Standards for Model Context Protocol (MCP),https://github.com/ghostfolio/ghostfolio/issues/8384,2026-11-02,0,,,Low
+mezmo,1.96,2,1,False,,,MCP client: OAuth support toward MCP servers (RFC 9728 discovery + PKCE),https://github.com/mezmo/aura/issues/894,2026-11-09,0,,,Low
+pagopa,1.95,1,1,False,,,"Roadmap: Production Readiness, CI Velocity, and Agent-First Simplification for @pagopa/ui",https://github.com/pagopa/ui/issues/158,2026-11-26,1,https://github.com/pagopa/ui/issues/158,"Roadmap: Production Readiness, CI Velocity, and Agent-First Simplification for @pagopa/ui",Low
+GaijinEntertainment,1.93,1,1,False,,,tests/mcp test_initialize: a module-cache write failure lands on the MCP server's stdout (nightly extended_checks windows flake),https://github.com/GaijinEntertainment/daScript/issues/4504,2026-11-09,0,,,Low
+wannabespace,1.93,2,1,False,,,Run the MCP server without an open window,https://github.com/wannabespace/tamery/issues/760,2026-11-08,0,,,Low
+artifacthub,1.9,1,1,False,,,[OFFICIAL] Switcher MCP Server,https://github.com/artifacthub/hub/issues/4943,2026-11-08,0,,,Low
+gnosis,1.89,2,1,False,,,"Docs: mobile menu shows only ""llms.txt"" and ""GitHub""; list the doc sections instead",https://github.com/gnosis/gnosis_vpn/issues/930,2026-11-16,0,,,Low
+HolyArrs,1.87,1,1,False,,,Connect AI apps over MCP,https://github.com/HolyArrs/HolyArrs/issues/81,2026-11-10,0,,,Low
+razorpay,1.86,1,1,False,,,"resources/list returns {""resources"": null}",https://github.com/razorpay/razorpay-mcp-server/issues/148,2026-11-09,0,,,Low
+api-platform,1.86,1,1,False,,,feat(mcp): advertise the MCP Apps extension when a resource serves an app,https://github.com/api-platform/core/issues/8832,2026-11-09,0,,,Low
+trimble-oss,1.86,1,1,False,,,add new feature of mcp server,https://github.com/trimble-oss/dba-dash/issues/2255,2026-11-03,0,,,Low
+superfly,1.86,1,1,False,,,fly mcp server: fly-machine-update tool runs `machine create/run` and treats the machine ID as an image,https://github.com/superfly/flyctl/issues/5450,2026-11-13,0,,,Low
+Yoast,1.85,1,1,False,,,"llms.txt descriptions keep the excerpt's HTML tags, escaped as text (WooCommerce short descriptions)",https://github.com/Yoast/wordpress-seo/issues/23839,2026-11-20,0,,,Low
+bokeh,1.85,1,1,False,,,[FEATURE] Publish Markdown versions of docs pages and an llms.txt index,https://github.com/bokeh/bokeh/issues/15845,2026-11-25,0,,,Low
+openwallet-foundation,1.85,1,1,False,,,Check llms.txt on every PR: fail when its links break or a docs page changes without it,https://github.com/openwallet-foundation/multipaz-developer-website/issues/121,2026-11-18,0,,,Low
+vendurehq,1.85,1,1,False,,,MCP server never prompts for Authentication - Cursor IDE,https://github.com/vendurehq/vendure/issues/5731,2026-11-08,0,,,Low
+rust10x,1.85,1,1,False,,,Add pack/guide/domain/mcp with MCP server best practices,https://github.com/rust10x/rust10x/issues/1,2026-11-13,0,,,Low
+ethersphere,1.84,1,1,False,,,docs: cover AI agents that use Swarm at runtime,https://github.com/ethersphere/bee-docs/issues/850,2026-11-25,0,,,Low
+symposium-dev,1.84,1,1,False,,,Payload digest doesn't cover hook scripts or MCP server definitions,https://github.com/symposium-dev/symposium/issues/497,2026-11-13,0,,,Low
+pimalaya,1.84,1,1,False,,,mcp: serve several accounts from one server,https://github.com/pimalaya/himalaya/issues/804,2026-11-06,0,,,Low
+NuGet,1.8,1,1,False,,,"[MCP Server] 1.4.16 leaks millions of Windows handles, causing severe memory pressure",https://github.com/NuGet/Home/issues/15132,2026-11-02,0,,,Low
+tinacms,1.77,1,1,False,,,✨ MCP - Let AI assistants read and edit content through an MCP server,https://github.com/tinacms/tinacms/issues/8058,2026-11-12,0,,,Low
+humanmade,1.76,2,1,False,,,"Watch list: MCP Apps, Tasks, icons, discovery",https://github.com/humanmade/hm-rest-ability/issues/71,2026-10-29,0,,,Low
+datavane,1.74,1,1,False,,,[Feature] Agent-friendly CLI for end-to-end DataVines workflows,https://github.com/datavane/datavines/issues/589,2026-11-24,0,,,Low
+plone,1.72,3,1,False,,,Add MCP resources to the MCP server,https://github.com/plone/plone-client/issues/24,2026-10-30,0,,,Low
+donetick,1.72,1,1,False,,,[Feature request] MCP server,https://github.com/donetick/donetick/issues/979,2026-11-12,0,,,Low
+breatheco-de,1.71,2,1,False,,,Mejoras a llms.txt (prompt editable),https://github.com/breatheco-de/breatheco-de/issues/11066,2026-11-17,0,,,Low
+abpframework,1.71,1,1,False,,,"Add llms.txt and ""Copy as Markdown"" support to the Docs Module",https://github.com/abpframework/abp/issues/26554,2026-11-24,0,,,Low
+garden-co,1.71,1,1,False,,,Inspector MCP: the explain tool is listed although explain isn't supported yet,https://github.com/garden-co/jazz/issues/5169,2026-11-12,0,,,Low
+AllTick-Official,1.69,1,1,False,,,Build an MCP server market data for Claude (get_quote),https://github.com/AllTick-Official/alltick-realtime-forex-crypto-stock-tick-finance-websocket-api/issues/68,2026-11-12,0,,,Low
+NCAR,1.68,1,1,False,,,Support local/remote setups and HPC event tracking for GUIs/MCPs,https://github.com/NCAR/miles-credit/issues/567,2026-11-12,0,,,Low
+MapsHD,1.67,1,1,False,,,Add MCP server to step2 and step3.,https://github.com/MapsHD/HDMapping/issues/623,2026-11-06,0,,,Low
+producthunt,1.67,1,1,False,,,MCP server: no way to invite or view a launch's hunter,https://github.com/producthunt/producthunt-api/issues/346,2026-11-11,0,,,Low
+zephyrproject-rtos,1.66,2,1,False,,,Bluetooth: MCP: Add testing of `bt_mcp_media_control_server` API,https://github.com/zephyrproject-rtos/zephyr/issues/124307,2026-11-02,0,,,Low
+datamodel-code-generator,1.64,1,1,False,,,A local build_llms_txt.py run drops the upgrade guide's all-changes page from llms.txt,https://github.com/datamodel-code-generator/datamodel-code-generator/issues/7104,2026-11-18,0,,,Low
+MoganLab,1.63,1,1,False,,,feat(tools/pi): 支持 MCP（Model Context Protocol）—— 客户端、工具接入与集成,https://github.com/MoganLab/goldfish/issues/1610,2026-11-11,0,,,Low
+meshy-dev,1.63,1,1,False,,,API multi-image generation produced heavily speckled texture; no free retry,https://github.com/meshy-dev/meshy-mcp-server/issues/23,2026-10-30,0,,,Low
+bootstrap-vue-next,1.62,1,1,False,,,V100 mcp server deprecated -> skills file,https://github.com/bootstrap-vue-next/bootstrap-vue-next/issues/3370,2026-11-06,0,,,Low
+helidon-io,1.61,2,1,False,,,"Add experimental MCP Events support, starting with webhook delivery",https://github.com/helidon-io/helidon-mcp/issues/219,2026-11-04,0,,,Low
+laststance,1.6,1,1,False,,,fix(disk-map): npm-cache recipe unreachable on machines with resident npm exec MCP servers,https://github.com/laststance/skills/issues/21,2026-11-11,0,,,Low
+livepeer,1.6,1,1,False,,,Add an MCP server for the app catalog API,https://github.com/livepeer/naap-ops/issues/120,2026-11-07,0,,,Low
+hiero-ledger,1.59,2,1,False,,,docs: close gaps in agent-facing install guidance (llms.txt discovery + operational expectations),https://github.com/hiero-ledger/solo-docs/issues/354,2026-11-18,0,,,Low
+open-cluster-management-io,1.59,1,1,False,,,Proposal: OCM MCP server,https://github.com/open-cluster-management-io/ocm/issues/1790,2026-10-30,0,,,Low
+onyx-dot-app,1.59,1,1,False,,,Per-user MCP servers offer every user the refreshing admin's tool list,https://github.com/onyx-dot-app/onyx/issues/17590,2026-11-10,0,,,Low
+zitadel,1.59,1,1,False,,,CLI: missing unit tests and documentation for the agent-friendly changes,https://github.com/zitadel/nextgen/issues/3234,2026-11-22,0,,,Low
+sceneview,1.58,1,1,False,,,docs: README and llms.txt should state the 4.x dependency first and map the 2.x API,https://github.com/sceneview/sceneview/issues/5214,2026-11-22,0,,,Low
+coderabbitai,1.58,1,1,False,,,Support multiple approved organizations in one hosted MCP connection,https://github.com/coderabbitai/skills/issues/86,2026-11-10,0,,,Low
+mapbox,1.58,1,1,False,,,"Move OpenTelemetry to 3.x (sdk-trace-base is deprecated) across mcp-server, devkit, docs and hosted",https://github.com/mapbox/mcp-server/issues/319,2026-11-05,0,,,Low
+hyvor,1.58,1,1,False,,,feat: agent-friendly CMS,https://github.com/hyvor/blogs/issues/980,2026-11-22,0,,,Low
+spiculedata,1.56,1,1,False,,,"[security] MCP search_members limit is not clamped server-side, run_query has no default row cap, and McpSessionStore grows without bound",https://github.com/spiculedata/saiku/issues/2325,2026-11-10,0,,,Low
+Automattic,1.56,1,1,False,,,ERR_INVALID_STATE Controller is already closed with mcp-wordpress-remote@latest,https://github.com/Automattic/mcp-wordpress-remote/issues/159,2026-11-10,0,,,Low
+redhat-performance,1.55,1,1,False,,,"[Docs PR] Document user sizing scenarios, tool-selection guide, and MCP server/API usage",https://github.com/redhat-performance/configiq/issues/201,2026-11-03,0,,,Low
+fluentcms,1.55,1,1,False,,,"MCP plugin with a Streamable HTTP server, token and key authentication and resource metadata",https://github.com/fluentcms/FluentCMS/issues/2977,2026-11-10,0,,,Low
+vaadin,1.54,1,1,False,,,Let Claude Code users set the docs MCP server URL with VAADIN_DOCS_MCP_URL,https://github.com/vaadin/agent-plugin/issues/3,2026-11-10,0,,,Low
+baichuan-inc,1.54,1,1,False,,,Path Traversal / Arbitrary File Read in baichuan-inc/baichuan-mcp-servers,https://github.com/baichuan-inc/baichuan-mcp-servers/issues/1,2026-11-10,0,,,Low
+chattocorp,1.54,1,1,False,,,"epic(integrations): organize bots, remote applications, and MCP",https://github.com/chattocorp/chatto/issues/3582,2026-11-10,0,,,Low
+smallrye,1.53,1,1,False,,,[feature] Add support to manage MCP Servers: list/get/add/remove/start,https://github.com/smallrye/smallrye-acp-client/issues/30,2026-11-10,0,,,Low
+vlang,1.53,1,1,False,,,vmcp: support Antigravity in v mcp install,https://github.com/vlang/v/issues/32153,2026-11-10,0,,,Low
+dsh-tauri,1.53,1,1,False,,,BUG | `启动` | 不可用的 MCP server 把启动拖到 131s，前端停在 loading 插件且无任何诊断,https://github.com/dsh-tauri/deepseek-harness-desktop/issues/1503,2026-11-10,0,,,Low
+actionhero,1.52,1,1,False,,,"Support MCP Tasks (`tasks/*`, `execution.taskSupport`) for action-backed tools",https://github.com/actionhero/keryx/issues/556,2026-11-10,0,,,Low
+trezor,1.51,2,1,False,,,MCP server: allow users to enable/disable individual tools,https://github.com/trezor/trezor-suite/issues/34223,2026-10-31,0,,,Low
+trailheadapps,1.51,1,1,False,,,"Make the MCP server usable after the install, including in scratch orgs",https://github.com/trailheadapps/pronto/issues/20,2026-11-02,0,,,Low
+maillab,1.49,1,1,False,,,[Feature request] 希望官方支持 MCP（Model Context Protocol）服务,https://github.com/maillab/cloud-mail/issues/641,2026-11-09,0,,,Low
+GSA-TTS,1.48,1,1,False,,,Test MCP apps in OpenChamber.,https://github.com/GSA-TTS/crsp-mcp-hackathon/issues/6,2026-11-05,0,,,Low
+btraceio,1.48,1,1,False,,,Remote JMX attach + buffered MCP pull tools (Phase 3 of #92),https://github.com/btraceio/jafar/issues/186,2026-11-09,0,,,Low
+Xilinx,1.47,1,1,False,,,[Bug]: vivado-mcp-server --stdio-bridge leaks zombie (<defunct>) processes and pidfds every 5m30s on Linux,https://github.com/Xilinx/ross-ai-assistant/issues/12,2026-10-31,0,,,Low
+jetkvm,1.47,1,1,False,,,Proposal: API tokens with permissions and a built-in MCP server,https://github.com/jetkvm/kvm/issues/1720,2026-10-28,0,,,Low
+sgl-project,1.45,1,1,False,,,[Voxt] Agent-friendly reference for settings so an AI agent can change them directly,https://github.com/sgl-project/sglang-omni/issues/4050,2026-11-16,0,,,Low
+agoda-com,1.45,1,1,False,,,"Plan: MCP server for agents: analysis tools (slow/flaky tests, slow builds) + generic data tools (CSV + exports)",https://github.com/agoda-com/Local-Dev-Telemetry-Manager/issues/27,2026-11-01,0,,,Low
+mondaycom,1.45,1,1,False,,,Title: jwt.decode without verification in token.utils.ts flagged by SAST (CWE-347),https://github.com/mondaycom/mcp/issues/556,2026-11-05,0,,,Low
+super-productivity,1.44,1,1,False,,,💡 Official CLI and MCP Support for Super Productivity,https://github.com/super-productivity/super-productivity/issues/11246,2026-10-29,0,,,Low
+fivetran,1.44,1,1,False,,,OAuth Support,https://github.com/fivetran/fivetran-mcp/issues/8,2026-10-28,0,,,Low
+dj-bolt,1.44,2,1,False,,,bolt-mcp: no way to set `_meta` on resource contents (MCP Apps `ui.csp`),https://github.com/dj-bolt/django-bolt/issues/489,2026-10-27,0,,,Low
+flectar,1.39,1,1,False,,,AI agents: local MCP server,https://github.com/flectar/mail/issues/237,2026-11-08,0,,,Low
+TriliumNext,1.38,1,1,False,,,Built-in MCP: no spreadsheet support (can't create; cells only readable as one multi-MB JSON blob),https://github.com/TriliumNext/Trilium/issues/12330,2026-10-28,0,,,Low
+ChatGPTNextWeb,1.37,1,1,False,,,Runtime behavior evidence and attestation - security enhancement for MCP integration,https://github.com/ChatGPTNextWeb/NextChat/issues/6940,2026-11-08,0,,,Low
+ag2ai,1.36,1,1,False,,,Skill coverage: MCP Apps and MCP-UI (ag2.mcp.apps / ag2.mcp_ui),https://github.com/ag2ai/ag2-skills/issues/14,2026-11-04,0,,,Low
+oss-invisible,1.36,1,1,False,,,Enable Private Vulnerability Reporting,https://github.com/oss-invisible/playwright_mcp/issues/30,2026-10-27,0,,,Low
+NVIDIA-AI-Blueprints,1.35,1,1,False,,,"[BUG]: Apps SDK checkout retry after a lost response places a second order and mints a second vault token (no Idempotency-Key to the merchant, a fresh one to the PSP on every attempt)",https://github.com/NVIDIA-AI-Blueprints/Retail-Agentic-Commerce/issues/145,2026-11-04,0,,,Low
+pollen-robotics,1.35,1,1,False,,,connector for chatgpt gemini 4 cloude,https://github.com/pollen-robotics/microduck/issues/501,2026-10-30,0,,,Low
+The-Swarm-Corporation,1.35,1,1,False,,,"[Docs][MCP][The API serves its own MCP server at api.swarms.world/mcp: 28 tools named after the routes, key required for every request] (tracks API #924)",https://github.com/The-Swarm-Corporation/swarms-api-docs/issues/257,2026-11-08,0,,,Low
+kortix-ai,1.34,1,1,False,,,Feature request: Native local MCP bridge through the desktop app / agent-tunnel,https://github.com/kortix-ai/CompanyOS/issues/11715,2026-11-04,0,,,Low
+ROCm,1.34,1,1,False,,,[Issue]: perfxpert-mcp fails to start on a fresh install (mcp 2.x removed Server.list_tools),https://github.com/ROCm/rocm-systems/issues/15298,2026-11-08,0,,,Low
+OPCFoundation,1.34,2,1,False,,,"Add LADS (OPC 30500-1) companion SDK: model, server, client, sample, MCP and UA Lens",https://github.com/OPCFoundation/UA-.NETStandard/issues/4944,2026-10-31,0,,,Low
+atuinsh,1.33,2,1,False,,,"[Feature Request] support kiro and kiro-cli (hooks, mcp and ideally threads) alternatively support arbitrary user defined hooks",https://github.com/atuinsh/atuin/issues/4608,2026-10-30,0,,,Low
+outline,1.33,1,1,False,,,"MCP OAuth breaks after 1.12.0 when the server cannot fetch the client metadata document, no way to fall back to DCR",https://github.com/outline/outline/issues/14407,2026-10-29,0,,,Low
+quarkusio,1.32,1,1,False,,,Dead link: https://github.com/grafana/docker-otel-lgtm/blob/main/docs/mcp-integration.md,https://github.com/quarkusio/quarkus/issues/58020,2026-11-02,0,,,Low
+carbon-design-system,1.31,1,1,False,,,[Epic]: 1.x - Make the docs site easier for AI agents to find and read,https://github.com/carbon-design-system/carbon-ai-chat/issues/3031,2026-11-19,0,,,Low
+thetahealth,1.3,1,1,False,,,MCP directories: list Mirobody on Glama and awesome-mcp-servers,https://github.com/thetahealth/mirobody/issues/268,2026-11-07,0,,,Low
+pola-rs,1.29,1,1,False,,,"Mention the local polars-mcp server in the ""Polars and LLMs"" guide",https://github.com/pola-rs/polars/issues/30481,2026-10-30,0,,,Low
+RazorConsole,1.28,1,1,False,,,[Feature]: RazorConsole MCP server,https://github.com/RazorConsole/RazorConsole/issues/421,2026-10-30,0,,,Low
+warden-protocol,1.26,1,1,False,,,"docs: add skill.md, MCP link, llms.txt directive and Markdown variants",https://github.com/warden-protocol/wardenprotocol/issues/1926,2026-11-13,0,,,Low
+neomjs,1.26,1,1,False,,,Sweep over-claim superlatives and stale MCP server claims in learn/benefits/body/,https://github.com/neomjs/neo/issues/20508,2026-11-07,0,,,Low
+fastcrw,1.26,1,1,False,,,"`crw_extract` (and `crw_crawl` `jsonSchema`) are exposed over MCP but always fail on a default self-hosted install: ""extraction requires an LLM""",https://github.com/fastcrw/crw/issues/662,2026-11-01,0,,,Low
+uyuni-project,1.25,1,1,False,,,"Server name is hard-coded (""mcp-server-uyuni""), multiple instances are indistinguishable in clients",https://github.com/uyuni-project/mcp-server-uyuni/issues/266,2026-11-01,0,,,Low
+botiverse,1.24,1,1,False,,,A Porthole plugin for DeepSeek Harness (dsh): safe HTML preview and MCP Apps in its Web UI,https://github.com/botiverse/porthole/issues/62,2026-10-28,0,,,Low
+cashapp,1.24,1,1,False,,,"Proposal: optional MCP server for Backfila, built on misk-mcp",https://github.com/cashapp/backfila/issues/610,2026-11-06,0,,,Low
+aristanetworks,1.24,1,1,False,,,Serve MCP over Streamable HTTP for remote deployment,https://github.com/aristanetworks/eos-mcp-server/issues/40,2026-11-06,0,,,Low
+finos,1.24,1,1,False,,,docs: add AGENTS.md with repo rules for AI coding agents,https://github.com/finos/FDC3-Sail/issues/490,2026-11-13,0,,,Low
+go-vikunja,1.24,1,1,False,,,"MCP: support OAuth so remote MCP clients (Claude Desktop, claude.ai) can connect",https://github.com/go-vikunja/vikunja/issues/4357,2026-11-06,0,,,Low
+analogdevicesinc,1.23,1,1,False,,,MCP server: update to mcp Python SDK 2.x,https://github.com/analogdevicesinc/scopy/issues/2335,2026-11-06,0,,,Low
+sipeed,1.22,1,1,False,,,MCP Server and certificates,https://github.com/sipeed/NanoKVM-Go/issues/24,2026-10-29,0,,,Low
+beclab,1.21,1,1,False,,,[Add App] Unreal Engine Editor with MCP — full browser-accessible editor,https://github.com/beclab/apps/issues/3860,2026-11-02,0,,,Low
+intel,1.21,1,1,False,,,"[Bug] MCP server fails with ""Connection closed"" when a Windows path in Args uses single backslashes",https://github.com/intel/intel-ai-builder/issues/129,2026-11-06,0,,,Low
+DynamoDS,1.2,1,1,False,,,Dynamo Standalone MCP Server,https://github.com/DynamoDS/DynamoWishlist/issues/284,2026-11-01,0,,,Low
+slingdata-io,1.2,1,1,False,,,"MCP server advertises support for 2026-07-28, but hangs after `server/discover` in modern protocol era",https://github.com/slingdata-io/sling-cli/issues/829,2026-10-31,0,,,Low
+perplexityai,1.2,1,1,False,,,mcp: servers configured in ~/.codex/config.toml are not inventoried,https://github.com/perplexityai/bumblebee/issues/93,2026-11-06,0,,,Low
+caipe-io,1.19,1,1,False,,,"fix(github-mcp): `github-mcp-server` service in docker-compose.yaml exits immediately (runs in stdio mode, no HTTP endpoint on 8082)",https://github.com/caipe-io/ai-platform-engineering/issues/3135,2026-10-29,0,,,Low
+ASC-Community,1.17,1,1,False,,,The MCP server and the terminal should offer dimensional analysis and shader source once #2292 and #2293 land,https://github.com/ASC-Community/AngouriMath/issues/2298,2026-10-31,0,,,Low
+directus,1.17,1,1,False,,,llms.txt links agents to /raw/ copies where partials are empty; the inlined .md copies aren't linked,https://github.com/directus/docs/issues/865,2026-11-12,0,,,Low
+ScrapeGraphAI,1.16,1,1,False,,,Hosted MCP server: OAuth dynamic client registration fails from claude.ai connector (ref ofid_b2a4f995c0167ea2),https://github.com/ScrapeGraphAI/scrapegraph-mcp/issues/30,2026-11-01,0,,,Low
+withoneai,1.16,1,1,False,,,[Platform Request] ToolsPad — workspace-scoped remote MCP,https://github.com/withoneai/knowledge/issues/86,2026-10-31,0,,,Low
+presenton,1.14,1,1,False,,,[Feature]: Expose single-slide editing through the MCP server,https://github.com/presenton/presenton/issues/1022,2026-11-05,0,,,Low
+raycast,1.13,1,1,False,,,[Model Context Protocol Registry] Add AgentSEO npm MCP server,https://github.com/raycast/extensions/issues/33155,2026-11-05,0,,,Low
+wp-media,1.13,1,1,False,,,Add MCP support for clearing Used CSS site-wide and per URL,https://github.com/wp-media/wp-rocket/issues/9119,2026-10-30,0,,,Low
+ossf,1.13,1,1,False,,,docs: add AGENTS.md for AI coding assistants,https://github.com/ossf/cve-bin-tool/issues/6059,2026-11-09,0,,,Low
+wuchalejs,1.12,1,1,False,,,Add llms.txt,https://github.com/wuchalejs/wuchalejs.github.io/issues/111,2026-11-16,0,,,Low
+microcks,1.11,2,1,False,,,llms.txt: add a 'when to use' section for agents,https://github.com/microcks/microcks.io/issues/65,2026-11-07,0,,,Low
+QymIs-Tech,1.11,1,1,False,,,AI assistant in the window through the Model Context Protocol / ИИ-ассистент в окне через Model Context Protocol,https://github.com/QymIs-Tech/QymCAD/issues/351,2026-10-28,0,,,Low
+zenml-io,1.09,1,1,False,,,🚨 MCP Smoke Test Failed,https://github.com/zenml-io/mcp-zenml/issues/95,2026-10-31,0,,,Low
+heroui-inc,1.09,1,1,False,,,Docs: heroui-mcp reaches mcp-api.heroui.com at startup; not named in the README.,https://github.com/heroui-inc/heroui-mcp/issues/106,2026-10-31,0,,,Low
+elevenlabs,1.08,1,1,False,,,MCP servers: support MCP Tasks (2025-11-25) for long-running tools,https://github.com/elevenlabs/packages/issues/1140,2026-11-04,0,,,Low
+ClickHouse,1.08,1,1,False,,,Add cloud mcp add to register the Cloud MCP server in coding agents,https://github.com/ClickHouse/clickhousectl/issues/1212,2026-11-04,0,,,Low
+nteract,1.08,2,1,False,,,"Pages: Cloudflare blocks Python urllib with error 1010 on /api, /mcp and /llms.txt",https://github.com/nteract/nteract/issues/4692,2026-11-02,0,,,Low
+kubestellar,1.08,1,1,False,,,[architect] pkg/mcp/server: cluster+namespace+client bootstrap boilerplate duplicated across diagnostics/rbac/workloads,https://github.com/kubestellar/kubestellar-mcp/issues/1335,2026-10-27,0,,,Low
+asyncapi,1.07,1,1,False,,,"Make AsyncAPI React component LLM-native: Markdown export, llms.txt support, and multi-language operation examples",https://github.com/asyncapi/asyncapi-react/issues/1383,2026-11-04,0,,,Low
+E3SM-Project,1.06,1,1,False,,,[DevOps]: R3: Explore serving agentic RAG knowledge foundation as a service over MCP-server,https://github.com/E3SM-Project/e3sm-ai-platform/issues/28,2026-11-03,0,,,Low
+Graylog2,1.04,1,1,False,,,MCP - Limit MCP to Server to Perticular Model/Provider,https://github.com/Graylog2/graylog2-server/issues/28059,2026-11-03,0,,,Low
+Eglantine-Community,1.04,1,1,False,,,Feature request: built-in MCP server so AI agents can test and debug games,https://github.com/Eglantine-Community/Eglantine/issues/419,2026-11-03,0,,,Low
+krkn-chaos,1.04,1,1,False,,,krkn-operator MCP server,https://github.com/krkn-chaos/krkn-operator/issues/171,2026-11-03,0,,,Low
+italia,1.04,1,1,False,,,Aggiunta di AgingResearch.News MCP server al Catalogo del software,https://github.com/italia/catalogo-software/issues/41,2026-11-03,0,,,Low
+Merit-Systems,1.04,1,1,False,,,[Listing Request] Anansi Haven — Base x402 council_grade + hosted MCP trade tools,https://github.com/Merit-Systems/x402scan/issues/1328,2026-11-03,0,,,Low
+quarto-dev,1.01,1,1,False,,,Make q2 agents-info more agent-friendly,https://github.com/quarto-dev/q2/issues/1115,2026-11-07,0,,,Low
+MemMachine,1.0,1,1,False,,,"[Bug]: The MCP server has the model write and delete memories (add_memory, delete_memory) instead of ingesting raw transcripts",https://github.com/MemMachine/MemMachine/issues/1910,2026-11-02,0,,,Low
+aidenlab,1.0,1,1,False,,,"M1 — the MCP server, single user",https://github.com/aidenlab/spacewalk-mcp/issues/2,2026-10-28,0,,,Low
+dxos,0.99,1,1,False,,,Hosted MCP queryTypes omits a persisted custom schema created through addType,https://github.com/dxos/dxos/issues/14303,2026-10-28,0,,,Low
+esphome,0.99,1,1,False,,,"MCP Server runs and advertises itself to HA, even when unused",https://github.com/esphome/home-assistant-addon/issues/280,2026-10-28,0,,,Low
+mailgun,0.98,1,1,False,,,MCP is using deprecated endpoints,https://github.com/mailgun/mailgun-mcp-server/issues/32,2026-10-29,0,,,Low
+FlowFuse,0.98,1,1,False,,,Answer `server/discover` on the MCP endpoint,https://github.com/FlowFuse/flowfuse/issues/9088,2026-11-02,0,,,Low
+pocoproject,0.98,1,1,False,,,"AI: in ENABLE_TRACE builds, MCP and chat clients receive server stack traces",https://github.com/pocoproject/poco/issues/5627,2026-11-02,0,,,Low
+speakeasy-api,0.97,1,1,False,,,chore: add Microsoft Work IQ hosted MCP setup guide,https://github.com/speakeasy-api/mcp-setup-docs/issues/229,2026-10-28,0,,,Low
+OpenLiberty,0.97,1,1,False,,,Securing an MCP server end to end using OAuth and IBM Bob,https://github.com/OpenLiberty/blogs/issues/5139,2026-11-02,0,,,Low
+tektoncd,0.96,1,1,False,,,hack/verify-agent-readiness.sh fails on main after skill symlinks moved to folder level,https://github.com/tektoncd/pipeline/issues/11013,2026-11-14,0,,,Low
+Facepunch,0.96,1,1,False,,,MCP Server page still describes the removed HTTP server,https://github.com/Facepunch/sbox-docs/issues/80,2026-11-02,0,,,Low
+mixpanel,0.96,1,1,False,,,Hosted MCP: scope context discovery and reduce tool metadata overhead,https://github.com/mixpanel/ai-plugins/issues/45,2026-10-28,0,,,Low
+gogf,0.96,1,1,False,,,特性请求 llms.txt 渐进式披露文档,https://github.com/gogf/gf-site/issues/330,2026-11-03,0,,,Low
+y-scope,0.94,1,1,False,,,clp-mcp-server: Searches fail with the new `QueryJobConfig` format because the server writes the old flat job config directly into `query_jobs`.,https://github.com/y-scope/clp/issues/2656,2026-11-01,0,,,Low
+magento,0.94,1,1,False,,,Add MCP configuration for the Magento root and project integration,https://github.com/magento/magento2-phpstorm-plugin/issues/2774,2026-10-27,0,,,Low
+ash-project,0.93,1,1,False,,,MCP server: let tools return image content,https://github.com/ash-project/ash_ai/issues/269,2026-11-01,0,,,Low
+metadist,0.92,1,1,False,,,Allow OAuth sign-in for custom MCP servers,https://github.com/metadist/synaplan/issues/2823,2026-10-27,0,,,Low
+gridaco,0.91,1,1,False,,,Add llms.txt and AGENT_READINESS.md following FX's publishing and maintenance pattern,https://github.com/gridaco/grida/issues/1136,2026-11-13,0,,,Low
+spree,0.88,1,1,False,,,"OAuth: http://localhost redirect URIs are refused outside development, so Claude Code can't connect to the admin MCP server",https://github.com/spree/spree/issues/15041,2026-10-31,0,,,Low
+foundry-rs,0.88,1,1,False,,,"Docs MCP server, page feedback and search return 404: the perf API route claims every /api path",https://github.com/foundry-rs/book/issues/2216,2026-10-31,0,,,Low
+activeagents,0.86,1,1,False,,,An eval replay leaves out tool calls served by a client-side MCP server,https://github.com/activeagents/activeagent/issues/663,2026-10-31,0,,,Low
+tursodatabase,0.86,1,1,False,,,MCP server sends no reply for a line that is not valid JSON or lacks a method,https://github.com/tursodatabase/turso/issues/11161,2026-10-31,0,,,Low
+flutter,0.85,1,1,False,,,"Improve llms.txt discoverability, fallback routes, and .md noindex",https://github.com/flutter/website/issues/14066,2026-11-12,0,,,Low
+matrixorigin,0.82,1,1,False,,,"[Bug]: Remote-mode MCP puts unescaped IDs/names into REST paths: memory_feedback can roll back a snapshot, memory_branch_delete can delete a memory",https://github.com/matrixorigin/memoria/issues/378,2026-10-30,0,,,Low
+kyverno,0.82,1,1,False,,,feat(mcp): add authentication support to the MCP server,https://github.com/kyverno/policy-reporter/issues/1675,2026-10-30,0,,,Low
+paypal,0.81,1,1,False,,,Hosted sandbox MCP server: every tool call fails with PAYPAL_API_SETUP_ERROR: Unsupported cache mode: default (recurring; likely axios fetch adapter on Cloudflare Workers),https://github.com/paypal/agent-toolkit/issues/119,2026-10-30,0,,,Low
+llvm,0.8,1,1,False,,,[v5] Add a MCP server endpoint,https://github.com/llvm/llvm-lnt/issues/601,2026-10-30,0,,,Low
+Asana,0.8,1,1,False,,,Hosted MCP: support threaded task comment replies,https://github.com/Asana/command-mcp/issues/59,2026-10-30,0,,,Low
+scholarly-python-package,0.8,1,1,False,,,Feature: CLI entry point to launch pip-installed scholarly as an MCP server,https://github.com/scholarly-python-package/scholarly/issues/592,2026-10-30,0,,,Low
+PlakarKorp,0.79,1,1,False,,,MCP: add MCP support to plakar,https://github.com/PlakarKorp/plakar/issues/2548,2026-10-29,0,,,Low
+openfheorg,0.79,1,1,False,,,Make OpenFHE more agent-friendly,https://github.com/openfheorg/openfhe-development/issues/1395,2026-11-10,0,,,Low
+braintrustdata,0.78,1,1,False,,,Add MCP client and server instrumentation for Python SDK,https://github.com/braintrustdata/braintrust-sdk-python/issues/1023,2026-10-29,0,,,Low
+makenotion,0.78,1,1,False,,,Contract-drift measurements for the official Notion MCP server (data + optional CI gate),https://github.com/makenotion/notion-mcp-server/issues/375,2026-10-29,0,,,Low
+reductstore,0.77,1,1,False,,,"AI search readiness: llms.txt, Docusaurus 3.10, indexing cleanup",https://github.com/reductstore/website/issues/419,2026-11-10,0,,,Low
+cedar-policy,0.76,1,1,False,,,[Cedar Doc Issue] Documentation site should make llms.txt available for LLM consumption,https://github.com/cedar-policy/cedar-docs/issues/241,2026-11-02,0,,,Low
+Redocly,0.76,1,1,False,,,introspect-mcp: support MCP 2026-07-28 servers (server/discover instead of initialize),https://github.com/Redocly/redocly-cli/issues/3326,2026-10-29,0,,,Low
+llnl,0.74,1,1,False,,,Scaffold `dmx.agent` and the `dmx-mcp` stdio server,https://github.com/llnl/dmx-learn/issues/219,2026-10-28,0,,,Low
+Kozea,0.74,1,1,False,,,Proposal: Native MCP support in Radicale,https://github.com/Kozea/Radicale/issues/2314,2026-10-28,0,,,Low
+mantinedev,0.73,1,1,False,,,"[mcp-server] get_api cannot resolve APIs documented in guide pages (useDirection, useMantineColorScheme, useMantineTheme)",https://github.com/mantinedev/mantine/issues/9341,2026-10-28,0,,,Low
+SeleniumHQ,0.73,1,1,False,,,[🚀 Feature]: Advertise llms.txt in robots.txt and on every page,https://github.com/SeleniumHQ/seleniumhq.github.io/issues/2970,2026-11-04,0,,,Low
+cubeplexai,0.72,1,1,False,,,Adapt MCP client paths for cubeloop MCP 2.0 (1.x and 2.x servers),https://github.com/cubeplexai/cubeplex/issues/702,2026-10-28,0,,,Low
+ziex-dev,0.72,1,1,False,,,feat: `zx.mcp.Server` and `zx.mcp.Client`,https://github.com/ziex-dev/ziex/issues/218,2026-10-28,0,,,Low
+pimcore,0.7,1,1,False,,,Docs llms.txt: links miss the /platform/ prefix and the file is not at the docs root,https://github.com/pimcore/platform-version/issues/776,2026-11-08,0,,,Low
+boxlite-ai,0.69,1,1,False,,,design(cloud): hosted MCP for Box lifecycle and command execution,https://github.com/boxlite-ai/boxlite/issues/2143,2026-10-27,0,,,Low
+meshery,0.59,1,1,False,,,[Feature] Auto-generate llms.txt and llms-full.txt from rendered site content,https://github.com/meshery/meshery.io/issues/3151,2026-11-05,0,,,Low
+btwld,0.56,1,1,False,,,docs: make Remix docs readable and installable by AI agents,https://github.com/btwld/remix/issues/385,2026-11-04,0,,,Low
+zeabur-oss,0.55,1,1,False,,,Add llms.txt for the docs site,https://github.com/zeabur-oss/website/issues/45,2026-11-04,0,,,Low
+sdkman,0.52,1,1,False,,,Feature: Sandbox/Coding agent friendly installation and configuration,https://github.com/sdkman/sdkman-cli/issues/1583,2026-10-29,0,,,Low
+expressjs,0.52,1,1,False,,,llms.txt exports drop `import` lines and JSX-like code from code examples,https://github.com/expressjs/expressjs.com/issues/2561,2026-11-03,0,,,Low
+pretalx,0.48,1,1,False,,,Add an llms.txt for agents,https://github.com/pretalx/pretalx/issues/2882,2026-10-28,0,,,Low
+NomicFoundation,0.46,1,1,False,,,`llms.txt` doesn't list the 208 cheatcode pages,https://github.com/NomicFoundation/hardhat-website/issues/320,2026-11-01,0,,,Low
+japila-books,0.44,1,1,False,,,"Adopt Zensical features: edit button, lightbox, llms.txt",https://github.com/japila-books/unity-catalog-internals/issues/9,2026-10-31,0,,,Low
+tarantool,0.39,1,1,False,,,"Introduce AI infrastructure: docs, skills, agents.md, and more",https://github.com/tarantool/vshard/issues/675,2026-10-29,0,,,Low
+ShaftHQ,0.39,1,1,False,,,AI visibility: explicit AI crawler Allows in robots.txt + llms.txt pointer,https://github.com/ShaftHQ/shafthq.github.io/issues/1155,2026-10-29,0,,,Low
+AgoraIO-Extensions,0.39,1,1,False,,,perf(worker): observe new Agent readiness every second without rolling legacy Pods,https://github.com/AgoraIO-Extensions/agent-infra/issues/3727,2026-10-29,0,,,Low

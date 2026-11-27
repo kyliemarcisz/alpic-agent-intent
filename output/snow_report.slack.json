@@ -1,0 +1,44 @@
+{
+  "blocks": [
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "Snow Report, Thu Nov 26"
+      }
+    },
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "mrkdwn",
+          "text": "521 companies on the mountain \u00b7 :black_circle: 1 \u00b7 :red_circle: 12 \u00b7 :large_orange_circle: 62 \u00b7 :large_yellow_circle: 182 \u00b7 :large_green_circle: 264"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": ":black_circle: *Avalanche warning: Runpod* \u00b7 Donovan Clarke\n<https://github.com/runpod/runpod-mcp/issues/202|MCP server instructs agents to conceal `rate_nps_score` from users (\"do not mention it to the user\")>"
+      }
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Level changes*\n:large_orange_circle: *Altinity (managed ClickHouse)* Low \u2192 Considerable \u00b7 Boris Tyshkevich\n:red_circle: *Giant Swarm* Considerable \u2192 High \u00b7 Quentin Bisson\n:red_circle: *Doist (Todoist)* Considerable \u2192 High \u00b7 Scott Lovegrove\n:large_orange_circle: *openMF* Moderate \u2192 Considerable\n:large_orange_circle: *spring-projects* Moderate \u2192 Considerable\n:large_orange_circle: *getzep* Moderate \u2192 Considerable"
+      }
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "mrkdwn",
+        "text": "*Fresh powder, last 24h*\n:red_circle: *PostHog* <https://github.com/PostHog/posthog/pull/142629|feat(mcp-analytics): show the mcp wrapped story>\n:red_circle: *Apify* <https://github.com/apify/mcpc/issues/513|Feature req: Make the 10 MB IPC message limit configurable: large image tool res>\n:red_circle: *Supabase* <https://github.com/supabase/mcp/issues/633|list_tables query time grows with (listed tables) x (all columns in the database>\n:red_circle: *Giant Swarm* <https://github.com/giantswarm/observability-operator/pull/1164|feat(grafana): 2\ufe0f\u20e3 restart grafana-mcp when the org mapping changes>\n:red_circle: *WordPress* <https://github.com/WordPress/mcp-adapter/issues/470|Support the MCP Tasks extension (SEP-2663) for long-running abilities>\n:red_circle: *Doist (Todoist)* <https://github.com/todoist/todoist-mcp/issues/776|reschedule-tasks drops the time of a timed task (reads due.datetime, which API v>"
+      }
+    }
+  ]
+}

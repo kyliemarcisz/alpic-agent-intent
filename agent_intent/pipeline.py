@@ -25,6 +25,22 @@ def _dt(s: str) -> datetime:
     return datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
+def signal_score(weight: float, created_at: str, reactions: int, comments: int,
+                 now: datetime, half_life_days: float) -> float:
+    """weight x recency decay x engagement. Shared by the pipeline, the forecast and the Snow Report."""
+    age = max(0.0, (now - _dt(created_at)).total_seconds() / 86400)
+    decay = 0.5 ** (age / half_life_days)
+    engagement = 1 + math.log1p(reactions + comments) / 2
+    return weight * decay * engagement
+
+
+def org_score(sigs) -> float:
+    """Signals sorted by score desc. Diminishing returns (1, 0.7, 0.49...) plus breadth across families."""
+    base = sum(x.score * (0.7 ** i) for i, x in enumerate(sigs))
+    fams = {x.family for x in sigs}
+    return base * (1 + 0.15 * (len(fams) - 1))
+
+
 @dataclass
 class Signal:
     family: str
@@ -84,6 +100,7 @@ class Pipeline:
                     if as_of else datetime.now(timezone.utc))
         self.start = (self.now - timedelta(days=cfg["window_days"])).replace(hour=0, minute=0)
         self.repo_meta: dict[str, dict] = {}
+        self.extra_signals: list[Signal] = []
 
     # ------------------------------------------------------------ 1. collect
     def _to_signal(self, it: dict, fam: str, spec: dict, kind: str) -> Signal:
@@ -236,11 +253,8 @@ class Pipeline:
 
     # ------------------------------------------------------------ 3. score
     def _signal_score(self, s: Signal) -> float:
-        age = (self.now - _dt(s.created_at)).total_seconds() / 86400
-        hl = self.cfg["scoring"]["recency_half_life_days"]
-        decay = 0.5 ** (age / hl)
-        engagement = 1 + math.log1p(s.reactions + s.comments) / 2
-        return s.weight * decay * engagement
+        return signal_score(s.weight, s.created_at, s.reactions, s.comments,
+                            self.now, self.cfg["scoring"]["recency_half_life_days"])
 
     def score(self, signals: list[Signal]) -> dict[str, dict]:
         by_org: dict[str, dict] = defaultdict(lambda: {"signals": [], "score": 0.0})
@@ -254,10 +268,7 @@ class Pipeline:
 
     @staticmethod
     def _org_score(sig: list[Signal]) -> float:
-        # diminishing returns: 1st signal counts fully, 2nd 0.7, 3rd 0.49, ...
-        base = sum(x.score * (0.7 ** i) for i, x in enumerate(sig))
-        fams = {x.family for x in sig}
-        return base * (1 + 0.15 * (len(fams) - 1))  # breadth across signal families
+        return org_score(sig)
 
     # ------------------------------------------------------------ 4. contact
     def _team_members(self, org: str, sigs: list[Signal]) -> Counter:
@@ -286,6 +297,7 @@ class Pipeline:
                     sig = self._to_signal(pr, "mcp_build", spec, "pr")
                     sig.score = self._signal_score(sig)
                     sigs.append(sig)
+                    self.extra_signals.append(sig)  # kept so outputs include employee PRs
                     have.add(sig.url)
         sigs.sort(key=lambda x: -x.score)
         return c
@@ -376,7 +388,8 @@ class Pipeline:
         raw = self.collect()
         q = self.qualify(raw)
         scored = self.score(q)
-        return raw, q, self.leads(scored)
+        leads = self.leads(scored)
+        return raw, q + self.extra_signals, leads
 
 
 def to_rows(objs):

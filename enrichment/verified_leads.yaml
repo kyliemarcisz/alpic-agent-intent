@@ -5,6 +5,8 @@
 # and fails if a URL is missing, so every lead traces back to a pipeline signal.
 # Production version: replace the manual profile check with Clay / Apollo enrichment + email validation.
 
+as_of: "2026-11-26"   # run date these leads were verified against
+
 leads:
   - org: runpod
     company: Runpod

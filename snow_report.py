@@ -1,0 +1,237 @@
+"""Daily Snow Report: what changed on the mountain since yesterday.
+
+    python snow_report.py --as-of 2026-11-26
+    SLACK_WEBHOOK_URL=... python snow_report.py     # also posts to Slack
+
+Reads output/signals_qualified.csv (from run.py). Yesterday comes from
+output/history/<yesterday>.csv when it exists, otherwise it is replayed from the same
+signals with the clock set back 24h (only signals created before then count), so the
+very first report still shows real movement.
+
+Writes output/snow_report.md, output/snow_report.slack.json, output/snow_report.html
+and today's snapshot to output/history/.
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import os
+import shutil
+import subprocess
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pandas as pd
+import requests
+import yaml
+
+from agent_intent.forecast import COLOR, LEVELS, NAME, accounts
+
+OUT = Path("output")
+HIST = OUT / "history"
+FOCUS = 3  # Considerable and above are worth a salesperson's morning
+
+
+def load_contacts() -> dict:
+    p = Path("enrichment/verified_leads.yaml")
+    if not p.exists():
+        return {}
+    return {l["org"]: {"company": l["company"], "name": l["contact"]["name"], "tier": l["tier"]}
+            for l in yaml.safe_load(p.read_text())["leads"]}
+
+
+def build(as_of: str | None):
+    cfg = yaml.safe_load(Path("config.yaml").read_text())
+    now = (datetime.fromisoformat(as_of) + timedelta(hours=23, minutes=59)).replace(tzinfo=timezone.utc) \
+        if as_of else datetime.now(timezone.utc)
+    day = now.date()
+    sig = pd.read_csv(OUT / "signals_qualified.csv")
+
+    today = accounts(sig, now, cfg)
+    prev_path = HIST / f"{day - timedelta(days=1)}.csv"
+    if prev_path.exists():
+        yday, source = pd.read_csv(prev_path), "snapshot"
+    else:
+        yday, source = accounts(sig, now - timedelta(days=1), cfg), "replay"
+    HIST.mkdir(parents=True, exist_ok=True)
+    today.to_csv(HIST / f"{day}.csv", index=False)
+    today.to_csv(OUT / "forecast.csv", index=False)
+
+    contacts = load_contacts()
+    prev_level = dict(zip(yday["org"], yday["level"]))
+    today["prev_level"] = today["org"].map(prev_level).fillna(0).astype(int)
+    today["delta"] = today["level"] - today["prev_level"]
+
+    def who(org):
+        c = contacts.get(org)
+        return (c["company"], c["name"]) if c else (org, "")
+
+    warnings = today[today["level"] == 5]
+    moves = today[(today["delta"] != 0) & ((today["level"] >= FOCUS) | (today["prev_level"] >= FOCUS))]
+    moves = moves.sort_values(["delta", "score"], ascending=[False, False]).head(6)
+    fresh = today[(today["fresh_24h"] > 0) & (today["level"] >= FOCUS)].head(6)
+    top = today.head(5)
+    counts = today["level"].value_counts().to_dict()
+
+    return dict(day=day, now=now, source=source, today=today, warnings=warnings, moves=moves,
+                fresh=fresh, top=top, counts=counts, who=who, n=len(today))
+
+
+# ------------------------------------------------------------------ renderers
+def to_markdown(r) -> str:
+    who = r["who"]
+    L = [f"# Snow Report, {r['day']:%a %b %d, %Y}",
+         f"{r['n']} companies on the mountain. " + " · ".join(
+             f"{NAME[l]} {r['counts'].get(l, 0)}" for l, *_ in reversed(LEVELS)), ""]
+    if len(r["warnings"]):
+        L.append("## Avalanche warning")
+        for x in r["warnings"].itertuples():
+            c, n = who(x.org)
+            L.append(f"- **{c}**{f' ({n})' if n else ''}: [{x.incident_title}]({x.incident_url})")
+        L.append("")
+    L.append("## Level changes since yesterday")
+    for x in r["moves"].itertuples():
+        c, n = who(x.org)
+        arrow = "up" if x.delta > 0 else "down"
+        L.append(f"- **{c}** {NAME.get(x.prev_level, 'new')} to {NAME[x.level]} ({arrow})"
+                 f"{f', contact {n}' if n else ''}")
+    if not len(r["moves"]):
+        L.append("- No level changes.")
+    L += ["", "## Fresh powder (new signals in the last 24h)"]
+    for x in r["fresh"].itertuples():
+        c, _ = who(x.org)
+        t, u = x.fresh_24h_titles.split(" | ")[0], x.fresh_24h_urls.split(" | ")[0]
+        L.append(f"- **{c}** ({NAME[x.level]}, {x.fresh_24h} new): [{t}]({u})")
+    L += ["", "## Top runs today"]
+    for i, x in enumerate(r["top"].itertuples(), 1):
+        c, n = who(x.org)
+        L.append(f"{i}. **{c}** {NAME[x.level]}, score {x.score:.1f}{f', contact {n}' if n else ''}")
+    L += ["", f"_Yesterday from {r['source']}. Levels: Low < 3 < Moderate < 8 < Considerable < 18 < High; "
+              f"Extreme = public incident._"]
+    return "\n".join(L) + "\n"
+
+
+def to_slack(r) -> dict:
+    who = r["who"]
+    emoji = {1: ":large_green_circle:", 2: ":large_yellow_circle:", 3: ":large_orange_circle:",
+             4: ":red_circle:", 5: ":black_circle:"}
+    b = [{"type": "header", "text": {"type": "plain_text", "text": f"Snow Report, {r['day']:%a %b %d}"}},
+         {"type": "context", "elements": [{"type": "mrkdwn", "text": f"{r['n']} companies on the mountain · " + " · ".join(
+             f"{emoji[l]} {r['counts'].get(l, 0)}" for l, *_ in reversed(LEVELS))}]}]
+    for x in r["warnings"].itertuples():
+        c, n = who(x.org)
+        b.append({"type": "section", "text": {"type": "mrkdwn",
+                  "text": f"{emoji[5]} *Avalanche warning: {c}*{f' · {n}' if n else ''}\n<{x.incident_url}|{x.incident_title}>"}})
+    b.append({"type": "divider"})
+    lines = []
+    for x in r["moves"].itertuples():
+        c, n = who(x.org)
+        lines.append(f"{emoji[x.level]} *{c}* {NAME.get(x.prev_level, 'new')} → {NAME[x.level]}{f' · {n}' if n else ''}")
+    b.append({"type": "section", "text": {"type": "mrkdwn", "text": "*Level changes*\n" + ("\n".join(lines) or "None")}})
+    lines = []
+    for x in r["fresh"].itertuples():
+        c, _ = who(x.org)
+        t, u = x.fresh_24h_titles.split(" | ")[0], x.fresh_24h_urls.split(" | ")[0]
+        lines.append(f"{emoji[x.level]} *{c}* <{u}|{t[:80]}>")
+    b.append({"type": "section", "text": {"type": "mrkdwn", "text": "*Fresh powder, last 24h*\n" + ("\n".join(lines) or "None")}})
+    return {"blocks": b}
+
+
+def to_html(r) -> str:
+    who = r["who"]
+    e = html.escape
+
+    def pill(l):
+        fg = "#071717" if l in (1, 2, 3) else "#FFFFFF"
+        return f'<span class="pill" style="background:{COLOR[l]};color:{fg}">{NAME[l]}</span>'
+
+    def row(company, contact, right, sub="", url=""):
+        title = f'<a href="{e(url)}">{e(sub)}</a>' if url else e(sub)
+        return (f'<div class="row"><div class="l"><div class="co">{e(company)}'
+                f'{f"<span class=who> · {e(contact)}</span>" if contact else ""}</div>'
+                f'{f"<div class=sub>{title}</div>" if sub else ""}</div><div class="r">{right}</div></div>')
+
+    scale = "".join(
+        f'<div class="seg"><div class="bar" style="background:{c}"></div><div class="n">{r["counts"].get(l, 0)}</div>'
+        f'<div class="lab">{n}</div></div>' for l, n, c, _ in LEVELS)
+
+    warn = "".join(
+        f'<div class="warn"><div class="wtag">[ AVALANCHE WARNING ]</div>'
+        f'<div class="wco">{e(who(x.org)[0])}<span class="who"> · {e(who(x.org)[1])}</span></div>'
+        f'<a class="wlink" href="{e(x.incident_url)}">{e(x.incident_title)}</a></div>'
+        for x in r["warnings"].itertuples())
+
+    moves = "".join(
+        row(who(x.org)[0], who(x.org)[1],
+            f'<span class="from">{NAME.get(x.prev_level, "new")}</span><span class="arrow">→</span>{pill(x.level)}')
+        for x in r["moves"].itertuples()) or '<div class="empty">No level changes.</div>'
+    fresh = "".join(
+        row(who(x.org)[0], "", f'<span class="cnt">+{x.fresh_24h}</span>{pill(x.level)}',
+            x.fresh_24h_titles.split(" | ")[0], x.fresh_24h_urls.split(" | ")[0])
+        for x in r["fresh"].itertuples()) or '<div class="empty">No fresh snow.</div>'
+
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Snow Report {r['day']}</title>
+<style>
+:root{{--ink:#071717;--paper:#F7FAF7;--line:#E2E8E4;--muted:#5E6B68;--mag:#C7084F;--cyan:#89F0EB;--lime:#E3FFC5}}
+*{{box-sizing:border-box;margin:0;padding:0}}
+body{{background:#EEF3F0;font-family:Inter,system-ui,sans-serif;color:var(--ink);padding:40px}}
+.card{{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}}
+.top{{background:var(--ink);color:#fff;padding:28px 32px 24px;position:relative;overflow:hidden}}
+.top:after{{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(137,240,235,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(137,240,235,.07) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}}
+.tag{{font:500 12px/1 'JetBrains Mono','DejaVu Sans Mono',monospace;letter-spacing:.08em;color:var(--cyan)}}
+h1{{font:700 30px/1.15 Inter,sans-serif;margin-top:10px;letter-spacing:-.01em}}
+.meta{{font:400 14px/1.4 Inter;color:#B9C7C4;margin-top:6px}}
+.scale{{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:22px 32px;border-bottom:1px solid var(--line)}}
+.bar{{height:6px;border-radius:2px}} .seg .n{{font:700 22px/1 Inter;margin-top:10px}} .seg .lab{{font:500 12px/1.3 Inter;color:var(--muted);margin-top:4px}}
+.warn{{margin:22px 32px 0;padding:16px 18px;border-radius:12px;background:#FFF4F6;border:1px solid #F3C6D3}}
+.wtag{{font:600 11px/1 'JetBrains Mono','DejaVu Sans Mono',monospace;letter-spacing:.08em;color:var(--mag)}}
+.wco{{font:700 17px/1.3 Inter;margin-top:8px}} .wlink{{display:block;font:400 14px/1.45 Inter;color:var(--ink);margin-top:4px;text-decoration:none}}
+section{{padding:22px 32px 6px}}
+h2{{font:600 12px/1 'JetBrains Mono','DejaVu Sans Mono',monospace;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}}
+.row{{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}}
+.row:last-child{{border-bottom:0}}
+.co{{font:600 15px/1.3 Inter}} .who{{font-weight:400;color:var(--muted)}}
+.sub,.sub a{{font:400 13px/1.4 Inter;color:var(--muted);text-decoration:none;margin-top:2px}}
+.r{{display:flex;align-items:center;gap:8px;white-space:nowrap}}
+.pill{{font:600 12px/1 Inter;padding:6px 10px;border-radius:999px}}
+.from{{font:500 12px/1 Inter;color:var(--muted)}} .arrow{{color:var(--muted)}}
+.cnt{{font:600 13px/1 'JetBrains Mono','DejaVu Sans Mono',monospace;color:var(--muted)}}
+.empty{{font:400 14px Inter;color:var(--muted);padding:10px 0}}
+.foot{{padding:18px 32px 24px;font:400 12px/1.5 Inter;color:var(--muted);border-top:1px solid var(--line);margin-top:16px;display:flex;justify-content:space-between}}
+.foot b{{color:var(--ink);font-weight:600}}
+</style></head><body><div class="card">
+<div class="top"><div class="tag">[ SNOW REPORT ]</div><h1>Agent Avalanche Forecast</h1>
+<div class="meta">{r['day']:%a, %b %d, %Y} · {r['n']} companies on the mountain · GitHub, last 30 days</div></div>
+<div class="scale">{scale}</div>
+{warn}
+<section><h2>Level changes since yesterday</h2>{moves}</section>
+<section><h2>Fresh powder · last 24h</h2>{fresh}</section>
+<div class="foot"><span>Levels on fixed score thresholds. Extreme = public incident.</span><span><b>alpic.ai</b> · GTM</span></div>
+</div></body></html>"""
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--as-of")
+    args = ap.parse_args()
+    r = build(args.as_of)
+    (OUT / "snow_report.md").write_text(to_markdown(r))
+    slack = to_slack(r)
+    (OUT / "snow_report.slack.json").write_text(json.dumps(slack, indent=2))
+    (OUT / "snow_report.html").write_text(to_html(r))
+    chrome = shutil.which("google-chrome") or shutil.which("chromium")
+    if chrome:  # PNG of the card, for decks and posts
+        subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+                        "--window-size=840,1330", "--force-device-scale-factor=2",
+                        f"--screenshot={(OUT / 'snow_report.png').resolve()}",
+                        str((OUT / "snow_report.html").resolve())], capture_output=True, timeout=60)
+    hook = os.environ.get("SLACK_WEBHOOK_URL")
+    if hook:
+        requests.post(hook, json=slack, timeout=15).raise_for_status()
+        print("posted to Slack")
+    print(to_markdown(r))
+
+
+if __name__ == "__main__":
+    main()
