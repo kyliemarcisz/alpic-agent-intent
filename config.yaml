@@ -116,6 +116,7 @@ reviewed_exclude:
   MoonshotAI: Kimi coding agent (consumer)
   ardia-browser: AI browser (consumer)
   Apicurio: Red Hat community project, no direct buyer
+  stacklok: ToolHive, an MCP server platform (competitor)
 
 scoring:
   recency_half_life_days: 12

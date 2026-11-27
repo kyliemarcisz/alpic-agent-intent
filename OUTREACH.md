@@ -9,7 +9,7 @@ The workflow tells us **who** is feeling the agent problem and **what** they are
 3. **Engineer first, buyer second.** The person in the thread validates the pain. The buyer (VP Eng, Head of Platform, Head of DevRel, or the AI/agents PM) signs. We reach the buyer only once we have something the engineer found useful.
 4. **Never pitch inside their GitHub issue.** Fine to answer a technical question in the thread if we genuinely can, with no link. Selling there burns trust with the whole community.
 5. **Speed is the edge.** Signals decay with a 12-day half-life in the score, and the sequence starts within 48 hours.
-6. **The Snow Report sets the day's queue.** Extreme = reach out today (and only with help, never "saw your incident"). A level-up to High or Considerable starts the sequence for that account. Fresh powder on an account already in sequence becomes the next touch's opening line.
+6. **The Snow Report sets the day's queue.** Extreme = reach out today (and only with help, never "saw your incident"). A level-up to High or Considerable starts the sequence for that account. Fresh powder on an account already in sequence becomes the next touch's opening line. Fresh powder from **users** means "your customers are asking": lead with their demand. From the **team** means "you are building this now": lead with what they can skip.
 
 ## Channel by contact type
 

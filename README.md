@@ -2,7 +2,7 @@
 
 Finds the B2B SaaS and devtool teams who, **this month**, are visibly struggling to make their product usable by AI agents, and turns them into leads with a named contact, a dated public signal and a reason to talk now.
 
-Run of **2026-11-26** (window Oct 27 to Nov 26): 25,258 agent-related GitHub threads scanned, 1,921 kept across 521 qualifying companies (plus their employees' MCP pull requests), 30 ranked accounts, **11 verified leads** in [`output/final_leads.csv`](output/final_leads.csv).
+Run of **2026-11-26** (window Oct 27 to Nov 26): 25,258 agent-related GitHub threads scanned, 1,781 kept across 520 qualifying companies (plus their employees' MCP pull requests), 30 ranked accounts, **11 verified leads** in [`output/final_leads.csv`](output/final_leads.csv).
 
 ![Trail map](output/trail_map.png)
 
@@ -55,13 +55,13 @@ Avalanche forecasters rate danger on a 5-level scale. The "snowpack" here is age
 |---|---|---|---|
 | Low | < 3 | A quiet request or two | 264 |
 | Moderate | 3 to 8 | Steady demand on their MCP surface | 182 |
-| Considerable | 8 to 18 | Auth, hosting or client issues piling up | 62 |
+| Considerable | 8 to 18 | Auth, hosting or client issues piling up | 61 |
 | High | 18+ | Users and team visibly fighting the infra | 12 |
 | Extreme | incident | A public trust or security slide (20+ reactions, or a security thread with traction) | 1 (Runpod) |
 
 Thresholds are fixed in `config.yaml` (calibrated on this run: Moderate about top 50%, Considerable top 15%, High top 3%), so a level means the same thing every day.
 
-**Daily Snow Report** (`snow_report.py`, scheduled in `.github/workflows/snow-report.yml` for weekday mornings): posts to Slack what changed overnight. Avalanche warnings, level changes since yesterday, "fresh powder" (accounts with new signals in the last 24h), and the verified contact to message. It also writes Markdown, Slack Block Kit JSON and an HTML card, and keeps a daily snapshot in `output/history/`. On the first run, yesterday is replayed from the same signals with the clock set back 24h, so the report shows real movement from day one (Altinity jumped Low to Considerable on Nov 26 when it posted its ChatGPT / Claude roadmap).
+**Daily Snow Report** (`snow_report.py`, scheduled in `.github/workflows/snow-report.yml` for weekday mornings): posts to Slack what changed overnight. Avalanche warnings, level changes since yesterday, "fresh powder" (new MCP issues and pull requests in the last 24h, split into **users** (demand, the strongest buying signal) and **team** (they are building it themselves), with user-driven accounts listed first), and the verified contact to message. It also writes Markdown, Slack Block Kit JSON and an HTML card, and keeps a daily snapshot in `output/history/`. On the first run, yesterday is replayed from the same signals with the clock set back 24h, so the report shows real movement from day one (Altinity jumped Low to Considerable on Nov 26 when it posted its ChatGPT / Claude roadmap).
 
 **Trail map** (`trail_map.py`): one pixel mountain, one run per verified lead, colored by danger level, generated from `final_leads.csv`. HTML plus a PNG for the README, posts and the deck.
 

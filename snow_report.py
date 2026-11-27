@@ -70,7 +70,8 @@ def build(as_of: str | None):
     warnings = today[today["level"] == 5]
     moves = today[(today["delta"] != 0) & ((today["level"] >= FOCUS) | (today["prev_level"] >= FOCUS))]
     moves = moves.sort_values(["delta", "score"], ascending=[False, False]).head(6)
-    fresh = today[(today["fresh_24h"] > 0) & (today["level"] >= FOCUS)].head(6)
+    fresh = today[(today["fresh_24h"] > 0) & (today["level"] >= FOCUS)]
+    fresh = fresh.sort_values(["fresh_24h_users", "score"], ascending=False).head(6)  # user demand first
     top = today.head(5)
     counts = today["level"].value_counts().to_dict()
 
@@ -79,6 +80,19 @@ def build(as_of: str | None):
 
 
 # ------------------------------------------------------------------ renderers
+def split_label(x) -> str:
+    """'11 new: 3 from users, 8 from the team' (zero parts dropped)."""
+    parts = []
+    if x.fresh_24h_users:
+        parts.append(f"{x.fresh_24h_users} from {'a user' if x.fresh_24h_users == 1 else 'users'}")
+    if x.fresh_24h_team:
+        parts.append(f"{x.fresh_24h_team} from the team")
+    if len(parts) == 1:
+        return f"{x.fresh_24h} new, all from {'users' if x.fresh_24h_users else 'the team'}" \
+            if x.fresh_24h > 1 else f"1 new, from {'a user' if x.fresh_24h_users else 'the team'}"
+    return f"{x.fresh_24h} new: " + ", ".join(parts)
+
+
 def to_markdown(r) -> str:
     who = r["who"]
     L = [f"# Snow Report, {r['day']:%a %b %d, %Y}",
@@ -98,11 +112,13 @@ def to_markdown(r) -> str:
                  f"{f', contact {n}' if n else ''}")
     if not len(r["moves"]):
         L.append("- No level changes.")
-    L += ["", "## Fresh powder (new signals in the last 24h)"]
+    L += ["", "## Fresh powder: new GitHub activity in the last 24h",
+          "_New MCP issues and pull requests since yesterday. Users = demand (strongest buying signal). "
+          "Team = they are building it themselves._", ""]
     for x in r["fresh"].itertuples():
         c, _ = who(x.org)
         t, u = x.fresh_24h_titles.split(" | ")[0], x.fresh_24h_urls.split(" | ")[0]
-        L.append(f"- **{c}** ({NAME[x.level]}, {x.fresh_24h} new): [{t}]({u})")
+        L.append(f"- **{c}** ({NAME[x.level]}): {split_label(x)}. Latest: [{t}]({u})")
     L += ["", "## Top runs today"]
     for i, x in enumerate(r["top"].itertuples(), 1):
         c, n = who(x.org)
@@ -133,8 +149,9 @@ def to_slack(r) -> dict:
     for x in r["fresh"].itertuples():
         c, _ = who(x.org)
         t, u = x.fresh_24h_titles.split(" | ")[0], x.fresh_24h_urls.split(" | ")[0]
-        lines.append(f"{emoji[x.level]} *{c}* <{u}|{t[:80]}>")
-    b.append({"type": "section", "text": {"type": "mrkdwn", "text": "*Fresh powder, last 24h*\n" + ("\n".join(lines) or "None")}})
+        lines.append(f"{emoji[x.level]} *{c}* · {split_label(x)}\n      Latest: <{u}|{t[:80]}>")
+    b.append({"type": "section", "text": {"type": "mrkdwn", "text": "*Fresh powder: new GitHub activity, last 24h*\n"
+              "_Users = demand. Team = building it themselves._\n" + ("\n".join(lines) or "None")}})
     return {"blocks": b}
 
 
@@ -166,9 +183,19 @@ def to_html(r) -> str:
         row(who(x.org)[0], who(x.org)[1],
             f'<span class="from">{NAME.get(x.prev_level, "new")}</span><span class="arrow">→</span>{pill(x.level)}')
         for x in r["moves"].itertuples()) or '<div class="empty">No level changes.</div>'
+    def split(x):
+        u, t = x.fresh_24h_users, x.fresh_24h_team
+        seg = []
+        if u:
+            seg.append(f'<span class="su">{u} user{"s" if u != 1 else ""}</span>')
+        if t:
+            seg.append(f'<span class="st">{t} team</span>')
+        return (f'<div class="fr"><div class="fn">{x.fresh_24h} new</div>'
+                f'<div class="fs">{" · ".join(seg)}</div></div>')
+
     fresh = "".join(
-        row(who(x.org)[0], "", f'<span class="cnt">+{x.fresh_24h}</span>{pill(x.level)}',
-            x.fresh_24h_titles.split(" | ")[0], x.fresh_24h_urls.split(" | ")[0])
+        row(who(x.org)[0], "", f'{split(x)}{pill(x.level)}',
+            "Latest: " + x.fresh_24h_titles.split(" | ")[0], x.fresh_24h_urls.split(" | ")[0])
         for x in r["fresh"].itertuples()) or '<div class="empty">No fresh snow.</div>'
 
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Snow Report {r['day']}</title>
@@ -196,7 +223,9 @@ h2{{font:600 12px/1 'JetBrains Mono','DejaVu Sans Mono',monospace;letter-spacing
 .r{{display:flex;align-items:center;gap:8px;white-space:nowrap}}
 .pill{{font:600 12px/1 Inter;padding:6px 10px;border-radius:999px}}
 .from{{font:500 12px/1 Inter;color:var(--muted)}} .arrow{{color:var(--muted)}}
-.cnt{{font:600 13px/1 'JetBrains Mono','DejaVu Sans Mono',monospace;color:var(--muted)}}
+.fr{{text-align:right;margin-right:4px}} .fn{{font:700 14px/1.2 Inter}} .fs{{font:500 12px/1.3 Inter;color:var(--muted);margin-top:2px}}
+.su{{color:#C7084F;font-weight:600}} .st{{color:#0E7C76;font-weight:600}}
+.explain{{font:400 13px/1.5 Inter;color:var(--muted);margin:-2px 0 6px}}
 .empty{{font:400 14px Inter;color:var(--muted);padding:10px 0}}
 .foot{{padding:18px 32px 24px;font:400 12px/1.5 Inter;color:var(--muted);border-top:1px solid var(--line);margin-top:16px;display:flex;justify-content:space-between}}
 .foot b{{color:var(--ink);font-weight:600}}
@@ -206,9 +235,20 @@ h2{{font:600 12px/1 'JetBrains Mono','DejaVu Sans Mono',monospace;letter-spacing
 <div class="scale">{scale}</div>
 {warn}
 <section><h2>Level changes since yesterday</h2>{moves}</section>
-<section><h2>Fresh powder · last 24h</h2>{fresh}</section>
+<section><h2>Fresh powder · new GitHub activity, last 24h</h2>
+<div class="explain">New MCP issues and pull requests since yesterday. <span class="su">Users</span> = demand, the strongest buying signal. <span class="st">Team</span> = they are building it themselves.</div>{fresh}</section>
 <div class="foot"><span>Levels on fixed score thresholds. Extreme = public incident.</span><span><b>alpic.ai</b> · GTM</span></div>
 </div></body></html>"""
+
+
+def trim_png(path: Path, pad: int = 80):
+    """Crop the empty page below the card so the PNG fits its content."""
+    from PIL import Image, ImageChops
+    im = Image.open(path).convert("RGB")
+    bg = Image.new("RGB", im.size, im.getpixel((2, 2)))
+    box = ImageChops.difference(im, bg).getbbox()
+    if box:
+        im.crop((0, 0, im.size[0], min(im.size[1], box[3] + pad))).save(path)
 
 
 def main():
@@ -223,9 +263,10 @@ def main():
     chrome = shutil.which("google-chrome") or shutil.which("chromium")
     if chrome:  # PNG of the card, for decks and posts
         subprocess.run([chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-                        "--window-size=840,1330", "--force-device-scale-factor=2",
+                        "--window-size=840,2400", "--force-device-scale-factor=2",
                         f"--screenshot={(OUT / 'snow_report.png').resolve()}",
                         str((OUT / "snow_report.html").resolve())], capture_output=True, timeout=60)
+        trim_png(OUT / "snow_report.png")
     hook = os.environ.get("SLACK_WEBHOOK_URL")
     if hook:
         requests.post(hook, json=slack, timeout=15).raise_for_status()

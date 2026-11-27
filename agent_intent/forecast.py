@@ -13,7 +13,7 @@ from datetime import datetime
 
 import pandas as pd
 
-from .pipeline import org_score, signal_score, _dt
+from .pipeline import TEAM_ASSOC, org_score, signal_score, _dt
 
 LEVELS = [
     # level, name, color (EAWS / North American scale hues), one-line meaning
@@ -61,7 +61,8 @@ def accounts(signals: pd.DataFrame, now: datetime, cfg: dict) -> pd.DataFrame:
                          or (trust.search(r.title) and r.reactions + r.comments >= f["incident_trust_engagement"])]
         incident = bool(incident_rows)
         top = scored[0][1]
-        last_24h = [r for _, r in scored if (now - _dt(r.created_at)).total_seconds() <= 86400]
+        last_24h = sorted((r for _, r in scored if (now - _dt(r.created_at)).total_seconds() <= 86400),
+                          key=lambda r: r.created_at, reverse=True)  # newest first
         rows.append({
             "org": org, "score": round(score, 2), "n_signals": len(g),
             "level": level_for(score, incident, cfg),
@@ -70,6 +71,9 @@ def accounts(signals: pd.DataFrame, now: datetime, cfg: dict) -> pd.DataFrame:
             "incident_title": incident_rows[0].title if incident else "",
             "top_signal_title": top.title, "top_signal_url": top.url, "top_signal_date": top.created_at[:10],
             "fresh_24h": len(last_24h),
+            # who the new activity came from: users hitting problems (demand) vs the team building
+            "fresh_24h_users": sum(1 for r in last_24h if r.author_association not in TEAM_ASSOC),
+            "fresh_24h_team": sum(1 for r in last_24h if r.author_association in TEAM_ASSOC),
             "fresh_24h_urls": " | ".join(r.url for r in last_24h[:3]),
             "fresh_24h_titles": " | ".join(r.title for r in last_24h[:3]),
         })

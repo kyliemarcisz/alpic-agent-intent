@@ -12,7 +12,7 @@
       "elements": [
         {
           "type": "mrkdwn",
-          "text": "521 companies on the mountain \u00b7 :black_circle: 1 \u00b7 :red_circle: 12 \u00b7 :large_orange_circle: 62 \u00b7 :large_yellow_circle: 182 \u00b7 :large_green_circle: 264"
+          "text": "520 companies on the mountain \u00b7 :black_circle: 1 \u00b7 :red_circle: 12 \u00b7 :large_orange_circle: 61 \u00b7 :large_yellow_circle: 182 \u00b7 :large_green_circle: 264"
         }
       ]
     },
@@ -37,7 +37,7 @@
       "type": "section",
       "text": {
         "type": "mrkdwn",
-        "text": "*Fresh powder, last 24h*\n:red_circle: *PostHog* <https://github.com/PostHog/posthog/pull/142629|feat(mcp-analytics): show the mcp wrapped story>\n:red_circle: *Apify* <https://github.com/apify/mcpc/issues/513|Feature req: Make the 10 MB IPC message limit configurable: large image tool res>\n:red_circle: *Supabase* <https://github.com/supabase/mcp/issues/633|list_tables query time grows with (listed tables) x (all columns in the database>\n:red_circle: *Giant Swarm* <https://github.com/giantswarm/observability-operator/pull/1164|feat(grafana): 2\ufe0f\u20e3 restart grafana-mcp when the org mapping changes>\n:red_circle: *WordPress* <https://github.com/WordPress/mcp-adapter/issues/470|Support the MCP Tasks extension (SEP-2663) for long-running abilities>\n:red_circle: *Doist (Todoist)* <https://github.com/todoist/todoist-mcp/issues/776|reschedule-tasks drops the time of a timed task (reads due.datetime, which API v>"
+        "text": "*Fresh powder: new GitHub activity, last 24h*\n_Users = demand. Team = building it themselves._\n:large_orange_circle: *backblaze-labs* \u00b7 3 new, all from users\n      Latest: <https://github.com/backblaze-labs/b2-sdk-typescript/issues/452|docs: agent-readiness gaps compared with the Go SDK (tracking)>\n:red_circle: *Supabase* \u00b7 2 new, all from users\n      Latest: <https://github.com/supabase/mcp/issues/633|list_tables query time grows with (listed tables) x (all columns in the database>\n:red_circle: *Doist (Todoist)* \u00b7 3 new: 2 from users, 1 from the team\n      Latest: <https://github.com/todoist/todoist-mcp/issues/776|reschedule-tasks drops the time of a timed task (reads due.datetime, which API v>\n:large_orange_circle: *spring-projects* \u00b7 2 new, all from users\n      Latest: <https://github.com/spring-projects/spring-ai/issues/7486|Support Jakarta Bean Validation annotations when generating the MCP tool JSON sc>\n:red_circle: *Apify* \u00b7 3 new: 1 from a user, 2 from the team\n      Latest: <https://github.com/apify/mcpc/issues/513|Feature req: Make the 10 MB IPC message limit configurable: large image tool res>\n:red_circle: *Giant Swarm* \u00b7 4 new: 1 from a user, 3 from the team\n      Latest: <https://github.com/giantswarm/mcp-oauth/issues/775|[Feature]: stop advertising OpenID Provider metadata the server does not impleme>"
       }
     }
   ]
