@@ -99,7 +99,7 @@ python trail_map.py                # trail map (needs Chrome for the PNG)
 ## Next steps and known limits
 
 - **Automate the enrichers** where ATS and changelog hosts are reachable; add MCP Registry and npm / PyPI `*-mcp` publishes.
-- **CRM + enrichment**: push stacked slabs and level-ups to the CRM as tasks; Clay for buyer emails.
+- **CRM + enrichment**: push stacked slabs and level-ups to the CRM as tasks; Apollo for buyer emails and sequences.
 - **Learning loop**: track reply, meeting and pilot rate per source and re-weight `config.yaml` monthly.
 - GitHub only sees companies that build in public; closed-source SaaS shows up through the enrichers instead.
 - Outside security sweeps can look like demand (AssemblyAI's November issues are mostly from researchers). The per-author cap limits the score impact; the why-now says who filed them.
