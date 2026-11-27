@@ -1,0 +1,4 @@
+org,tier,company,name,role,danger_level,headline,signal_link,signal_date
+apify,C,Apify,Jiří Spilka,AI Engineer at Apify,High,Building evals for how agents pick its tools,https://github.com/apify/apify-mcp-server/issues/1960,2026-11-26
+influxdata,C,InfluxData,Jason Stirnaman,"Technical writer / software engineer, InfluxData docs (owns MCP server issues)",Considerable,Tools advertised on products where they do not work,https://github.com/influxdata/influxdb3_mcp_server/issues/168,2026-11-25
+GitGuardian,C,GitGuardian,Mathieu Bellon,Senior Product Manager,Moderate,Users ask for a patched MCP server image,https://github.com/GitGuardian/ggmcp/issues/253,2026-11-24

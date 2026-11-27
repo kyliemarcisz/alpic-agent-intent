@@ -40,6 +40,12 @@ DESCENT = {
 }
 
 
+def md(d) -> str:
+    """'Nov 21' on every OS (strftime's %-d does not work on Windows)."""
+    d = datetime.fromisoformat(str(d)[:10])
+    return f"{d:%b} {d.day}"
+
+
 def short(s: str, n: int = 60) -> str:
     return s if len(s) <= n else s[:n].rsplit(" ", 1)[0] + "..."
 
@@ -47,12 +53,12 @@ def short(s: str, n: int = 60) -> str:
 def opener(r: dict, lift: str = "", fresh: str = "") -> tuple[str, str]:
     """Touch 1, written from the lead's own signals. Never pitched inside their GitHub thread."""
     first = r["name"].split()[0] if "to confirm" not in r["name"] else "there"
-    day = datetime.fromisoformat(r["signal_date"]).strftime("%b %-d")
+    day = md(r["signal_date"])
     co = r["company"].split(" (")[0]
     body = [f"Hi {first}, the {day} thread on your MCP server (\"{short(r['signal'])}\") is a pattern "
             f"we see a lot once a server goes remote."]
     if fresh:
-        fd = datetime.fromisoformat(fresh[:10]).strftime("%b %-d")
+        fd = md(fresh)
         body.append(f"Saw the {fd} changelog entry: usage tends to spike right after.")
     if lift:
         body.append(f"Noticed the {lift} opening as well; that hire usually inherits this infra.")
@@ -114,6 +120,7 @@ for l in spec["leads"]:
         "signal_family": top["family"],
         "supporting_signals": " | ".join(f"{d[:10]} {u}" for u, d in zip(s.index, s["created_at"]) if u != l["signals"][0]),
         "signals_30d_total": int(a["n_signals"] if a is not None else fc.loc[l["org"], "n_signals"]),
+        "headline": l.get("headline", top["title"]),
         "why_now": " ".join(l["why_now"].split()),
         "alpic_angle": l["alpic_angle"],
         "buyer_to_multithread": (f'{l["buyer"]["name"]}, {l["buyer"]["title"]}' if l.get("buyer")
@@ -131,7 +138,30 @@ for r, l in zip(rows, spec["leads"]):
 df = pd.DataFrame(rows)
 df["tier_rank"] = df["tier"].map({"A": 0, "B": 1, "C": 2})
 df = df.sort_values(["tier_rank", "score"], ascending=[True, False]).drop(columns="tier_rank")
+
+# Only the top N buyable accounts go to approval; Base lodge and overflow go to the watchlist
+max_n = int(cfg.get("max_leads", 10))
+ready = df[df["tier"] != "C"]
+watch = pd.concat([ready.iloc[max_n:], df[df["tier"] == "C"]])
+df = ready.head(max_n).reset_index(drop=True)
+watch[["org", "tier", "company", "name", "role", "danger_level", "headline", "signal_link", "signal_date"]].to_csv(
+    "output/watchlist.csv", index=False)
 df.to_csv("output/final_leads.csv", index=False)
+
+# The approval sheet: one row per lead, open in Excel or Google Sheets, type yes or no in column A
+first = lambda n: n.split()[0]
+pd.DataFrame({
+    "approve": "",
+    "rank": range(1, len(df) + 1),
+    "company": df["company"].str.split(" (", regex=False).str[0],
+    "contact": df["name"],
+    "role": df["role"].str.split(r",| \(| on | at ", regex=True).str[0].str.strip(),
+    "why_now": df["headline"] + " (" + df["signal_date"].map(md) + ")",
+    "signal_link": df["signal_link"],
+    "first_message": df["opener_body"] if "opener_body" in df else "",
+    "buyer": df["buyer_to_multithread"],
+    "linkedin": df["contact_linkedin"].fillna(""),
+}).to_csv("output/approve.csv", index=False, encoding="utf-8-sig")
 
 md = ["| # | Run (danger) | Stations | Name | Role | Company | Signal (date) | Why now |",
       "|---|---|---|---|---|---|---|---|"]

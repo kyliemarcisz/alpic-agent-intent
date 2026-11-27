@@ -3,12 +3,13 @@
 # pipeline signals, and the contact, verified against their public GitHub profile.
 # Dates and titles are NOT typed here: build_leads.py pulls them from output/signals_qualified.csv
 # and fails if a URL is missing, so every lead traces back to a pipeline signal.
-# Production version: replace the manual profile check with Clay / Apollo enrichment + email validation.
+# Production version: replace the manual profile check with Apollo enrichment + email validation.
 
 as_of: "2026-11-26"   # run date these leads were verified against
 
 leads:
   - org: runpod
+    headline: "Hosted MCP sign-in cannot act for team accounts"
     company: Runpod
     tier: A
     buyer: {name: "Pardeep Singh", title: "Co-founder & CTO", source: "https://blog.runpod.io/founder-series-1-origin-story"}
@@ -27,6 +28,7 @@ leads:
     buyer_to_multithread: "Head of Product / VP Engineering"
 
   - org: AssemblyAI
+    headline: "One request can knock out OAuth sign-in for every user"
     company: AssemblyAI
     tier: A
     opener: "Hi Harnoor, 70+ security and reliability findings landed on assemblyai-mcp in November, several on the OAuth exchange (#114, #133). That is the layer of a remote MCP server we run for teams at Alpic. Want me to run Beacon on the hosted server and send you what it finds?"
@@ -46,6 +48,7 @@ leads:
     buyer_to_multithread: "Hiring manager for Agent Experience / VP Developer Experience"
 
   - org: Altinity
+    headline: "Planning to run ClickHouse apps inside ChatGPT and Claude"
     company: Altinity (managed ClickHouse)
     tier: A
     buyer: {name: "Robert Hodges", title: "CEO (Altinity is now part of EDB)", source: "https://enterprisedb.com/ai-data-horizons/Hodges"}
@@ -63,6 +66,7 @@ leads:
     buyer_to_multithread: "CTO / VP Product"
 
   - org: giantswarm
+    headline: "Re-auditing their hand-built MCP OAuth library for the new spec"
     company: Giant Swarm
     tier: A
     buyer: {name: "Timo Derstappen", title: "Co-founder & CTO", source: "https://giantswarm.io/blog/author/timo-derstappen"}
@@ -79,6 +83,7 @@ leads:
     buyer_to_multithread: "CTO / Head of Platform"
 
   - org: SigNoz
+    headline: "MCP tools return more data than AI clients accept"
     company: SigNoz
     tier: A
     buyer: {name: "Ankit Nayan", title: "Co-founder & CTO", source: "https://signoz.io/about-us/"}
@@ -95,6 +100,7 @@ leads:
     buyer_to_multithread: "Pranay Prateek, CEO and co-founder"
 
   - org: VictoriaMetrics
+    headline: "Users need it hosted behind reverse proxies"
     company: VictoriaMetrics
     tier: A
     buyer: {name: "Aliaksandr Valialkin", title: "Co-founder & CTO", source: "https://victoriametrics.com/about-us/"}
@@ -111,6 +117,7 @@ leads:
     buyer_to_multithread: "CTO / Head of Product"
 
   - org: todoist
+    headline: "Timeouts on large requests from AI clients"
     company: Doist (Todoist)
     tier: A
     buyer: {name: "Gonçalo Silva", title: "CTO, Doist", source: "https://www.todoist.com/about-us"}
@@ -127,6 +134,7 @@ leads:
     buyer_to_multithread: "Head of Product / VP Engineering"
 
   - org: supabase
+    headline: "Hosted connection errors point users to the wrong fix"
     company: Supabase
     tier: B
     contact: {login: barryroodt, name: Barry Roodt, role: AI Tooling Engineer, source: "https://github.com/barryroodt"}
@@ -145,6 +153,7 @@ leads:
     buyer_to_multithread: "Head of AI / DevRel lead"
 
   - org: grafana
+    headline: "Users want per-user sign-in instead of a shared account"
     company: Grafana Labs
     tier: B
     contact: {login: sd2k, name: Ben Sully, role: "Senior Software Engineer, AI/ML (mcp-grafana maintainer)", source: "https://github.com/sd2k"}
@@ -160,6 +169,7 @@ leads:
     note: "Pipeline picked dgehring-grafana (empty profile). Swapped to the maintainer at review."
 
   - org: mongodb-js
+    headline: "Security report: HTTP transport has no Host / Origin check"
     company: MongoDB
     tier: B
     contact: {login: gagik, name: Gagik Amaryan, role: "Developer, AI tools at MongoDB", source: "https://github.com/gagik"}
@@ -174,6 +184,7 @@ leads:
     buyer_to_multithread: "Director of Developer Tools / AI"
 
   - org: influxdata
+    headline: "Tools advertised on products where they do not work"
     company: InfluxData
     tier: C
     tier_note: "Moved down at red team: most of its signals come from 2 authors, so heat is thin once capped"
@@ -189,6 +200,7 @@ leads:
     buyer_to_multithread: "VP Developer Experience / Docs"
 
   - org: apify
+    headline: "Building evals for how agents pick its tools"
     company: Apify
     tier: C
     play: Partner
@@ -204,6 +216,7 @@ leads:
     buyer_to_multithread: "Head of Partnerships / CEO"
 
   - org: GitGuardian
+    headline: "Users ask for a patched MCP server image"
     company: GitGuardian
     tier: C
     play: Ship

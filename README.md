@@ -6,9 +6,19 @@
 |---|---|
 | **The intent signal** | A B2B SaaS or devtool company whose **own MCP server is drawing public issues** (OAuth, hosting, remote transport, client compatibility) in the last 30 days. They already decided to be agent-ready, and they are paying engineers to fight the infra Alpic replaces. |
 | **Where it is captured** | GitHub issues and pull requests on company-owned MCP repos, via the search API (automated, daily). Two v1 enrichers stack on top: MCP launches in changelogs, and job posts for someone to own the MCP server. |
-| **The workflow** | `run.py` collects and scores, `build_leads.py` verifies and writes leads + outreach, `snow_report.py` posts the daily digest. Every lead traces back to a captured signal URL, or the build fails. |
-| **The run** | Nov 26, 2026: 25,327 threads scanned, 2,114 signals kept across 524 companies, **13 leads** in [`output/final_leads.csv`](output/final_leads.csv) (name, role, company, signal link + date, why now). |
+| **The workflow** | One command (`python go.py`) collects, scores, verifies and drafts. A person approves each lead in a spreadsheet, then `python approve.py` writes an Apollo import. Every lead traces back to a captured signal URL, or the build fails. |
+| **The run** | Nov 26, 2026: 25,327 threads scanned, 2,114 signals kept across 524 companies, **10 leads** in [`output/approve.csv`](output/approve.csv) (name, role, company, signal link + date, why now, first message). |
 | **Outreach** | Engineer first on LinkedIn or X with a free Beacon check of their server, buyer second with the public evidence. Dated sequences per tier and a first message per lead in [`output/the_descent.md`](output/the_descent.md). |
+
+## Use it in 3 steps
+
+| Step | Command | What you get |
+|---|---|---|
+| **1. Run** | `python go.py` | `output/approve.csv`: this month's 10 leads, one row each, with the signal link, a one-line why now and a drafted first message |
+| **2. Approve** | Open `output/approve.csv` in Excel or Google Sheets, type **yes** or **no** in the `approve` column, save as CSV | Your call on each lead, about 5 minutes |
+| **3. Send** | `python approve.py` | `output/apollo_import.csv`: approved leads ready to import into Apollo and add to a sequence. Every decision is logged to learn from next month |
+
+Nothing is sent automatically: a person approves every lead and sends every first message.
 
 ![Trail map](output/trail_map.png)
 
@@ -44,9 +54,11 @@ collect → qualify → score → find the person → verify → route → seque
 | **Collect** | Every query runs over the full 30-day window; GitHub caps search at 1,000 results, so the window is bisected until each slice is complete. |
 | **Qualify** | Organizations only, flagship repo 400+ stars, and MCP *consumers* (agents, IDEs, chat UIs, gateways), hyperscalers, protocol owners and MCP-hosting competitors removed. |
 | **Score** | Per signal: weight × recency (12-day half-life) × engagement. Per company: diminishing returns, a breadth bonus, and **at most 2 signals per author**, so one prolific filer cannot make an account hot (this cap moved InfluxData from #5 to #40). Mapped to a 5-level danger scale. |
-| **Find the person** | The employee carrying the thread, then `contacts.resolve`: real name and employment confirmed from signed commits (8 of 13 on a company domain), else a role fallback. |
+| **Find the person** | The employee carrying the thread, then `contacts.resolve`: real name and employment confirmed from signed commits (6 of 10 on a company domain), else a role fallback. |
 | **Verify** | `enrichment/verified_leads.yaml`: a human confirms each contact and picks the signal; `build_leads.py` refuses any signal URL the pipeline did not capture. |
-| **Route** | First chair (Tier A), Groomed run (Tier B), Base lodge (Tier C). Tier = heat + buyability: a team hand-rolling OAuth outranks a big company that will build in-house. |
+| **Cap at 10** | Only the top 10 buyable accounts go to approval (`max_leads` in `config.yaml`); the rest go to `output/watchlist.csv`. |
+| **Approve** | One row per lead in `output/approve.csv`; `approve.py` turns the yes rows into an Apollo import. |
+| **Route** | First chair (Tier A) and Groomed run (Tier B) go to approval; Base lodge (Tier C) goes to the watchlist. Tier = heat + buyability: a team hand-rolling OAuth outranks a big company that will build in-house. |
 | **Sequence + report** | Per-lead outreach card; daily Snow Report to Slack via GitHub Actions. |
 
 **Danger levels**: Low < 3, Moderate 3 to 8, Considerable 8 to 18, High 18+, Extreme = a public trust or security incident. Fixed thresholds, so a level means the same thing every day. On Nov 26: 267 / 182 / 61 / 13 / 1 (Runpod).
@@ -67,11 +79,10 @@ collect → qualify → score → find the person → verify → route → seque
 | 8 | Groomed run (High) | ■■■ | Barry Roodt, AI Tooling Engineer | Supabase | Hosted HTTP auth error points users to the wrong fix (Nov 22) | Head of AI (role) |
 | 9 | Groomed run (High) | ■□□ | Ben Sully, Senior Software Engineer | Grafana Labs | Per-user identity and OAuth scopes (Nov 16) | Grafana Assistant product lead (role) |
 | 10 | Groomed run (Considerable) | ■□□ | Gagik Amaryan, Developer | MongoDB | No Host / Origin validation on HTTP transport (Nov 18) | Director, developer tools (role) |
-| 11 | Base lodge (High) | ■□□ | Jiří Spilka, AI Engineer | Apify | MCP-mature: a partner, not a hosting buyer | |
-| 12 | Base lodge (Considerable) | ■□□ | Jason Stirnaman, docs engineer | InfluxData | Thin once capped (2 authors) | |
-| 13 | Base lodge (Moderate) | ■□■ | Mathieu Bellon, Senior Product Manager | GitGuardian | Patched MCP image requested (Nov 24) + Principal AI Engineer role | |
 
 Stations: ■ = fired, in the order GitHub · changelog · job post. Full why-now and links in [`output/final_leads.md`](output/final_leads.md).
+
+**Watchlist** ([`output/watchlist.csv`](output/watchlist.csv), promoted the day a second source fires): Apify (MCP-mature, a partner more than a buyer), InfluxData (thin once capped), GitGuardian (patched image requested + Principal AI Engineer role).
 
 **Reviewed and passed** (high auto-rank, not leads): PostHog (builds its own MCP analytics, so a competitor), Sentry (runs its own remote MCP at scale), WordPress and frappe (open-source projects, not SaaS buyers).
 
@@ -89,12 +100,13 @@ Rules: never pitch inside their GitHub issue. Commit emails confirm who someone 
 
 ```bash
 pip install -r requirements.txt
-export GITHUB_TOKEN=...            # any token with public read
-python run.py --as-of 2026-11-26   # collect → score (~15 min cold, seconds when cached)
-python build_leads.py              # verified leads + outreach cards
-python snow_report.py              # daily digest (set SLACK_WEBHOOK_URL to post)
-python trail_map.py                # trail map (needs Chrome for the PNG)
+export GITHUB_TOKEN=...              # any token with public read (Windows: set GITHUB_TOKEN=...)
+python go.py --as-of 2026-11-26      # replay the submitted run (cached signals, seconds)
+python go.py --fresh                 # recollect from GitHub (~15 min)
+python approve.py                    # after marking yes / no in output/approve.csv
 ```
+
+`go.py` runs the four scripts in order: `run.py` (collect + score), `build_leads.py` (verify + draft), `trail_map.py`, `snow_report.py` (daily digest; set `SLACK_WEBHOOK_URL` to post).
 
 ## Next steps and known limits
 

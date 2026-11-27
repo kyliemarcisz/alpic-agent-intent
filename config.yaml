@@ -3,6 +3,7 @@
 # on a repo owned by a B2B SaaS / devtool company (a provider agents should be able to use).
 window_days: 30
 as_of: null            # null = today (UTC). Set YYYY-MM-DD to replay a past run.
+max_leads: 10          # leads sent for approval per run; the rest go to output/watchlist.csv
 
 signals:
   # PRIMARY: the company already shipped an official MCP server and its users are
