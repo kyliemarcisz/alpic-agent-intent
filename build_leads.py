@@ -24,14 +24,14 @@ gh = GitHub(TOKEN) if TOKEN else None  # no token: contact resolution is skipped
 # Pick the run: tier -> ski run + sequence (see OUTREACH.md, "The descent")
 RUN = {"A": "First chair", "B": "Groomed run", "C": "Base lodge"}
 DESCENT = {
-    "First chair": [("Day 0", "internal", "Lift ticket: Beacon check of their server + live remote endpoint on Alpic Cloud"),
-                    ("Day 1", "X DM / LinkedIn note", "Engineer: their thread + 'ran your server through Beacon, 3 findings, want them?'"),
+    "First chair": [("Day 0", "internal", "Lift ticket: run Beacon if their server is public, or deploy their open-source server on Alpic and run it there; paste the top finding in approve.csv"),
+                    ("Day 1", "X DM / LinkedIn message", "Engineer: the approved first message (Beacon-led if a finding was pasted, otherwise issue-led)"),
                     ("Day 2", "Email", "Engineer: findings as screenshots + the live endpoint URL. One CTA: 15 min"),
                     ("Day 4", "LinkedIn connect", "Buyer: the demand evidence (links to their users' issues)"),
                     ("Day 6", "Email", "Engineer: Fresh powder bump, the newest signal from the Snow Report"),
                     ("Day 8", "Email", "Buyer: business case + 2-week pilot"),
                     ("Day 12", "Email", "Last chair: 'leaving the endpoint up until Friday'")],
-    "Groomed run": [("Day 0", "internal", "Lift ticket: automated Beacon check"),
+    "Groomed run": [("Day 0", "internal", "Lift ticket: Beacon check where the server is public"),
                     ("Day 1", "X DM / LinkedIn", "Their thread + offer the Beacon results"),
                     ("Day 3", "Email", "Results + one matching Alpic customer story"),
                     ("Day 6", "LinkedIn", "Buyer: demand evidence"),
@@ -55,15 +55,13 @@ def opener(r: dict, lift: str = "", fresh: str = "") -> tuple[str, str]:
     first = r["name"].split()[0] if "to confirm" not in r["name"] else "there"
     day = md(r["signal_date"])
     co = r["company"].split(" (")[0]
-    body = [f"Hi {first}, the {day} thread on your MCP server (\"{short(r['signal'])}\") is a pattern "
-            f"we see a lot once a server goes remote."]
+    body = [f"Hi {first}, saw the {day} issue on your MCP server: \"{short(r['signal'])}\" ({{link}})."]
     if fresh:
-        fd = md(fresh)
-        body.append(f"Saw the {fd} changelog entry: usage tends to spike right after.")
+        body.append(f"Congrats on the {md(fresh)} launch, too.")
     if lift:
-        body.append(f"Noticed the {lift} opening as well; that hire usually inherits this infra.")
-    body.append("Want me to run your server through Beacon, Alpic's agent-readiness check, "
-                "and send what it finds? No call needed.")
+        body.append(f"Noticed you're hiring for {lift} as well.")
+    body.append("Alpic hosts remote MCP servers, handles transport and sign-in at its gateway, "
+                "and shows every tool call. Worth 15 minutes?")
     return f"{co} MCP server: a free Beacon readout?", " ".join(body)
 
 sig = pd.read_csv("output/signals_qualified.csv").set_index("url")
@@ -133,8 +131,9 @@ for r, l in zip(rows, spec["leads"]):
     pick = lambda f: s[s["family"] == f]["title"].iloc[0] if (s["family"] == f).any() else ""
     fr = s[s["family"] == "fresh_tracks"]["created_at"]
     r["opener_subject"], r["opener_body"] = opener(r, pick("lift_line"), fr.iloc[0] if len(fr) else "")
-    if l.get("opener"):  # First chair: hand-written first touch beats the template
+    if l.get("opener"):  # hand-written first touch beats the template
         r["opener_body"] = " ".join(l["opener"].split())
+    r["opener_body"] = r["opener_body"].replace("{link}", r["signal_link"])
 df = pd.DataFrame(rows)
 df["tier_rank"] = df["tier"].map({"A": 0, "B": 1, "C": 2})
 df = df.sort_values(["tier_rank", "score"], ascending=[True, False]).drop(columns="tier_rank")
@@ -152,6 +151,7 @@ df.to_csv("output/final_leads.csv", index=False)
 first = lambda n: n.split()[0]
 pd.DataFrame({
     "approve": "",
+    "beacon_finding": "",
     "rank": range(1, len(df) + 1),
     "company": df["company"].str.split(" (", regex=False).str[0],
     "contact": df["name"],

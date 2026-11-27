@@ -10,12 +10,12 @@ Why now: All three stations fired. They launched a hosted MCP server on Nov 3 an
 Contact found via: commits signed with company domain (@assemblyai.com)
 
 **Subject:** AssemblyAI MCP server: a free Beacon readout?  
-Hi Harnoor, 70+ security and reliability findings landed on assemblyai-mcp in November, several on the OAuth exchange (#114, #133). That is the layer of a remote MCP server we run for teams at Alpic. Want me to run Beacon on the hosted server and send you what it finds?
+Hi Harnoor, saw the Nov 21 assemblyai-mcp issue: a request with a fake token can trigger a token exchange that takes sign-in down for every user (https://github.com/AssemblyAI/assemblyai-mcp/issues/114). Alpic hosts OAuth-protected MCP servers (you bring the identity provider) and handles transport and sign-in at its gateway. Happy to compare notes. Worth 15 minutes?
 
 | When | Channel | Touch |
 |---|---|---|
-| Day 0 | internal | Lift ticket: Beacon check of their server + live remote endpoint on Alpic Cloud |
-| Day 1 | X DM / LinkedIn note | Engineer: their thread + 'ran your server through Beacon, 3 findings, want them?' |
+| Day 0 | internal | Lift ticket: run Beacon if their server is public, or deploy their open-source server on Alpic and run it there; paste the top finding in approve.csv |
+| Day 1 | X DM / LinkedIn message | Engineer: the approved first message (Beacon-led if a finding was pasted, otherwise issue-led) |
 | Day 2 | Email | Engineer: findings as screenshots + the live endpoint URL. One CTA: 15 min |
 | Day 4 | LinkedIn connect | Buyer: the demand evidence (links to their users' issues) |
 | Day 6 | Email | Engineer: Fresh powder bump, the newest signal from the Snow Report |
@@ -32,12 +32,12 @@ Why now: Runpod's hosted MCP is in production and breaking in public this week: 
 Contact found via: commits signed with company domain (@runpod.io)
 
 **Subject:** Runpod MCP server: a free Beacon readout?  
-Hi Donovan, #216 (OAuth cannot act for a team account) is the multi-tenant auth gap most hosted MCP servers hit after launch. Alpic runs that layer, team-aware OAuth included. Want a Beacon readout of runpod-mcp before the next release?
+Hi Donovan, saw the Nov 25 runpod-mcp issue: OAuth sign-in always lands on the personal account, with no way to act for a team (https://github.com/runpod/runpod-mcp/issues/216). It's a common gap right after a hosted MCP launch. Alpic hosts OAuth-protected MCP servers (you bring the identity provider) and handles transport and sign-in at its gateway. Worth 15 minutes?
 
 | When | Channel | Touch |
 |---|---|---|
-| Day 0 | internal | Lift ticket: Beacon check of their server + live remote endpoint on Alpic Cloud |
-| Day 1 | X DM / LinkedIn note | Engineer: their thread + 'ran your server through Beacon, 3 findings, want them?' |
+| Day 0 | internal | Lift ticket: run Beacon if their server is public, or deploy their open-source server on Alpic and run it there; paste the top finding in approve.csv |
+| Day 1 | X DM / LinkedIn message | Engineer: the approved first message (Beacon-led if a finding was pasted, otherwise issue-led) |
 | Day 2 | Email | Engineer: findings as screenshots + the live endpoint URL. One CTA: 15 min |
 | Day 4 | LinkedIn connect | Buyer: the demand evidence (links to their users' issues) |
 | Day 6 | Email | Engineer: Fresh powder bump, the newest signal from the Snow Report |
@@ -54,12 +54,12 @@ Why now: Users report SigNoz MCP tools returning more than MCP clients accept (8
 Contact found via: profile check + commit name matches · if no reply, route to: Sales Navigator: company:"SigNoz" title:(MCP OR agent OR "developer experience" OR "AI platform" OR "AI tooling")
 
 **Subject:** SigNoz MCP server: a free Beacon readout?  
-Hi Nagesh, #452 (a tool returning more than the MCP client accepts) is one of the most common client-compatibility failures. Beacon checks each tool's output against Claude, ChatGPT and Cursor limits. Want me to run it on signoz-mcp-server and send the readout?
+Hi Nagesh, saw the Nov 17 thread where a SigNoz MCP tool returns more data than MCP clients accept (https://github.com/SigNoz/signoz-mcp-server/issues/452). Beacon, Alpic's audit, runs a server inside real ChatGPT and Claude conversations and checks spec compliance and readiness. Happy to run it on a hosted copy of signoz-mcp-server and send you the report. Want it?
 
 | When | Channel | Touch |
 |---|---|---|
-| Day 0 | internal | Lift ticket: Beacon check of their server + live remote endpoint on Alpic Cloud |
-| Day 1 | X DM / LinkedIn note | Engineer: their thread + 'ran your server through Beacon, 3 findings, want them?' |
+| Day 0 | internal | Lift ticket: run Beacon if their server is public, or deploy their open-source server on Alpic and run it there; paste the top finding in approve.csv |
+| Day 1 | X DM / LinkedIn message | Engineer: the approved first message (Beacon-led if a finding was pasted, otherwise issue-led) |
 | Day 2 | Email | Engineer: findings as screenshots + the live endpoint URL. One CTA: 15 min |
 | Day 4 | LinkedIn connect | Buyer: the demand evidence (links to their users' issues) |
 | Day 6 | Email | Engineer: Fresh powder bump, the newest signal from the Snow Report |
@@ -76,12 +76,12 @@ Why now: Todoist users hit timeouts on large requests and ask for errors agents 
 Contact found via: profile check + commit name matches · if no reply, route to: Sales Navigator: company:"Doist (Todoist)" title:(MCP OR agent OR "developer experience" OR "AI platform" OR "AI tooling")
 
 **Subject:** Doist MCP server: a free Beacon readout?  
-Hi Scott, timeouts on large requests in todoist-mcp (Nov 18) tend to show up once real agent traffic arrives. Alpic hosts remote MCP servers for that traffic and shows which tools agents actually call. Want a Beacon readout of the server?
+Hi Scott, saw the Nov 18 todoist-mcp issue about timeouts on large requests (https://github.com/todoist/todoist-mcp/issues/721). Alpic hosts remote MCP servers and shows sessions, latency and every tool call, so you can see exactly which requests time out. Worth 15 minutes?
 
 | When | Channel | Touch |
 |---|---|---|
-| Day 0 | internal | Lift ticket: Beacon check of their server + live remote endpoint on Alpic Cloud |
-| Day 1 | X DM / LinkedIn note | Engineer: their thread + 'ran your server through Beacon, 3 findings, want them?' |
+| Day 0 | internal | Lift ticket: run Beacon if their server is public, or deploy their open-source server on Alpic and run it there; paste the top finding in approve.csv |
+| Day 1 | X DM / LinkedIn message | Engineer: the approved first message (Beacon-led if a finding was pasted, otherwise issue-led) |
 | Day 2 | Email | Engineer: findings as screenshots + the live endpoint URL. One CTA: 15 min |
 | Day 4 | LinkedIn connect | Buyer: the demand evidence (links to their users' issues) |
 | Day 6 | Email | Engineer: Fresh powder bump, the newest signal from the Snow Report |
@@ -98,12 +98,12 @@ Why now: Giant Swarm is hand-maintaining its own MCP OAuth library and has to re
 Contact found via: commits signed with company domain (@giantswarm.io)
 
 **Subject:** Giant Swarm MCP server: a free Beacon readout?  
-Hi Quentin, re-auditing mcp-oauth for the new authorization spec (#701) is a lot for a platform team to own on the side. We keep that layer spec-current for every server we host at Alpic. Happy to share how we handled the same changes, no pitch attached.
+Hi Quentin, saw you're re-auditing mcp-oauth for the new MCP authorization spec (https://github.com/giantswarm/mcp-oauth/issues/701). That's a lot for a platform team to own on the side. Alpic hosts OAuth-protected MCP servers (you bring the identity provider) and handles transport and sign-in at its gateway. Happy to compare notes, no pitch attached.
 
 | When | Channel | Touch |
 |---|---|---|
-| Day 0 | internal | Lift ticket: Beacon check of their server + live remote endpoint on Alpic Cloud |
-| Day 1 | X DM / LinkedIn note | Engineer: their thread + 'ran your server through Beacon, 3 findings, want them?' |
+| Day 0 | internal | Lift ticket: run Beacon if their server is public, or deploy their open-source server on Alpic and run it there; paste the top finding in approve.csv |
+| Day 1 | X DM / LinkedIn message | Engineer: the approved first message (Beacon-led if a finding was pasted, otherwise issue-led) |
 | Day 2 | Email | Engineer: findings as screenshots + the live endpoint URL. One CTA: 15 min |
 | Day 4 | LinkedIn connect | Buyer: the demand evidence (links to their users' issues) |
 | Day 6 | Email | Engineer: Fresh powder bump, the newest signal from the Snow Report |
@@ -120,12 +120,12 @@ Why now: Users are asking for stateless Streamable HTTP behind reverse proxies t
 Contact found via: profile check + commit name matches · if no reply, route to: Sales Navigator: company:"VictoriaMetrics" title:(MCP OR agent OR "developer experience" OR "AI platform" OR "AI tooling")
 
 **Subject:** VictoriaMetrics MCP server: a free Beacon readout?  
-Hi Fred, stateless Streamable HTTP behind a reverse proxy (mcp-victoriametrics #250) is the deployment question every remote MCP server runs into. Alpic runs that layer. Want me to run Beacon on your MCP servers and send the readout?
+Hi Fred, saw the Nov 11 request to run the VictoriaLogs MCP server statelessly behind a reverse proxy (https://github.com/VictoriaMetrics/mcp-victorialogs/issues/133). Alpic hosts remote MCP servers serverless, with transport handled at its gateway. Happy to deploy a copy of mcp-victorialogs on Alpic and send you the live URL plus a Beacon report. Want it?
 
 | When | Channel | Touch |
 |---|---|---|
-| Day 0 | internal | Lift ticket: Beacon check of their server + live remote endpoint on Alpic Cloud |
-| Day 1 | X DM / LinkedIn note | Engineer: their thread + 'ran your server through Beacon, 3 findings, want them?' |
+| Day 0 | internal | Lift ticket: run Beacon if their server is public, or deploy their open-source server on Alpic and run it there; paste the top finding in approve.csv |
+| Day 1 | X DM / LinkedIn message | Engineer: the approved first message (Beacon-led if a finding was pasted, otherwise issue-led) |
 | Day 2 | Email | Engineer: findings as screenshots + the live endpoint URL. One CTA: 15 min |
 | Day 4 | LinkedIn connect | Buyer: the demand evidence (links to their users' issues) |
 | Day 6 | Email | Engineer: Fresh powder bump, the newest signal from the Snow Report |
@@ -142,12 +142,12 @@ Why now: On Nov 26 he opened a roadmap to make ClickHouse-native apps run inside
 Contact found via: commits signed with company domain (@altinity.com)
 
 **Subject:** Altinity MCP server: a free Beacon readout?  
-Hi Boris, your roadmap for ClickHouse apps inside ChatGPT and Claude (#205) is what Skybridge and Alpic Cloud were built for: the MCP Apps UI plus the remote OAuth endpoint. Worth 20 minutes before you lock the architecture?
+Hi Boris, saw your Nov 26 roadmap for running ClickHouse apps inside ChatGPT and Claude (https://github.com/Altinity/altinity-mcp/issues/205). That's what Skybridge (our open-source framework for MCP Apps) and Alpic Cloud (hosting for MCP servers) are built for. Worth 20 minutes before you lock the architecture?
 
 | When | Channel | Touch |
 |---|---|---|
-| Day 0 | internal | Lift ticket: Beacon check of their server + live remote endpoint on Alpic Cloud |
-| Day 1 | X DM / LinkedIn note | Engineer: their thread + 'ran your server through Beacon, 3 findings, want them?' |
+| Day 0 | internal | Lift ticket: run Beacon if their server is public, or deploy their open-source server on Alpic and run it there; paste the top finding in approve.csv |
+| Day 1 | X DM / LinkedIn message | Engineer: the approved first message (Beacon-led if a finding was pasted, otherwise issue-led) |
 | Day 2 | Email | Engineer: findings as screenshots + the live endpoint URL. One CTA: 15 min |
 | Day 4 | LinkedIn connect | Buyer: the demand evidence (links to their users' issues) |
 | Day 6 | Email | Engineer: Fresh powder bump, the newest signal from the Snow Report |
@@ -164,11 +164,11 @@ Why now: All three stations fired. 27 issues on supabase/mcp this month, several
 Contact found via: commits signed with company domain (@supabase.io)
 
 **Subject:** Supabase MCP server: a free Beacon readout?  
-Hi Barry, the Nov 22 thread on your MCP server ("Unauthorized error tells HTTP users to set --access-token /...") is a pattern we see a lot once a server goes remote. Saw the Nov 16 changelog entry: usage tends to spike right after. Noticed the Software Engineer - AI Tooling opening as well; that hire usually inherits this infra. Want me to run your server through Beacon, Alpic's agent-readiness check, and send what it finds? No call needed.
+Hi Barry, saw the Nov 22 supabase/mcp issue where the HTTP auth error points users to a flag HTTP mode ignores (https://github.com/supabase/mcp/issues/596). Small, but it's where users get stuck first. Alpic shows sessions, latency and every tool call for MCP servers, so you can see where agents and users drop off. Worth 15 minutes?
 
 | When | Channel | Touch |
 |---|---|---|
-| Day 0 | internal | Lift ticket: automated Beacon check |
+| Day 0 | internal | Lift ticket: Beacon check where the server is public |
 | Day 1 | X DM / LinkedIn | Their thread + offer the Beacon results |
 | Day 3 | Email | Results + one matching Alpic customer story |
 | Day 6 | LinkedIn | Buyer: demand evidence |
@@ -184,11 +184,11 @@ Why now: 92 issues on mcp-grafana in 30 days. Users want per-user identity and O
 Contact found via: commits signed with company domain (@grafana.com)
 
 **Subject:** Grafana Labs MCP server: a free Beacon readout?  
-Hi Ben, the Nov 16 thread on your MCP server ("per-user mode: no shared service account fallback, per-call...") is a pattern we see a lot once a server goes remote. Want me to run your server through Beacon, Alpic's agent-readiness check, and send what it finds? No call needed.
+Hi Ben, saw the Nov 16 mcp-grafana issue asking for per-user identity and OAuth scopes instead of a shared service account (https://github.com/grafana/mcp-grafana/issues/1612). Alpic hosts OAuth-protected MCP servers (you bring the identity provider) and handles transport and sign-in at its gateway. Worth 15 minutes?
 
 | When | Channel | Touch |
 |---|---|---|
-| Day 0 | internal | Lift ticket: automated Beacon check |
+| Day 0 | internal | Lift ticket: Beacon check where the server is public |
 | Day 1 | X DM / LinkedIn | Their thread + offer the Beacon results |
 | Day 3 | Email | Results + one matching Alpic customer story |
 | Day 6 | LinkedIn | Buyer: demand evidence |
@@ -204,11 +204,11 @@ Why now: A security report says the MCP server's HTTP transport has no Host/Orig
 Contact found via: profile check + commit name matches · if no reply, route to: Sales Navigator: company:"MongoDB" title:(MCP OR agent OR "developer experience" OR "AI platform" OR "AI tooling")
 
 **Subject:** MongoDB MCP server: a free Beacon readout?  
-Hi Gagik, the Nov 18 thread on your MCP server ("[Security] Click 2 Mongo DB MCP Tools Due to HTTP transport...") is a pattern we see a lot once a server goes remote. Want me to run your server through Beacon, Alpic's agent-readiness check, and send what it finds? No call needed.
+Hi Gagik, saw the Nov 18 report that the MCP server's HTTP transport has no Host or Origin check (https://github.com/mongodb-js/mongodb-mcp-server/issues/1708). Alpic's gateway handles transport and authentication for hosted MCP servers. Happy to share how we approach it. Worth 15 minutes?
 
 | When | Channel | Touch |
 |---|---|---|
-| Day 0 | internal | Lift ticket: automated Beacon check |
+| Day 0 | internal | Lift ticket: Beacon check where the server is public |
 | Day 1 | X DM / LinkedIn | Their thread + offer the Beacon results |
 | Day 3 | Email | Results + one matching Alpic customer story |
 | Day 6 | LinkedIn | Buyer: demand evidence |

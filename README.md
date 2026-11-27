@@ -8,14 +8,14 @@
 | **Where it is captured** | GitHub issues and pull requests on company-owned MCP repos, via the search API (automated, daily). Two v1 enrichers stack on top: MCP launches in changelogs, and job posts for someone to own the MCP server. |
 | **The workflow** | One command (`python go.py`) collects, scores, verifies and drafts. A person approves each lead in a spreadsheet, then `python approve.py` writes an Apollo import. Every lead traces back to a captured signal URL, or the build fails. |
 | **The run** | Nov 26, 2026: 25,327 threads scanned, 2,114 signals kept across 524 companies, **10 leads** in [`output/approve.csv`](output/approve.csv) (name, role, company, signal link + date, why now, first message). |
-| **Outreach** | Engineer first on LinkedIn or X with a free Beacon check of their server, buyer second with the public evidence. Dated sequences per tier and a first message per lead in [`output/the_descent.md`](output/the_descent.md). |
+| **Outreach** | Engineer first on LinkedIn or X: their own issue in plain words plus a link, or a Beacon finding when their server can be audited. Buyer second with the public evidence. Dated sequences per tier and a first message per lead in [`output/the_descent.md`](output/the_descent.md). |
 
 ## Use it in 3 steps
 
 | Step | Command | What you get |
 |---|---|---|
 | **1. Run** | `python go.py` | `output/approve.csv`: this month's 10 leads, one row each, with the signal link, a one-line why now and a drafted first message |
-| **2. Approve** | Open `output/approve.csv` in Excel or Google Sheets, type **yes** or **no** in the `approve` column, save as CSV | Your call on each lead, about 5 minutes |
+| **2. Approve** | Open `output/approve.csv` in Excel or Google Sheets, type **yes** or **no** in the `approve` column, save as CSV. Optional: paste a Beacon finding in `beacon_finding` and the message will lead with it | Your call on each lead, about 5 minutes |
 | **3. Send** | `python approve.py` | `output/apollo_import.csv`: approved leads ready to import into Apollo and add to a sequence. Every decision is logged to learn from next month |
 
 Nothing is sent automatically: a person approves every lead and sends every first message.
@@ -90,8 +90,8 @@ Stations: ■ = fired, in the order GitHub · changelog · job post. Full why-no
 
 | Tier | Sequence |
 |---|---|
-| **First chair** | Day 0 run Beacon on their server (the gate: nothing is sent before it) → D1 LinkedIn / X to the engineer, hand-written opener → D2 findings → D4 buyer on LinkedIn with the public evidence → D6 bump with the newest signal → D8 buyer business case + pilot → D12 last touch |
-| **Groomed run** | Day 0 automated Beacon → D1 LinkedIn / X → D3 results + customer story → D6 buyer → D10 last touch |
+| **First chair** | Day 0 Beacon where it can run (public server, or a copy we deploy) → D1 LinkedIn / X to the engineer with the approved message → D2 report or how Alpic handles their issue → D4 buyer on LinkedIn with the public evidence → D6 bump with the newest signal → D8 buyer business case + pilot → D12 last touch |
+| **Groomed run** | Day 0 Beacon where the server is public → D1 LinkedIn / X → D3 results + customer story → D6 buyer → D10 last touch |
 | **Base lodge** | Nurture; promoted the day a second source fires |
 
 Rules: never pitch inside their GitHub issue. Commit emails confirm who someone is and where they work; they are never stored or emailed (GitHub's Acceptable Use Policies forbid using its data for unsolicited email). Email, when used, comes from a validated enrichment provider, with an opt-out. Full playbook: [`OUTREACH.md`](OUTREACH.md).

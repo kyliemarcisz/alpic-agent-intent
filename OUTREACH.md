@@ -33,9 +33,9 @@ Founder-led or GTM-engineer-led, fully custom, 12 business days.
 
 | Day | Channel | To | Touch |
 |---|---|---|---|
-| 0 | (internal) | | **Lift ticket (the gate: nothing is sent until this is done)**: run a Beacon check on their docs + MCP server. If they ship an OSS server, deploy it on Alpic Cloud from their repo (live HTTPS endpoint, OAuth on). 30 min of work |
-| 1 | X DM or LinkedIn note | Engineer | Hand-written opener from `enrichment/verified_leads.yaml` (see `output/the_descent.md`): their thread, one line on the layer Alpic runs, offer the Beacon readout |
-| 2 | Email | Engineer | The 3 findings as screenshots + the live remote endpoint URL they can paste into Claude or ChatGPT today. Single CTA: "worth 15 min?" |
+| 0 | (internal) | | **Lift ticket**: if their MCP server is public, run Beacon on it (Beacon only audits servers that don't require sign-in). If it's open source, deploy a copy on Alpic Cloud and run Beacon there. Paste the top finding in the `beacon_finding` column of `output/approve.csv`; leave it blank if neither works. |
+| 1 | X DM or LinkedIn message | Engineer | The approved first message: Beacon-led if a finding was pasted, otherwise issue-led (their problem in plain words + the link). Messages run 270 to 370 characters, so send them as a DM or a LinkedIn message after connecting; a LinkedIn connection note caps at 300, so drop the link there. |
+| 2 | Email | Engineer | If Beacon ran: the full report and screenshots, plus the live endpoint URL if we deployed a copy. If not: how Alpic handles the layer their issue is about. Single CTA: "worth 15 min?" |
 | 4 | LinkedIn connect | Buyer | "Your users filed N agent-access requests this month (links). We helped TwelveLabs and Bitmovin get live in ChatGPT and Claude without building infra." |
 | 6 | Email | Engineer | Short bump with one new datapoint (e.g. how their server scores vs a competitor's) |
 | 8 | Email | Buyer | Business case: agent traffic analytics, ChatGPT/Claude directory distribution, time saved vs hand-rolled OAuth + hosting. Offer a 2-week pilot |
