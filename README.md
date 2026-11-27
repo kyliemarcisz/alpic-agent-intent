@@ -1,8 +1,6 @@
 # Alpic agent-intent outbound
 
-## TL;DR
-
-| Task 1 asks for | Answer |
+| Task 1 | Answer |
 |---|---|
 | **The intent signal** | A B2B SaaS or devtool company whose **own MCP server is drawing public issues** (OAuth, hosting, remote transport, client compatibility) in the last 30 days. They already decided to be agent-ready, and they are paying engineers to fight the infra Alpic replaces. |
 | **Where it is captured** | GitHub issues and pull requests on company-owned MCP repos, via the search API (automated, daily). Two v1 enrichers stack on top: MCP launches in changelogs, and job posts for someone to own the MCP server. |
