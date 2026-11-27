@@ -12,7 +12,7 @@ ladder and records which step found the person, so every contact is traceable:
 Commit emails are used ONLY to confirm identity and employment. They are never stored or
 emailed: GitHub's Acceptable Use Policies forbid using information from the service to send
 unsolicited email. Outreach goes through LinkedIn / X first, then a business email found and
-validated by an enrichment provider (Clay / Apollo), with an opt-out in every message.
+validated by an enrichment provider (Apollo), with an opt-out in every message.
 Manual checks that need hosts outside GitHub (npm / PyPI maintainer, launch-post byline,
 CODEOWNERS) are listed in `next_checks` for the reviewer.
 """
